@@ -3,11 +3,33 @@ import AxeBuilder from "@axe-core/playwright";
 import { articles, projects, tags, tagSlug } from "../src/lib/content";
 import { formatLocalizedDate, htmlLang, isLocale, switchLocale } from "../src/lib/i18n";
 import { getContent } from "../src/lib/localized-content";
+import { getPortfolioContent } from "../src/content/portfolio";
+
+test("localized portfolio content preserves stable identifiers", () => {
+  const pt = getPortfolioContent("pt");
+  const en = getPortfolioContent("en");
+  expect(en.projects.map((project) => project.slug)).toEqual(pt.projects.map((project) => project.slug));
+  expect(en.articles.map((article) => article.slug)).toEqual(pt.articles.map((article) => article.slug));
+  expect(en.experiences).toHaveLength(pt.experiences.length);
+  expect(en.projects[0].description).not.toBe(pt.projects[0].description);
+  expect(en.articles[0].sections[0].paragraphs[0]).not.toBe(pt.articles[0].sections[0].paragraphs[0]);
+});
 
 test("generic content is loaded from matching locale files", () => {
   expect(getContent("pt").site.name).toBe("Seu nome");
   expect(getContent("en").site.name).toBe("Your name");
   expect(Object.keys(getContent("pt").navigation).sort()).toEqual(Object.keys(getContent("en").navigation).sort());
+});
+
+test("Portuguese homepage and navigation render the editable JSON content", async ({ page }) => {
+  const content = getContent("pt");
+  await page.goto("/");
+  await expect(page.locator(".hero-intro")).toHaveText(content.home.intro);
+  await expect(page.locator("#hero-heading")).toHaveText(`${content.site.name}.`);
+  await expect(page.locator(".hero-statement")).toHaveText(content.home.headline);
+  await expect(page.locator(".hero-description")).toHaveText(content.home.description);
+  await expect(page.locator(".hero-action")).toContainText(content.home.action);
+  await expect(page.locator(".desktop-nav")).toContainText(content.navigation.about);
 });
 
 test("localized pages load generic content and preserve the destination when switching", async ({ page }) => {
@@ -41,7 +63,9 @@ test("locale helpers preserve paths, queries and anchors", () => {
   expect(htmlLang("en")).toBe("en");
   expect(switchLocale("/pt/blog/example?from=home#section", "en")).toBe("/en/blog/example?from=home#section");
   expect(switchLocale("/blog", "pt")).toBe("/pt/blog");
+  expect(switchLocale("/", "en")).toBe("/en");
   expect(() => switchLocale("//example.com", "en")).toThrow();
+  expect(() => switchLocale("/\\example.com/path", "en")).toThrow();
   expect(formatLocalizedDate("2026-05-18", "pt")).toBe("18 de maio de 2026");
   expect(formatLocalizedDate("2026-05-18", "en")).toBe("May 18, 2026");
 });

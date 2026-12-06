@@ -4,14 +4,16 @@ import { ExperienceTabs, ProjectGrid, CopyEmail } from "@/components/portfolio-i
 import { BlogPreview } from "@/components/blog";
 import { Icon } from "@/components/icon";
 import { profile, projects } from "@/lib/content";
+import { getContent } from "@/lib/localized-content";
 
 function SectionHeading({ number, children, id }: { number: string; children: React.ReactNode; id: string }) {
   return <h2 className="numbered-heading" id={id}><span aria-hidden="true">{number}.</span>{children}<i aria-hidden="true" /></h2>;
 }
 
 export default function Home() {
+  const { home } = getContent("pt");
   return <main id="conteudo" className="home-main">
-    <section className="hero section" aria-labelledby="hero-heading"><div className="hero-content"><p className="hero-intro">Olá, eu sou</p><h1 id="hero-heading">{profile.name}.</h1><p className="hero-statement">Construo experiências<br className="hero-line-break" /> para a web.</p><p className="hero-description">Transformo ideias em interfaces que fazem sentido. Meu trabalho está no encontro entre <span>design, desenvolvimento</span> e a vontade de tornar o digital mais humano.</p><Link href="#projetos" className="button hero-action">Conheça meu trabalho <Icon name="arrow" size={18} /></Link></div><div className="hero-bottom"><span className="hero-status"><i />Design com intenção. Código com cuidado.</span><Link href="#sobre" className="scroll-cue" aria-label="Ir para a seção sobre"><span>Continue explorando</span><span aria-hidden="true">↓</span></Link></div></section>
+    <section className="hero section" aria-labelledby="hero-heading"><div className="hero-content"><p className="hero-intro">{home.intro}</p><h1 id="hero-heading">{profile.name}.</h1><p className="hero-statement">{home.headline}</p><p className="hero-description">{home.description}</p><Link href="#projetos" className="button hero-action">{home.action} <Icon name="arrow" size={18} /></Link></div><div className="hero-bottom"><span className="hero-status"><i />Design com intenção. Código com cuidado.</span><Link href="#sobre" className="scroll-cue" aria-label="Ir para a seção sobre"><span>Continue explorando</span><span aria-hidden="true">↓</span></Link></div></section>
 
     <section id="sobre" className="section about-section" aria-labelledby="about-heading"><SectionHeading number="01" id="about-heading">Um pouco sobre mim</SectionHeading><div className="about-grid"><div className="about-copy"><p>Gosto de entender como as coisas funcionam — e de descobrir como elas podem funcionar melhor.</p><p>Foi essa curiosidade que me trouxe para o desenvolvimento web. Desde então, venho conectando <span className="accent">pensamento visual e código</span> para criar experiências simples de usar e agradáveis de explorar.</p><p>Acredito que os melhores produtos nascem da atenção aos detalhes: uma interação que faz sentido, um texto que orienta, uma página que funciona para todas as pessoas.</p><p>Algumas ferramentas que fazem parte do meu dia a dia:</p><ul className="skills-list">{["JavaScript (ES6+)", "TypeScript", "React", "Next.js", "HTML & CSS", "Figma"].map((skill) => <li key={skill}>{skill}</li>)}</ul><p className="demo-note">Uma apresentação provisória. A próxima história aqui pode ser a sua.</p></div><AboutArt /></div></section>
 

@@ -23,7 +23,8 @@ npm run start
 
 ## Personalizar
 
-- **Identidade, e-mail, experiências, projetos e artigos:** `src/lib/content.ts`.
+- **Identidade e apresentação principal (português):** `src/content/pt.json`. Há um arquivo `src/content/en.json` preparado, mas o idioma inglês ainda não está integrado à navegação.
+- **Experiências, projetos e artigos:** `src/lib/content.ts`.
 - **Texto da página inicial:** `src/app/page.tsx`.
 - **Cores, tipografia e layouts:** `src/app/globals.css`.
 - **Menu, links sociais e rodapé:** `src/components/site-shell.tsx`.
@@ -75,3 +76,5 @@ Space Grotesk e IBM Plex Mono são servidas localmente pelos pacotes Fontsource,
 Documentação de direção e decisões: [`docs/implementation/DESIGN.md`](docs/implementation/DESIGN.md).
 
 Resultados de testes e referências visuais: [`docs/implementation/QA.md`](docs/implementation/QA.md).
+
+Decisão sobre internacionalização e conteúdo: [`docs/adr/0001-internacionalizacao-e-conteudo.md`](docs/adr/0001-internacionalizacao-e-conteudo.md).

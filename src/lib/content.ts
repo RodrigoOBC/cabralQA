@@ -1,9 +1,6 @@
-export const profile = {
-  name: "Seu nome",
-  brand: "Studio Dev",
-  email: "ola@example.com",
-  description: "Desenvolvimento de interfaces, produtos digitais e experiências acessíveis para a web.",
-};
+import { getContent } from "./localized-content";
+
+export const profile = getContent("pt").site;
 
 export type Project = {
   slug: string;

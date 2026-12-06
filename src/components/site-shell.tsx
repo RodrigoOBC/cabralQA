@@ -5,13 +5,15 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Icon } from "./icon";
 import { profile } from "@/lib/content";
+import { getContent } from "@/lib/localized-content";
 
+const labels = getContent("pt").navigation;
 const navigation = [
-  { label: "Sobre", href: "/#sobre" },
-  { label: "Experiência", href: "/#experiencia" },
-  { label: "Projetos", href: "/#projetos" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contato", href: "/#contato" },
+  { label: labels.about, href: "/#sobre" },
+  { label: labels.experience, href: "/#experiencia" },
+  { label: labels.projects, href: "/#projetos" },
+  { label: labels.blog, href: "/blog" },
+  { label: labels.contact, href: "/#contato" },
 ];
 
 function Logo() {
@@ -73,9 +75,9 @@ export function SiteHeader() {
       <Link href="/" className="logo-link" aria-label="Studio Dev — início"><Logo /></Link>
       <nav className="desktop-nav" aria-label="Navegação principal">
         {navigation.map((item) => <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined}>{item.label}</Link>)}
-        <Link className="button button-small" href="/curriculo">Currículo</Link>
+        <Link className="button button-small" href="/curriculo">{labels.resume}</Link>
       </nav>
-      <button className="menu-toggle" onClick={() => setOpen(true)} aria-label="Abrir menu" aria-expanded={open} aria-controls="mobile-menu"><span /><span /><span /></button>
+      <button className="menu-toggle" onClick={() => setOpen(true)} aria-label={labels.openMenu} aria-expanded={open} aria-controls="mobile-menu"><span /><span /><span /></button>
     </header>
     <dialog ref={dialogRef} id="mobile-menu" className="mobile-menu" aria-labelledby="menu-title" onClose={closeMenu} onKeyDown={(event) => {
       if (event.key !== "Tab") return;
@@ -91,7 +93,7 @@ export function SiteHeader() {
       }
     }} onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>
       <div className="menu-panel">
-        <div className="menu-top"><span id="menu-title">Navegação</span><button className="close-menu" aria-label="Fechar menu" onClick={closeMenu}>×</button></div>
+        <div className="menu-top"><span id="menu-title">Navegação</span><button className="close-menu" aria-label={labels.closeMenu} onClick={closeMenu}>×</button></div>
         <nav aria-label="Navegação mobile">
           {navigation.map((item, index) => <Link key={item.href} href={item.href} onClick={closeMenu}><span className="menu-index">0{index + 1}</span>{item.label}</Link>)}
           <Link className="button" href="/curriculo" onClick={closeMenu}>Ver currículo</Link>

@@ -19,10 +19,13 @@ export function switchLocale(path: string, locale: Locale): string {
     throw new Error("Expected a root-relative URL");
   }
   const url = new URL(path, "https://local.invalid");
+  if (url.origin !== "https://local.invalid") {
+    throw new Error("Expected a root-relative URL");
+  }
   const segments = url.pathname.split("/");
   if (isLocale(segments[1])) segments[1] = locale;
   else segments.splice(1, 0, locale);
-  const pathname = segments.join("/") || `/${locale}`;
+  const pathname = segments.join("/").replace(new RegExp(`^/${locale}/$`), `/${locale}`);
   return `${pathname}${url.search}${url.hash}`;
 }
 
