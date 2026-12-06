@@ -1,0 +1,215 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { articles, projects, tags, tagSlug } from "../src/lib/content";
+
+test("Matrix palette and swapped desktop rails persist across breakpoints", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(0, 0, 0)");
+  await expect(page.locator(".hero-intro")).toHaveCSS("color", "rgb(57, 255, 20)");
+  for (const width of [1440, 1000]) {
+    await page.setViewportSize({ width, height: 900 });
+    const socials = await page.locator(".social-rail").boundingBox();
+    const email = await page.locator(".email-rail").boundingBox();
+    expect(socials).not.toBeNull();
+    expect(email).not.toBeNull();
+    expect(socials!.x).toBeGreaterThan(width / 2);
+    expect(email!.x).toBeLessThan(width / 2);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".social-rail")).toBeHidden();
+  await expect(page.locator(".footer-socials")).toBeVisible();
+});
+
+test("skip link and scroll-direction header remain keyboard accessible", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Pular para o conteúdo" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#conteudo$/);
+  await page.locator("body").click({ position: { x: 5, y: 120 } });
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 0); });
+  await expect(page.locator(".site-header")).not.toHaveClass(/is-scrolled/);
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await expect(page.locator(".site-header")).toHaveClass(/is-hidden/);
+  await page.evaluate(() => window.scrollTo(0, 350));
+  await expect(page.locator(".site-header")).not.toHaveClass(/is-hidden/);
+  await expect(page.locator(".site-header")).toHaveClass(/is-scrolled/);
+});
+
+test("experience tabs support every state and keyboard navigation", async ({ page }) => {
+  await page.goto("/");
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(5);
+  for (let index = 0; index < 5; index++) {
+    await tabs.nth(index).click();
+    await expect(tabs.nth(index)).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tabpanel")).toHaveCount(1);
+    await expect(page.getByRole("tabpanel")).toHaveAttribute("id", `experience-panel-${index}`);
+  }
+  await tabs.first().focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(tabs.nth(1)).toBeFocused();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("End");
+  await expect(tabs.last()).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(tabs.first()).toBeFocused();
+});
+
+test("project expansion is reversible and announces its state", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#project-list > li")).toHaveCount(6);
+  await page.getByRole("button", { name: "Mostrar mais" }).click();
+  await expect(page.locator("#project-list > li")).toHaveCount(projects.length - 3);
+  await expect(page.getByRole("button", { name: "Mostrar menos" })).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("button", { name: "Mostrar menos" }).click();
+  await expect(page.locator("#project-list > li")).toHaveCount(6);
+  await expect(page.getByRole("button", { name: "Mostrar mais" })).toBeInViewport();
+});
+
+test("mobile menu traps focus, closes with Escape, restores focus and follows anchors", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const opener = page.getByRole("button", { name: "Abrir menu" });
+  await opener.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(opener).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
+  await page.getByRole("link", { name: "Ver currículo", exact: true }).focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Fechar menu" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(opener).toBeFocused();
+  await expect(opener).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  await opener.click();
+  await dialog.getByRole("link", { name: "Projetos", exact: false }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(page).toHaveURL(/#projetos$/);
+});
+
+test("mobile archive preserves metadata through details controls", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/arquivo");
+  await expect(page.locator("tbody tr")).toHaveCount(projects.length);
+  const details = page.locator(".archive-details").first();
+  await expect(details).toBeVisible();
+  await details.locator("summary").click();
+  await expect(details).toHaveAttribute("open", "");
+  await expect(details.getByText("Produto digital", { exact: true })).toBeVisible();
+});
+
+test("drawer dismisses outside its panel and on a desktop resize", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  await page.mouse.click(10, 400);
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+});
+
+test("representative pages hydrate without browser errors or third-party requests", async ({ page }) => {
+  const errors: string[] = [];
+  const external: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("request", (request) => {
+    if (!request.url().startsWith("http://127.0.0.1:3000") && !request.url().startsWith("data:")) external.push(request.url());
+  });
+  for (const route of ["/", "/blog", `/blog/${articles[0].slug}`, "/arquivo", "/projetos/orbita", "/curriculo"]) {
+    await page.goto(route);
+    await expect(page.locator("h1")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+  }
+  expect(errors).toEqual([]);
+  expect(external).toEqual([]);
+});
+
+test("blog, tags and reading links navigate correctly", async ({ page }) => {
+  await page.goto("/blog");
+  await page.getByRole("heading", { name: articles[0].title }).getByRole("link").click();
+  await expect(page).toHaveURL(`/blog/${articles[0].slug}`);
+  await expect(page.locator("h1")).toHaveText(articles[0].title);
+  await page.getByRole("link", { name: "#Acessibilidade", exact: true }).click();
+  await expect(page).toHaveURL("/blog/tags/acessibilidade");
+  await page.getByRole("link", { name: "Todos os assuntos" }).click();
+  await expect(page.locator(".tag-index li")).toHaveCount(6);
+});
+
+test("clipboard actions copy original code and the demo address", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(`/blog/${articles[0].slug}`);
+  await page.getByRole("button", { name: "Copiar exemplo de CSS" }).click();
+  await expect(page.getByRole("button", { name: "Copiar exemplo de CSS" })).toHaveText("Copiado");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(":focus-visible");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Copiar e-mail de exemplo" }).click();
+  await expect(page.getByRole("button", { name: "E-mail copiado" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("ola@example.com");
+});
+
+test("all content routes, redirects and missing paths return appropriate responses", async ({ request }) => {
+  const routes = ["/", "/arquivo", "/blog", "/blog/tags", "/curriculo", "/robots.txt", ...articles.map((a) => `/blog/${a.slug}`), ...tags.map((tag) => `/blog/tags/${tagSlug(tag)}`), ...projects.map((p) => `/projetos/${p.slug}`)];
+  for (const route of routes) expect((await request.get(route)).status(), route).toBe(200);
+  expect((await request.get("/archive", { maxRedirects: 0 })).status()).toBe(308);
+  expect((await request.get("/pensieve", { maxRedirects: 0 })).status()).toBe(308);
+  for (const route of ["/pagina-inexistente", "/blog/nao-existe", "/blog/tags/nao-existe", "/projetos/nao-existe"]) {
+    expect((await request.get(route)).status(), route).toBe(404);
+  }
+});
+
+test("no horizontal overflow across viewport boundaries and landscape", async ({ page }) => {
+  const widths = [320, 375, 390, 480, 481, 600, 601, 768, 769, 1080, 1081, 1440, 1920];
+  for (const route of ["/", "/arquivo", "/blog", `/blog/${articles[0].slug}`, "/projetos/orbita"]) {
+    await page.goto(route);
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: width === 768 ? 500 : 900 });
+      const sizes = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+      expect(sizes.scroll, `${route} at ${width}px`).toBeLessThanOrEqual(sizes.client);
+    }
+  }
+});
+
+test("reduced motion keeps content readable without smooth scroll or hover movement", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await page.locator(".project-card").first().hover();
+  await expect(page.locator(".project-card").first()).toHaveCSS("transform", "none");
+  await expect(page.locator("#sobre")).toBeVisible();
+});
+
+test("WCAG A/AA automated checks on representative page families", async ({ page }) => {
+  for (const route of ["/", "/arquivo", "/blog", "/blog/tags", `/blog/${articles[0].slug}`, "/projetos/orbita", "/curriculo"]) {
+    await page.goto(route);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    expect(results.violations, `${route}: ${JSON.stringify(results.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })))}`).toEqual([]);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Abrir menu" }).click();
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("capture responsive reference screenshots", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [width, height] of [[1440, 900], [768, 1024], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: `docs/implementation/screenshots/home-${width}.png`, fullPage: true });
+    if (width === 1440) await page.screenshot({ path: "docs/implementation/screenshots/hero-desktop.png" });
+  }
+  for (const route of ["/arquivo", "/blog", `/blog/${articles[0].slug}`, "/projetos/orbita", "/curriculo"]) {
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
+      await page.goto(route);
+      await page.screenshot({ path: `docs/implementation/screenshots/${route.slice(1).replaceAll("/", "-")}-${width}.png`, fullPage: true });
+    }
+  }
+});

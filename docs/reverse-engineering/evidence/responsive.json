@@ -1,0 +1,614 @@
+[
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "components": [
+      {
+        "selector": "main",
+        "width": "1600px",
+        "height": "5821.94px",
+        "fontSize": "20px",
+        "padding": "0px 150px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "header",
+        "width": "1920px",
+        "height": "70px",
+        "fontSize": "20px",
+        "padding": "0px 50px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "fixed"
+      },
+      {
+        "selector": "section:first-of-type h2",
+        "width": "521.609px",
+        "height": "88px",
+        "fontSize": "80px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "section:first-of-type h3",
+        "width": "814.562px",
+        "height": "72px",
+        "fontSize": "80px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "#about .inner",
+        "width": "900px",
+        "height": "487.672px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "grid",
+        "gridTemplateColumns": "510px 340px",
+        "gap": "50px",
+        "position": "static"
+      },
+      {
+        "selector": "#jobs .inner",
+        "width": "700px",
+        "height": "390.781px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "[role=tablist]",
+        "width": "138.438px",
+        "height": "390.781px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": "#projects li",
+        "width": "1000px",
+        "height": "362.375px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "grid",
+        "gridTemplateColumns": "74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px",
+        "gap": "10px",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-content",
+        "width": "494.984px",
+        "height": "306.75px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-description",
+        "width": "494.984px",
+        "height": "122.172px",
+        "fontSize": "18px",
+        "padding": "25px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-image",
+        "width": "579.156px",
+        "height": "362.375px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".projects-grid",
+        "width": "1000px",
+        "height": "670.5px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "grid",
+        "gridTemplateColumns": "323.328px 323.328px 323.344px",
+        "gap": "15px",
+        "position": "relative"
+      },
+      {
+        "selector": "#contact",
+        "width": "600px",
+        "height": "507.594px",
+        "fontSize": "20px",
+        "padding": "100px 0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "components": [
+      {
+        "selector": "main",
+        "width": "768px",
+        "height": "6277.78px",
+        "fontSize": "20px",
+        "padding": "0px 50px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "header",
+        "width": "768px",
+        "height": "70px",
+        "fontSize": "20px",
+        "padding": "0px 25px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "fixed"
+      },
+      {
+        "selector": "section:first-of-type h2",
+        "width": "400.578px",
+        "height": "67.5781px",
+        "fontSize": "61.44px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "section:first-of-type h3",
+        "width": "625.562px",
+        "height": "55.2812px",
+        "fontSize": "61.44px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "#about .inner",
+        "width": "668px",
+        "height": "785.672px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "3fr 2fr",
+        "gap": "50px",
+        "position": "static"
+      },
+      {
+        "selector": "#jobs .inner",
+        "width": "668px",
+        "height": "414.172px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "[role=tablist]",
+        "width": "128.438px",
+        "height": "414.172px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": "#projects li",
+        "width": "668px",
+        "height": "417.969px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "grid",
+        "gridTemplateColumns": "46.5px 46.5px 46.5px 46.5px 46.5px 46.5px 46.5px 46.5px 46.5px 46.5px 46.5px 46.5px",
+        "gap": "10px",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-content",
+        "width": "668px",
+        "height": "417.969px",
+        "fontSize": "20px",
+        "padding": "40px 40px 30px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-description",
+        "width": "588px",
+        "height": "112.172px",
+        "fontSize": "18px",
+        "padding": "20px 0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-image",
+        "width": "668px",
+        "height": "417.969px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".projects-grid",
+        "width": "668px",
+        "height": "1010.16px",
+        "fontSize": "20px",
+        "padding": "0px",
+        "display": "grid",
+        "gridTemplateColumns": "326.5px 326.5px",
+        "gap": "15px",
+        "position": "relative"
+      },
+      {
+        "selector": "#contact",
+        "width": "600px",
+        "height": "445.594px",
+        "fontSize": "20px",
+        "padding": "80px 0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "components": [
+      {
+        "selector": "main",
+        "width": "390px",
+        "height": "7082.34px",
+        "fontSize": "18px",
+        "padding": "0px 25px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "header",
+        "width": "390px",
+        "height": "70px",
+        "fontSize": "18px",
+        "padding": "0px 25px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "fixed"
+      },
+      {
+        "selector": "section:first-of-type h2",
+        "width": "260.812px",
+        "height": "44px",
+        "fontSize": "40px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "section:first-of-type h3",
+        "width": "340px",
+        "height": "72px",
+        "fontSize": "40px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "#about .inner",
+        "width": "340px",
+        "height": "859.703px",
+        "fontSize": "18px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "3fr 2fr",
+        "gap": "50px",
+        "position": "static"
+      },
+      {
+        "selector": "#jobs .inner",
+        "width": "340px",
+        "height": "626.516px",
+        "fontSize": "18px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "[role=tablist]",
+        "width": "390px",
+        "height": "42px",
+        "fontSize": "18px",
+        "padding": "0px 0px 0px 25px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": "#projects li",
+        "width": "340px",
+        "height": "382.016px",
+        "fontSize": "18px",
+        "padding": "0px",
+        "display": "grid",
+        "gridTemplateColumns": "19.1562px 19.1562px 19.1562px 19.1562px 19.1562px 19.1562px 19.1562px 19.1562px 19.1562px 19.1562px 19.1562px 19.1562px",
+        "gap": "10px",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-content",
+        "width": "340px",
+        "height": "382.016px",
+        "fontSize": "18px",
+        "padding": "25px 25px 20px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-description",
+        "width": "290px",
+        "height": "159.953px",
+        "fontSize": "18px",
+        "padding": "20px 0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-image",
+        "width": "340px",
+        "height": "382.016px",
+        "fontSize": "18px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".projects-grid",
+        "width": "340px",
+        "height": "1898.66px",
+        "fontSize": "18px",
+        "padding": "0px",
+        "display": "grid",
+        "gridTemplateColumns": "340px",
+        "gap": "15px",
+        "position": "relative"
+      },
+      {
+        "selector": "#contact",
+        "width": "340px",
+        "height": "421.156px",
+        "fontSize": "18px",
+        "padding": "60px 0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "components": [
+      {
+        "selector": "main",
+        "width": "375px",
+        "height": "7110.02px",
+        "fontSize": "18px",
+        "padding": "0px 25px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "header",
+        "width": "375px",
+        "height": "70px",
+        "fontSize": "18px",
+        "padding": "0px 25px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "fixed"
+      },
+      {
+        "selector": "section:first-of-type h2",
+        "width": "260.812px",
+        "height": "44px",
+        "fontSize": "40px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "section:first-of-type h3",
+        "width": "325px",
+        "height": "72px",
+        "fontSize": "40px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "#about .inner",
+        "width": "325px",
+        "height": "849.203px",
+        "fontSize": "18px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "3fr 2fr",
+        "gap": "50px",
+        "position": "static"
+      },
+      {
+        "selector": "#jobs .inner",
+        "width": "325px",
+        "height": "626.516px",
+        "fontSize": "18px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      },
+      {
+        "selector": "[role=tablist]",
+        "width": "375px",
+        "height": "42px",
+        "fontSize": "18px",
+        "padding": "0px 0px 0px 25px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": "#projects li",
+        "width": "325px",
+        "height": "405.406px",
+        "fontSize": "18px",
+        "padding": "0px",
+        "display": "grid",
+        "gridTemplateColumns": "17.9062px 17.9062px 17.9062px 17.9062px 17.9062px 17.9062px 17.9062px 17.9062px 17.9062px 17.9062px 17.9062px 17.9062px",
+        "gap": "10px",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-content",
+        "width": "325px",
+        "height": "405.406px",
+        "fontSize": "18px",
+        "padding": "25px 25px 20px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-description",
+        "width": "275px",
+        "height": "183.344px",
+        "fontSize": "18px",
+        "padding": "20px 0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".project-image",
+        "width": "325px",
+        "height": "405.406px",
+        "fontSize": "18px",
+        "padding": "0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "relative"
+      },
+      {
+        "selector": ".projects-grid",
+        "width": "325px",
+        "height": "1898.66px",
+        "fontSize": "18px",
+        "padding": "0px",
+        "display": "grid",
+        "gridTemplateColumns": "325px",
+        "gap": "15px",
+        "position": "relative"
+      },
+      {
+        "selector": "#contact",
+        "width": "325px",
+        "height": "421.156px",
+        "fontSize": "18px",
+        "padding": "60px 0px",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "gap": "normal",
+        "position": "static"
+      }
+    ]
+  }
+]

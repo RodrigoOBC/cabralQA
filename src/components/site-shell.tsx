@@ -1,0 +1,119 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { Icon } from "./icon";
+import { profile } from "@/lib/content";
+
+const navigation = [
+  { label: "Sobre", href: "/#sobre" },
+  { label: "Experiência", href: "/#experiencia" },
+  { label: "Projetos", href: "/#projetos" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contato", href: "/#contato" },
+];
+
+function Logo() {
+  return <span className="logo-mark" aria-hidden="true"><span>sd<span className="logo-dot">.</span></span></span>;
+}
+
+function SocialLinks() {
+  return <>
+    <a href="https://github.com" aria-label="GitHub — link de exemplo" target="_blank" rel="noreferrer"><Icon name="github" /></a>
+    <a href="https://www.linkedin.com" aria-label="LinkedIn — link de exemplo" target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
+    <a href="/blog" aria-label="Ler o blog"><Icon name="code" /></a>
+  </>;
+}
+
+export function SiteHeader() {
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    let previous = window.scrollY;
+    const onScroll = () => {
+      const current = window.scrollY;
+      setScrolled(current > 30);
+      if (Math.abs(current - previous) > 5) {
+        setHidden(current > previous && current > 120);
+        previous = current;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (open && dialog && !dialog.open) dialog.showModal();
+    if (!open && dialog?.open) dialog.close();
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [open]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 769px)");
+    const closeOnDesktop = () => { if (media.matches) setOpen(false); };
+    media.addEventListener("change", closeOnDesktop);
+    return () => media.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  function closeMenu() { setOpen(false); }
+
+  return <>
+    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
+      <Link href="/" className="logo-link" aria-label="Studio Dev — início"><Logo /></Link>
+      <nav className="desktop-nav" aria-label="Navegação principal">
+        {navigation.map((item) => <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined}>{item.label}</Link>)}
+        <Link className="button button-small" href="/curriculo">Currículo</Link>
+      </nav>
+      <button className="menu-toggle" onClick={() => setOpen(true)} aria-label="Abrir menu" aria-expanded={open} aria-controls="mobile-menu"><span /><span /><span /></button>
+    </header>
+    <dialog ref={dialogRef} id="mobile-menu" className="mobile-menu" aria-labelledby="menu-title" onClose={closeMenu} onKeyDown={(event) => {
+      if (event.key !== "Tab") return;
+      const controls = [...event.currentTarget.querySelectorAll<HTMLButtonElement | HTMLAnchorElement>("button, a[href]")];
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }} onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>
+      <div className="menu-panel">
+        <div className="menu-top"><span id="menu-title">Navegação</span><button className="close-menu" aria-label="Fechar menu" onClick={closeMenu}>×</button></div>
+        <nav aria-label="Navegação mobile">
+          {navigation.map((item, index) => <Link key={item.href} href={item.href} onClick={closeMenu}><span className="menu-index">0{index + 1}</span>{item.label}</Link>)}
+          <Link className="button" href="/curriculo" onClick={closeMenu}>Ver currículo</Link>
+        </nav>
+        <span className="menu-caption">Ideias que ganham forma na web.</span>
+      </div>
+    </dialog>
+  </>;
+}
+
+export function SiteRails() {
+  return <>
+    <aside className="social-rail" aria-label="Links e redes de exemplo"><SocialLinks /><span className="rail-line" /></aside>
+    <aside className="email-rail" aria-label="Contato de exemplo"><a href={`mailto:${profile.email}`}>{profile.email}</a><span className="rail-line" /></aside>
+  </>;
+}
+
+export function SiteFooter() {
+  return <footer className="site-footer">
+    <div className="footer-socials"><SocialLinks /></div>
+    <Link href="/" className="footer-brand">Pensado com cuidado. Construído com código.</Link>
+    <p>Studio Dev <span aria-hidden="true">/</span> Portfólio demonstrativo</p>
+    <p className="footer-note">Conteúdo fictício, pronto para receber a sua história.</p>
+  </footer>;
+}

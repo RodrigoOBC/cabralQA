@@ -1,0 +1,222 @@
+{
+  "firstTab": {
+    "tag": "A",
+    "class": "skip-to-content",
+    "label": "Skip to Content",
+    "outline": "rgb(100, 255, 218) none 3px"
+  },
+  "header": [
+    {
+      "y": 0,
+      "height": "100px",
+      "transform": "none",
+      "shadow": "none",
+      "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+      "backdropFilter": "blur(10px)"
+    },
+    {
+      "y": 1,
+      "height": "100px",
+      "transform": "none",
+      "shadow": "none",
+      "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+      "backdropFilter": "blur(10px)"
+    },
+    {
+      "y": 10,
+      "height": "100px",
+      "transform": "none",
+      "shadow": "none",
+      "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+      "backdropFilter": "blur(10px)"
+    },
+    {
+      "y": 50,
+      "height": "70px",
+      "transform": "matrix(1, 0, 0, 1, 0, -70)",
+      "shadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -10px",
+      "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+      "backdropFilter": "blur(10px)"
+    },
+    {
+      "y": 100,
+      "height": "70px",
+      "transform": "matrix(1, 0, 0, 1, 0, -70)",
+      "shadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -10px",
+      "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+      "backdropFilter": "blur(10px)"
+    },
+    {
+      "y": 200,
+      "height": "70px",
+      "transform": "matrix(1, 0, 0, 1, 0, -70)",
+      "shadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -10px",
+      "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+      "backdropFilter": "blur(10px)"
+    },
+    {
+      "y": 150,
+      "height": "70px",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "shadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -10px",
+      "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+      "backdropFilter": "blur(10px)"
+    },
+    {
+      "y": 0,
+      "height": "100px",
+      "transform": "none",
+      "shadow": "none",
+      "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+      "backdropFilter": "blur(10px)"
+    }
+  ],
+  "tabArrowDown": {
+    "focus": "Apple",
+    "selected": [
+      "Upstatement"
+    ],
+    "tabIndices": [
+      0,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  "tabs": [
+    {
+      "selected": [
+        {
+          "id": "tab-0",
+          "label": "Upstatement"
+        }
+      ],
+      "visiblePanels": [
+        {
+          "id": "panel-0",
+          "height": 390.78125
+        }
+      ]
+    },
+    {
+      "selected": [
+        {
+          "id": "tab-1",
+          "label": "Apple"
+        }
+      ],
+      "visiblePanels": [
+        {
+          "id": "panel-1",
+          "height": 367.390625
+        }
+      ]
+    },
+    {
+      "selected": [
+        {
+          "id": "tab-2",
+          "label": "Scout Studio"
+        }
+      ],
+      "visiblePanels": [
+        {
+          "id": "panel-2",
+          "height": 230.4375
+        }
+      ]
+    },
+    {
+      "selected": [
+        {
+          "id": "tab-3",
+          "label": "Starry"
+        }
+      ],
+      "visiblePanels": [
+        {
+          "id": "panel-3",
+          "height": 334
+        }
+      ]
+    },
+    {
+      "selected": [
+        {
+          "id": "tab-4",
+          "label": "MullenLowe"
+        }
+      ],
+      "visiblePanels": [
+        {
+          "id": "panel-4",
+          "height": 263.828125
+        }
+      ]
+    }
+  ],
+  "projectCounts": {
+    "collapsed": 6,
+    "expanded": 14
+  },
+  "cardHover": {
+    "before": {
+      "transform": "none",
+      "shadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+      "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)"
+    },
+    "after": {
+      "transform": "matrix(1, 0, 0, 1, 0, -7)",
+      "shadow": "rgba(2, 12, 27, 0.7) 0px 20px 30px -15px",
+      "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)"
+    }
+  },
+  "menuFocus": [
+    {
+      "tag": "A",
+      "label": "About",
+      "href": "/#about"
+    },
+    {
+      "tag": "A",
+      "label": "Experience",
+      "href": "/#jobs"
+    },
+    {
+      "tag": "A",
+      "label": "Work",
+      "href": "/#projects"
+    },
+    {
+      "tag": "A",
+      "label": "Contact",
+      "href": "/#contact"
+    },
+    {
+      "tag": "A",
+      "label": "Resume",
+      "href": "/resume.pdf"
+    },
+    {
+      "tag": "BUTTON",
+      "label": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "label": "About",
+      "href": "/#about"
+    },
+    {
+      "tag": "A",
+      "label": "Experience",
+      "href": "/#jobs"
+    },
+    {
+      "tag": "A",
+      "label": "Work",
+      "href": "/#projects"
+    }
+  ]
+}

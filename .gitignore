@@ -388,4 +388,8 @@ $RECYCLE.BIN/
 
 # End of https://www.toptal.com/developers/gitignore/api/nextjs,node,python,linux,windows
 
+# Browser test output (curated screenshots live in docs/implementation/)
+/test-results/
+/playwright-report/
+
 
