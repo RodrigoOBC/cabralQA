@@ -1,0 +1,25 @@
+{
+  "site": {
+    "name": "Your name",
+    "brand": "Studio Dev",
+    "description": "A space to share projects and ideas.",
+    "email": "ola@example.com"
+  },
+  "navigation": {
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact",
+    "resume": "Resume",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "home": {
+    "intro": "Hello, I'm",
+    "headline": "I build experiences for the web.",
+    "description": "This is a demonstration space to showcase your work.",
+    "action": "Explore my work"
+  }
+}

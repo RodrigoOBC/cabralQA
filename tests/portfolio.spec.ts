@@ -1,6 +1,50 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { articles, projects, tags, tagSlug } from "../src/lib/content";
+import { formatLocalizedDate, htmlLang, isLocale, switchLocale } from "../src/lib/i18n";
+import { getContent } from "../src/lib/localized-content";
+
+test("generic content is loaded from matching locale files", () => {
+  expect(getContent("pt").site.name).toBe("Seu nome");
+  expect(getContent("en").site.name).toBe("Your name");
+  expect(Object.keys(getContent("pt").navigation).sort()).toEqual(Object.keys(getContent("en").navigation).sort());
+});
+
+test("localized pages load generic content and preserve the destination when switching", async ({ page }) => {
+  await page.goto("/pt");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Seu nome");
+  await page.getByRole("link", { name: "English" }).first().click();
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your name");
+  await page.goto("/en/blog/interfaces-que-incluem?source=test#conteudo");
+  await page.getByRole("link", { name: "Português" }).first().click();
+  await expect(page).toHaveURL(/\/pt\/blog\/interfaces-que-incluem\?source=test#conteudo$/);
+});
+
+test("legacy paths redirect to Portuguese and invalid locales return 404", async ({ request }) => {
+  const home = await request.get("/", { maxRedirects: 0 });
+  expect(home.status()).toBe(308);
+  expect(home.headers().location).toBe("/pt");
+  const archive = await request.get("/arquivo", { maxRedirects: 0 });
+  expect(archive.status()).toBe(308);
+  expect(archive.headers().location).toBe("/pt/arquivo");
+  expect((await request.get("/fr")).status()).toBe(404);
+});
+
+test("locale helpers preserve paths, queries and anchors", () => {
+  expect(isLocale("pt")).toBe(true);
+  expect(isLocale("en")).toBe(true);
+  expect(isLocale("fr")).toBe(false);
+  expect(htmlLang("pt")).toBe("pt-BR");
+  expect(htmlLang("en")).toBe("en");
+  expect(switchLocale("/pt/blog/example?from=home#section", "en")).toBe("/en/blog/example?from=home#section");
+  expect(switchLocale("/blog", "pt")).toBe("/pt/blog");
+  expect(() => switchLocale("//example.com", "en")).toThrow();
+  expect(formatLocalizedDate("2026-05-18", "pt")).toBe("18 de maio de 2026");
+  expect(formatLocalizedDate("2026-05-18", "en")).toBe("May 18, 2026");
+});
 
 test("Matrix palette and swapped desktop rails persist across breakpoints", async ({ page }) => {
   await page.goto("/");
