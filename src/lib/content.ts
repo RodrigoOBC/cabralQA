@@ -32,8 +32,10 @@ export const projects: Project[] = [
   { slug: "grade-fluida", title: "Grade fluida", description: "Explorações de layout responsivo com CSS moderno.", technologies: ["CSS Grid", "HTML"], year: 2022, category: "Experimento", variant: "analytics" },
 ];
 
+// Liste as empresas e, dentro de cada empresa, os cargos do mais recente ao mais antigo.
 export const experiences = [
   { company: "Radix", role: "Estagiario em qualidade de software", period: "2019 — presente", description: "Interfaces para produtos que precisam funcionar bem para pessoas diferentes.", bullets: ["Construção de interfaces responsivas com React e TypeScript.", "Colaboração entre design e desenvolvimento para criar componentes consistentes.", "Acessibilidade, testes e performance como parte do processo, não como acabamento."] },
+  { company: "Radix", role: "Cargo de exemplo", period: "Período de exemplo", description: "Substitua este cargo e suas descrições por uma experiência real.", bullets: ["Adicione aqui uma responsabilidade ou conquista."] },
   { company: "Coletivo Norte", role: "Engenharia de interfaces", period: "2024 — 2025", description: "Um time pequeno, problemas interessantes e espaço para experimentar.", bullets: ["Criação de uma biblioteca compartilhada de componentes.", "Melhoria de jornadas e formulários a partir de testes de usabilidade.", "Documentação de decisões para facilitar a evolução do produto."] },
   { company: "Laboratório Web", role: "Desenvolvimento de produtos", period: "2023 — 2024", description: "Da primeira ideia ao protótipo navegável.", bullets: ["Prototipação de experiências e validação de soluções.", "Integração de APIs e tratamento de estados vazios e de erro.", "Testes de interfaces em diferentes tamanhos e formas de interação."] },
   { company: "Projetos livres", role: "Design e código", period: "2022 — 2023", description: "Aprender fazendo, compartilhando e refazendo.", bullets: ["Experimentos com tipografia, animação e layouts fluidos.", "Pequenas ferramentas para resolver necessidades do dia a dia.", "Registro dos aprendizados em artigos e exemplos práticos."] },

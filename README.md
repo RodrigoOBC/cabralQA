@@ -25,6 +25,7 @@ npm run start
 
 - **Identidade e apresentação principal (português):** `src/content/pt.json`. Há um arquivo `src/content/en.json` preparado, mas o idioma inglês ainda não está integrado à navegação.
 - **Experiências, projetos e artigos:** `src/lib/content.ts`.
+- **Cargos na mesma empresa:** adicione uma entrada por cargo com o mesmo nome de empresa, em ordem do mais recente ao mais antigo. O primeiro cargo da empresa abre por padrão; os demais começam fechados. O cargo de exemplo da Radix deve ser substituído por dados reais.
 - **Texto da página inicial:** `src/app/page.tsx`.
 - **Cores, tipografia e layouts:** `src/app/globals.css`.
 - **Menu, links sociais e rodapé:** `src/components/site-shell.tsx`.

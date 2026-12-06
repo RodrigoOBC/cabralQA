@@ -124,6 +124,34 @@ test("experience tabs support every state and keyboard navigation", async ({ pag
   await expect(tabs.first()).toBeFocused();
 });
 
+test("company roles expand exclusively and reset to the most recent role", async ({ page }) => {
+  await page.goto("/pt");
+  const radix = page.getByRole("tab", { name: "Radix" });
+  await radix.click();
+  const panel = page.getByRole("tabpanel");
+  const recent = panel.getByRole("button", { name: /Estagiario em qualidade de software/ });
+  const example = panel.getByRole("button", { name: /Cargo de exemplo/ });
+  await expect(recent).toHaveAttribute("aria-expanded", "true");
+  await expect(example).toHaveAttribute("aria-expanded", "false");
+  await expect(example).toContainText("Período de exemplo");
+  const recentContent = page.locator(`#${await recent.getAttribute("aria-controls")}`);
+  const exampleContent = page.locator(`#${await example.getAttribute("aria-controls")}`);
+  await expect(recentContent).toBeVisible();
+  await expect(exampleContent).toBeHidden();
+  await example.focus();
+  await page.keyboard.press("Enter");
+  await expect(example).toHaveAttribute("aria-expanded", "true");
+  await expect(exampleContent).toBeVisible();
+  await expect(recentContent).toBeHidden();
+  await page.keyboard.press("Space");
+  await expect(example).toHaveAttribute("aria-expanded", "false");
+  await expect(exampleContent).toBeHidden();
+  await page.getByRole("tab", { name: "Coletivo Norte" }).click();
+  await radix.click();
+  await expect(recent).toHaveAttribute("aria-expanded", "true");
+  await expect(example).toHaveAttribute("aria-expanded", "false");
+});
+
 test("project expansion is reversible and announces its state", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#project-list > li")).toHaveCount(6);
