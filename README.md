@@ -1,8 +1,8 @@
 # Studio Dev
 
-Portfólio demonstrativo em **Next.js App Router + TypeScript**, inspirado na direção visual documentada em [`docs/reverse-engineering/`](docs/reverse-engineering/README.md).
+Portfólio demonstrativo em **Next.js App Router + TypeScript**.
 
-Inclui página inicial, experiências com abas, projetos expansíveis, arquivo, estudos de caso, blog, filtros por assunto, currículo imprimível e página 404. Todo o conteúdo é provisório e original; não foram reutilizados dados pessoais, textos, fontes ou imagens da autora do site de referência.
+Inclui página inicial, experiências com abas, projetos expansíveis, arquivo, estudos de caso, blog, filtros por assunto, currículo imprimível e página 404. Todo o conteúdo é provisório e demonstrativo.
 
 ## Rodar localmente
 

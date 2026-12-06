@@ -48,18 +48,18 @@ Dezoito imagens em [`screenshots/`](screenshots/), incluindo:
 - [Projeto desktop](screenshots/projetos-orbita-1440.png)
 - [Currículo mobile](screenshots/curriculo-390.png)
 
-## Diferenças intencionais da referência
+## Características da implementação
 
-Esta é uma adaptação autorizada com conteúdo original, não uma cópia pixel-perfect:
+O portfólio inclui:
 
 - Identidade, textos, projetos, experiências, ícones e visuais originais/demonstrativos.
-- Fontes abertas em substituição às fontes extraídas da referência.
+- Fontes abertas distribuídas localmente.
 - Blog incluído na navegação principal.
 - Estudos de projeto locais, sem destinos externos fictícios.
 - Projetos destacados empilhados no mobile, mantendo suas ilustrações legíveis.
 - Conteúdo não depende de animações de entrada para ficar visível.
 - Sem analytics, imagem pessoal ou shell offline vazio.
-- Currículo imprimível demonstrativo em vez de copiar o PDF original.
+- Currículo imprimível demonstrativo.
 - Metadados não indexáveis até a personalização.
 
 ## Limitações
