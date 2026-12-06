@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { projects } from "@/lib/content";
 import { Icon } from "@/components/icon";
 

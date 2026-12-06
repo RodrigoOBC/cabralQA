@@ -68,6 +68,9 @@ svg { flex: none; vertical-align: middle; }
 .logo-link:hover .logo-mark::before { transform: translateX(-3px); }
 .logo-link:hover .logo-mark::after { transform: translateX(3px); }
 .desktop-nav { display: flex; align-items: center; gap: 30px; font-family: var(--mono); font-size: 11px; }
+.language-switcher { display: flex; gap: 10px; align-items: center; font-family: var(--mono); font-size: 11px; }
+.language-switcher a { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 44px; }
+.language-switcher a[aria-current="true"] { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
 .desktop-nav > a:not(.button) { display: flex; min-height: 44px; align-items: center; }
 .desktop-nav a[aria-current="page"] { color: var(--accent); }
 .menu-toggle { display: none; width: 48px; height: 48px; padding: 10px 5px; border: 0; background: transparent; align-items: flex-end; justify-content: center; flex-direction: column; gap: 6px; }

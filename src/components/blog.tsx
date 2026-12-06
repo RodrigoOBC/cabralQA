@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./localized-link";
 import { articles, dateLabel, tagSlug, type Article } from "@/lib/content";
 import { Icon } from "./icon";
 

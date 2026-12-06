@@ -1,17 +1,22 @@
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { AboutArt, ProjectArt } from "@/components/project-art";
 import { ExperienceTabs, ProjectGrid, CopyEmail } from "@/components/portfolio-interactions";
 import { BlogPreview } from "@/components/blog";
 import { Icon } from "@/components/icon";
-import { profile, projects } from "@/lib/content";
 import { getContent } from "@/lib/localized-content";
+import { isLocale } from "@/lib/i18n";
+import { getPortfolioContent } from "@/content/portfolio";
+import { notFound } from "next/navigation";
 
 function SectionHeading({ number, children, id }: { number: string; children: React.ReactNode; id: string }) {
   return <h2 className="numbered-heading" id={id}><span aria-hidden="true">{number}.</span>{children}<i aria-hidden="true" /></h2>;
 }
 
-export default function Home() {
-  const { home } = getContent("pt");
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { home } = getContent(locale);
+  const { profile, projects } = getPortfolioContent(locale);
   return <main id="conteudo" className="home-main">
     <section className="hero section" aria-labelledby="hero-heading"><div className="hero-content"><p className="hero-intro">{home.intro}</p><h1 id="hero-heading">{profile.name}.</h1><p className="hero-statement">{home.headline}</p><p className="hero-description">{home.description}</p><Link href="#projetos" className="button hero-action">{home.action} <Icon name="arrow" size={18} /></Link></div><div className="hero-bottom"><span className="hero-status"><i />Design com intenção. Código com cuidado.</span><Link href="#sobre" className="scroll-cue" aria-label="Ir para a seção sobre"><span>Continue explorando</span><span aria-hidden="true">↓</span></Link></div></section>
 

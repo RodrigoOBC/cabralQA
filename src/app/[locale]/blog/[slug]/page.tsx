@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { notFound } from "next/navigation";
 import { articles, dateLabel } from "@/lib/content";
 import { Tags } from "@/components/blog";

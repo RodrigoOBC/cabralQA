@@ -1,34 +1,54 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./localized-link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Icon } from "./icon";
 import { profile } from "@/lib/content";
 import { getContent } from "@/lib/localized-content";
+import { isLocale, switchLocale, type Locale } from "@/lib/i18n";
 
-const labels = getContent("pt").navigation;
-const navigation = [
-  { label: labels.about, href: "/#sobre" },
-  { label: labels.experience, href: "/#experiencia" },
-  { label: labels.projects, href: "/#projetos" },
-  { label: labels.blog, href: "/blog" },
-  { label: labels.contact, href: "/#contato" },
-];
+function useLocale(): Locale {
+  const segment = usePathname().split("/")[1];
+  return isLocale(segment) ? segment : "pt";
+}
+
+function LanguageSwitcher() {
+  const pathname = usePathname();
+  const locale = useLocale();
+  return <nav className="language-switcher" aria-label={getContent(locale).navigation.language}>
+    {(["pt", "en"] as const).map((target) => <a key={target} href={switchLocale(pathname, target)}
+      lang={target === "pt" ? "pt-BR" : "en"} aria-label={target === "pt" ? "Português" : "English"}
+      aria-current={target === locale ? "true" : undefined}
+      onClick={(event) => {
+        event.preventDefault();
+        window.location.assign(switchLocale(`${window.location.pathname}${window.location.search}${window.location.hash}`, target));
+      }}>{target.toUpperCase()}</a>)}
+  </nav>;
+}
 
 function Logo() {
-  return <span className="logo-mark" aria-hidden="true"><span>sd<span className="logo-dot">.</span></span></span>;
+  return <span className="logo-mark" aria-hidden="true"><span>RC<span className="logo-dot">.</span></span></span>;
 }
 
 function SocialLinks() {
   return <>
     <a href="https://github.com" aria-label="GitHub — link de exemplo" target="_blank" rel="noreferrer"><Icon name="github" /></a>
     <a href="https://www.linkedin.com" aria-label="LinkedIn — link de exemplo" target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
-    <a href="/blog" aria-label="Ler o blog"><Icon name="code" /></a>
+    <Link href="/blog" aria-label="Ler o blog"><Icon name="code" /></Link>
   </>;
 }
 
 export function SiteHeader() {
+  const locale = useLocale();
+  const labels = getContent(locale).navigation;
+  const navigation = [
+    { label: labels.about, href: "/#sobre" },
+    { label: labels.experience, href: "/#experiencia" },
+    { label: labels.projects, href: "/#projetos" },
+    { label: labels.blog, href: "/blog" },
+    { label: labels.contact, href: "/#contato" },
+  ];
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -76,6 +96,7 @@ export function SiteHeader() {
       <nav className="desktop-nav" aria-label="Navegação principal">
         {navigation.map((item) => <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined}>{item.label}</Link>)}
         <Link className="button button-small" href="/curriculo">{labels.resume}</Link>
+        <LanguageSwitcher />
       </nav>
       <button className="menu-toggle" onClick={() => setOpen(true)} aria-label={labels.openMenu} aria-expanded={open} aria-controls="mobile-menu"><span /><span /><span /></button>
     </header>
@@ -98,6 +119,7 @@ export function SiteHeader() {
           {navigation.map((item, index) => <Link key={item.href} href={item.href} onClick={closeMenu}><span className="menu-index">0{index + 1}</span>{item.label}</Link>)}
           <Link className="button" href="/curriculo" onClick={closeMenu}>Ver currículo</Link>
         </nav>
+        <LanguageSwitcher />
         <span className="menu-caption">Ideias que ganham forma na web.</span>
       </div>
     </dialog>

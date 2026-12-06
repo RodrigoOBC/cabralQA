@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./localized-link";
 import { useRef, useState } from "react";
 import { experiences, profile, projects } from "@/lib/content";
 import { Icon } from "./icon";

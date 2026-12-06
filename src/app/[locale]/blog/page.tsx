@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { articles } from "@/lib/content";
 import { PostCard } from "@/components/blog";
 import { Icon } from "@/components/icon";

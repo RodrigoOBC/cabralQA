@@ -144,7 +144,7 @@ test("mobile menu traps focus, closes with Escape, restores focus and follows an
   await expect(dialog).toBeVisible();
   await expect(opener).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
-  await page.getByRole("link", { name: "Ver currículo", exact: true }).focus();
+  await dialog.getByRole("link", { name: "English" }).focus();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Fechar menu" })).toBeFocused();
   await page.keyboard.press("Escape");
@@ -200,10 +200,10 @@ test("representative pages hydrate without browser errors or third-party request
 test("blog, tags and reading links navigate correctly", async ({ page }) => {
   await page.goto("/blog");
   await page.getByRole("heading", { name: articles[0].title }).getByRole("link").click();
-  await expect(page).toHaveURL(`/blog/${articles[0].slug}`);
+  await expect(page).toHaveURL(`/pt/blog/${articles[0].slug}`);
   await expect(page.locator("h1")).toHaveText(articles[0].title);
   await page.getByRole("link", { name: "#Acessibilidade", exact: true }).click();
-  await expect(page).toHaveURL("/blog/tags/acessibilidade");
+  await expect(page).toHaveURL("/pt/blog/tags/acessibilidade");
   await page.getByRole("link", { name: "Todos os assuntos" }).click();
   await expect(page.locator(".tag-index li")).toHaveCount(6);
 });
