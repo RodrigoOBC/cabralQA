@@ -1,0 +1,58 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { experiences, profile, projects } from "@/lib/content";
+import { Icon } from "./icon";
+
+export function ExperienceTabs() {
+  const [active, setActive] = useState(0);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  return <div className="experience-inner">
+    <div className="experience-tabs" role="tablist" aria-label="Experiências demonstrativas">
+      {experiences.map((experience, index) => <button key={experience.company} ref={(element) => { refs.current[index] = element; }} role="tab" id={`experience-tab-${index}`} aria-selected={active === index} aria-controls={`experience-panel-${index}`} tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)} onKeyDown={(event) => {
+        let next = index;
+        if (["ArrowDown", "ArrowRight"].includes(event.key)) next = (index + 1) % experiences.length;
+        else if (["ArrowUp", "ArrowLeft"].includes(event.key)) next = (index - 1 + experiences.length) % experiences.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = experiences.length - 1;
+        else return;
+        event.preventDefault();
+        setActive(next);
+        refs.current[next]?.focus();
+        refs.current[next]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }}>{experience.company}</button>)}
+    </div>
+    <div className="experience-panels">{experiences.map((experience, index) => <div key={experience.company} role="tabpanel" id={`experience-panel-${index}`} aria-labelledby={`experience-tab-${index}`} hidden={active !== index} tabIndex={0}>
+      <h3>{experience.role}<br className="mobile-role-break" /><span> @ {experience.company}</span></h3><p className="experience-period">{experience.period}</p><p className="experience-description">{experience.description}</p><ul className="triangle-list">{experience.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+    </div>)}</div>
+  </div>;
+}
+
+export function ProjectGrid() {
+  const [expanded, setExpanded] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const cards = projects.slice(3);
+  return <>
+    <ul className="project-grid" id="project-list">{cards.slice(0, expanded ? cards.length : 6).map((project) => <li key={project.slug} className="project-card"><div className="card-top"><Icon name="folder" size={36} /><Link href={`/projetos/${project.slug}`} aria-label={`Ver estudo de ${project.title}`}><Icon name="external" /></Link></div><h3><Link className="stretched-link" href={`/projetos/${project.slug}`}>{project.title}</Link></h3><p>{project.description}</p><ul className="tech-list">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul></li>)}</ul>
+    <div className="expand-control"><button ref={buttonRef} className="button" aria-expanded={expanded} aria-controls="project-list" onClick={() => {
+      if (expanded) {
+        // Keep the control visible when the preceding grid becomes shorter.
+        setExpanded(false);
+        requestAnimationFrame(() => buttonRef.current?.scrollIntoView({ block: "center", behavior: "instant" }));
+      } else setExpanded(true);
+    }}>{expanded ? "Mostrar menos" : "Mostrar mais"}</button><span className="sr-only" role="status">{expanded ? `${cards.length} projetos visíveis` : "6 projetos visíveis"}</span></div>
+  </>;
+}
+
+export function CopyEmail() {
+  const [state, setState] = useState<"idle" | "copied" | "error">("idle");
+  return <div className="copy-email"><button onClick={async () => {
+    try { await navigator.clipboard.writeText(profile.email); setState("copied"); }
+    catch { setState("error"); }
+  }}><Icon name={state === "copied" ? "check" : "copy"} size={15} /><span>{state === "copied" ? "E-mail copiado" : "Copiar e-mail de exemplo"}</span></button><span className="sr-only" role="status">{state === "error" ? `Não foi possível copiar. Endereço: ${profile.email}` : state === "copied" ? "Endereço de exemplo copiado." : ""}</span></div>;
+}
+
+export function PrintButton() {
+  return <button className="button" onClick={() => window.print()}><Icon name="download" size={17} />Imprimir / salvar PDF</button>;
+}

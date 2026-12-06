@@ -1,0 +1,25 @@
+{
+  "target": "https://v4.brittanychiang.com/",
+  "inspected": "2026-12-05",
+  "confirmed": {
+    "generator": "Gatsby 3.4.1",
+    "styledComponentsVersion": "5.3.0",
+    "webpackRuntime": "/webpack-runtime-ceebb9a1f8ea8d2d47fc.js",
+    "gatsbyRoot": "___gatsby",
+    "analyticsScriptHosts": ["www.googletagmanager.com", "www.google-analytics.com"],
+    "appBundleStringSignals": ["IntersectionObserver", "gatsby-image"],
+    "normalMotionRevealElementCount": 15,
+    "unrevealedSample": {
+      "attribute": "data-sr-id",
+      "opacity": "0",
+      "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 20, 0, 1)"
+    }
+  },
+  "inferred": {
+    "react": "High confidence: Gatsby architecture and hydrated UI; exact React version not established.",
+    "scrollReveal": "Likely: data-sr-id attributes and html.sr; package/version not independently established.",
+    "staticPageGeneration": "High confidence: Gatsby markup, page-specific chunks and pre-rendered HTML."
+  },
+  "unverified": ["React version", "source repository dependency versions", "backend or CMS", "hosting provider", "complete offline behavior", "exact scroll-reveal trigger threshold"],
+  "method": "Browser DOM/CSSOM inspection and limited string checks in public JavaScript responses. No bundles or reusable assets retained."
+}

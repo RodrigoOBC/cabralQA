@@ -1,0 +1,47 @@
+{
+  "menu": {
+    "open": {
+      "bodyClass": "blur",
+      "mainFilter": "blur(5px) brightness(0.7)",
+      "aside": [
+        {
+          "class": "menu__StyledSidebar-sdn9y6-2 hvIjsh",
+          "styles": {
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "width": "292.5px",
+            "position": "fixed"
+          }
+        }
+      ],
+      "expandedAttributePresent": false
+    },
+    "afterEscape": {
+      "bodyClass": "",
+      "buttonExpanded": null,
+      "mainFilter": "none"
+    }
+  },
+  "discovery": [
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "type": "text/plain; charset=utf-8",
+      "body": "User-agent: *\nAllow: /\nSitemap: https://brittanychiang.com/sitemap.xml\nHost: https://brittanychiang.com\n"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 404,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/sitemap-index.xml",
+      "status": 404,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/sitemap-0.xml",
+      "status": 404,
+      "type": "text/html; charset=utf-8"
+    }
+  ]
+}

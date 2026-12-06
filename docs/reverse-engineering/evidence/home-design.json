@@ -1,0 +1,4486 @@
+{
+  "url": "https://v4.brittanychiang.com/",
+  "capturedAt": "2026-12-05T18:44:14.861Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "customProperties": {
+    "--fz-xl": "20px",
+    "--slate": "#8892b0",
+    "--ham-before-active": "top 0.1s ease-out,opacity 0.1s ease-out 0.12s",
+    "--navy-shadow": "rgba(2,12,27,0.7)",
+    "--green": "#64ffda",
+    "--pink": "#f57dff",
+    "--fz-xs": "13px",
+    "--font-sans": "'Calibre','Inter','San Francisco','SF Pro Text',-apple-system,system-ui,sans-serif",
+    "--transition": "all 0.25s cubic-bezier(0.645,0.045,0.355,1)",
+    "--easing": "cubic-bezier(0.645,0.045,0.355,1)",
+    "--fz-heading": "32px",
+    "--light-slate": "#a8b2d1",
+    "--fz-md": "16px",
+    "--border-radius": "4px",
+    "--white": "#e6f1ff",
+    "--hamburger-width": "30px",
+    "--lightest-slate": "#ccd6f6",
+    "--dark-slate": "#495670",
+    "--ham-after": "bottom 0.1s ease-in 0.25s,transform 0.22s cubic-bezier(0.55,0.055,0.675,0.19)",
+    "--nav-scroll-height": "70px",
+    "--nav-height": "100px",
+    "--fz-sm": "14px",
+    "--fz-lg": "18px",
+    "--tab-width": "120px",
+    "--ham-before": "top 0.1s ease-in 0.25s,opacity 0.1s ease-in",
+    "--tab-height": "42px",
+    "--navy": "#0a192f",
+    "--font-mono": "'SF Mono','Fira Code','Fira Mono','Roboto Mono',monospace",
+    "--fz-xxs": "12px",
+    "--green-tint": "rgba(100,255,218,0.1)",
+    "--fz-xxl": "22px",
+    "--lightest-navy": "#233554",
+    "--blue": "#57cbff",
+    "--ham-after-active": "bottom 0.1s ease-out,transform 0.22s cubic-bezier(0.215,0.61,0.355,1) 0.12s",
+    "--light-navy": "#112240",
+    "--dark-navy": "#020c1b"
+  },
+  "components": [
+    {
+      "selector": "html",
+      "elements": [
+        {
+          "tag": "HTML",
+          "classes": "sr",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 1430,
+            "height": 5829.9375
+          },
+          "styles": {
+            "fontFamily": "\"Times New Roman\"",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "1430px",
+            "height": "5829.94px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "body",
+      "elements": [
+        {
+          "tag": "BODY",
+          "classes": "",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 1430,
+            "height": 5829.9375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgb(10, 25, 47)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "1430px",
+            "height": "5829.94px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "header",
+      "elements": [
+        {
+          "tag": "HEADER",
+          "classes": "nav__StyledHeader-ghklvd-0 hLTFFw",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 1430,
+            "height": 100
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(10, 25, 47, 0.85)",
+            "padding": "0px 50px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "1430px",
+            "height": "100px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "fixed",
+            "top": "0px",
+            "zIndex": "11",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "HEADER",
+          "classes": "",
+          "box": {
+            "x": 243,
+            "y": 4280.84375,
+            "width": 267.328125,
+            "height": 199.65625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.328px",
+            "height": "199.656px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "HEADER",
+          "classes": "",
+          "box": {
+            "x": 581.328125,
+            "y": 4280.84375,
+            "width": 267.328125,
+            "height": 175.46875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.328px",
+            "height": "175.469px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "HEADER",
+          "classes": "",
+          "box": {
+            "x": 919.65625,
+            "y": 4280.84375,
+            "width": 267.34375,
+            "height": 199.65625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.344px",
+            "height": "199.656px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "HEADER",
+          "classes": "",
+          "box": {
+            "x": 243,
+            "y": 4600.5,
+            "width": 267.328125,
+            "height": 219.65625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.328px",
+            "height": "219.656px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "HEADER",
+          "classes": "",
+          "box": {
+            "x": 581.328125,
+            "y": 4600.5,
+            "width": 267.328125,
+            "height": 153.375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.328px",
+            "height": "153.375px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "HEADER",
+          "classes": "",
+          "box": {
+            "x": 919.65625,
+            "y": 4600.5,
+            "width": 267.34375,
+            "height": 245.84375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.344px",
+            "height": "245.844px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "nav",
+      "elements": [
+        {
+          "tag": "NAV",
+          "classes": "nav__StyledNav-ghklvd-1 kFCHyX",
+          "box": {
+            "x": 50,
+            "y": 29,
+            "width": 1330,
+            "height": 42
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "1330px",
+            "height": "42px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "12",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "NAV",
+          "classes": "",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "100%",
+            "height": "auto",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "main",
+      "elements": [
+        {
+          "tag": "MAIN",
+          "classes": "pages__StyledMainContainer-sc-1tzx2o8-0 ePyBYl fillHeight",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 1430,
+            "height": 5641.9375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px 150px",
+            "margin": "0px",
+            "maxWidth": "1600px",
+            "width": "1430px",
+            "height": "5641.94px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "section",
+      "elements": [
+        {
+          "tag": "SECTION",
+          "classes": "hero__StyledHeroSection-sc-116xg8t-0 jnUoFC",
+          "box": {
+            "x": 215,
+            "y": 0,
+            "width": 1000,
+            "height": 900
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 65px",
+            "maxWidth": "1000px",
+            "width": "1000px",
+            "height": "900px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "SECTION",
+          "classes": "about__StyledAboutSection-sc-1ownso9-0 bNXWUU",
+          "box": {
+            "x": 265,
+            "y": 920,
+            "width": 900,
+            "height": 772.859375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "100px 0px",
+            "margin": "0px 115px",
+            "maxWidth": "900px",
+            "width": "900px",
+            "height": "772.859px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "matrix(1, 0, 0, 1, 0, 20)",
+            "transition": "all",
+            "opacity": "0",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "SECTION",
+          "classes": "jobs__StyledJobsSection-sc-59sdss-0 jdfosx",
+          "box": {
+            "x": 365,
+            "y": 1692.859375,
+            "width": 700,
+            "height": 675.96875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "100px 0px",
+            "margin": "0px 215px",
+            "maxWidth": "700px",
+            "width": "700px",
+            "height": "675.969px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "matrix(1, 0, 0, 1, 0, 20)",
+            "transition": "all",
+            "opacity": "0",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "SECTION",
+          "classes": "",
+          "box": {
+            "x": 215,
+            "y": 2348.828125,
+            "width": 1000,
+            "height": 1665.640625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "100px 0px",
+            "margin": "0px 65px",
+            "maxWidth": "1000px",
+            "width": "1000px",
+            "height": "1665.64px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "SECTION",
+          "classes": "projects__StyledProjectsSection-sc-1v1fime-0 iavbTH",
+          "box": {
+            "x": 215,
+            "y": 4014.46875,
+            "width": 1000,
+            "height": 1119.875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "100px 0px",
+            "margin": "0px 65px",
+            "maxWidth": "1000px",
+            "width": "1000px",
+            "height": "1119.88px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "SECTION",
+          "classes": "contact__StyledContactSection-sc-1m8df4t-0 fMdyDu",
+          "box": {
+            "x": 415,
+            "y": 5154.34375,
+            "width": 600,
+            "height": 507.59375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "100px 0px",
+            "margin": "0px 265px 100px",
+            "maxWidth": "600px",
+            "width": "600px",
+            "height": "507.594px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "matrix(1, 0, 0, 1, 0, 20)",
+            "transition": "all",
+            "opacity": "0",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "h1",
+      "elements": [
+        {
+          "tag": "H1",
+          "classes": "",
+          "box": {
+            "x": 219,
+            "y": 241.203125,
+            "width": 138.46875,
+            "height": 17.59375
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "17.6px",
+            "letterSpacing": "normal",
+            "color": "rgb(100, 255, 218)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 30px 4px",
+            "maxWidth": "none",
+            "width": "138.469px",
+            "height": "17.5938px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(100, 255, 218)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "h2",
+      "elements": [
+        {
+          "tag": "H2",
+          "classes": "big-heading",
+          "box": {
+            "x": 215,
+            "y": 288.796875,
+            "width": 521.609375,
+            "height": 88
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "80px",
+            "fontWeight": "600",
+            "lineHeight": "88px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "521.609px",
+            "height": "88px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H2",
+          "classes": "numbered-heading",
+          "box": {
+            "x": 265,
+            "y": 1030,
+            "width": 900,
+            "height": 35.1875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "600",
+            "lineHeight": "35.2px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "10px 0px 40px",
+            "maxWidth": "none",
+            "width": "900px",
+            "height": "35.1875px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H2",
+          "classes": "numbered-heading",
+          "box": {
+            "x": 365,
+            "y": 1802.859375,
+            "width": 700,
+            "height": 35.1875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "600",
+            "lineHeight": "35.2px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "10px 0px 40px",
+            "maxWidth": "none",
+            "width": "700px",
+            "height": "35.1875px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H2",
+          "classes": "numbered-heading",
+          "box": {
+            "x": 215,
+            "y": 2478.828125,
+            "width": 1000,
+            "height": 35.1875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "600",
+            "lineHeight": "35.2px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "10px 0px 40px",
+            "maxWidth": "none",
+            "width": "1000px",
+            "height": "35.1875px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "matrix(1, 0, 0, 1, 0, 20)",
+            "transition": "all",
+            "opacity": "0",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H2",
+          "classes": "",
+          "box": {
+            "x": 541.71875,
+            "y": 4134.46875,
+            "width": 346.5625,
+            "height": 35.1875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "600",
+            "lineHeight": "35.2px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 10px",
+            "maxWidth": "none",
+            "width": "346.562px",
+            "height": "35.1875px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "matrix(1, 0, 0, 1, 0, 20)",
+            "transition": "all",
+            "opacity": "0",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H2",
+          "classes": "numbered-heading overline",
+          "box": {
+            "x": 415,
+            "y": 5264.34375,
+            "width": 600,
+            "height": 17.59375
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "17.6px",
+            "letterSpacing": "normal",
+            "color": "rgb(100, 255, 218)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "10px 0px 20px",
+            "maxWidth": "none",
+            "width": "600px",
+            "height": "17.5938px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(100, 255, 218)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H2",
+          "classes": "title",
+          "box": {
+            "x": 415,
+            "y": 5301.9375,
+            "width": 600,
+            "height": 66
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "60px",
+            "fontWeight": "600",
+            "lineHeight": "66px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 10px",
+            "maxWidth": "none",
+            "width": "600px",
+            "height": "66px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "h3",
+      "elements": [
+        {
+          "tag": "H3",
+          "classes": "big-heading",
+          "box": {
+            "x": 215,
+            "y": 381.796875,
+            "width": 814.5625,
+            "height": 72
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "80px",
+            "fontWeight": "600",
+            "lineHeight": "72px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "5px 0px 0px",
+            "maxWidth": "none",
+            "width": "814.562px",
+            "height": "72px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H3",
+          "classes": "",
+          "box": {
+            "x": 528.4375,
+            "y": 1888.046875,
+            "width": 531.5625,
+            "height": 29.59375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "22px",
+            "fontWeight": "500",
+            "lineHeight": "28.6px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 2px",
+            "maxWidth": "none",
+            "width": "531.562px",
+            "height": "29.5938px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H3",
+          "classes": "",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "22px",
+            "fontWeight": "500",
+            "lineHeight": "28.6px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 2px",
+            "maxWidth": "none",
+            "width": "auto",
+            "height": "auto",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H3",
+          "classes": "",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "22px",
+            "fontWeight": "500",
+            "lineHeight": "28.6px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 2px",
+            "maxWidth": "none",
+            "width": "auto",
+            "height": "auto",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H3",
+          "classes": "",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "22px",
+            "fontWeight": "500",
+            "lineHeight": "28.6px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 2px",
+            "maxWidth": "none",
+            "width": "auto",
+            "height": "auto",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H3",
+          "classes": "",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "22px",
+            "fontWeight": "500",
+            "lineHeight": "28.6px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 2px",
+            "maxWidth": "none",
+            "width": "auto",
+            "height": "auto",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H3",
+          "classes": "project-title",
+          "box": {
+            "x": 720,
+            "y": 2618.71875,
+            "width": 494.984375,
+            "height": 30.796875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "28px",
+            "fontWeight": "600",
+            "lineHeight": "30.8px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 20px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "30.7969px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H3",
+          "classes": "project-title",
+          "box": {
+            "x": 215,
+            "y": 3070.390625,
+            "width": 494.984375,
+            "height": 30.796875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "28px",
+            "fontWeight": "600",
+            "lineHeight": "30.8px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 20px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "30.7969px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": ".numbered-heading",
+      "elements": [
+        {
+          "tag": "H2",
+          "classes": "numbered-heading",
+          "box": {
+            "x": 265,
+            "y": 1030,
+            "width": 900,
+            "height": 35.1875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "600",
+            "lineHeight": "35.2px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "10px 0px 40px",
+            "maxWidth": "none",
+            "width": "900px",
+            "height": "35.1875px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H2",
+          "classes": "numbered-heading",
+          "box": {
+            "x": 365,
+            "y": 1802.859375,
+            "width": 700,
+            "height": 35.1875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "600",
+            "lineHeight": "35.2px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "10px 0px 40px",
+            "maxWidth": "none",
+            "width": "700px",
+            "height": "35.1875px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H2",
+          "classes": "numbered-heading",
+          "box": {
+            "x": 215,
+            "y": 2478.828125,
+            "width": 1000,
+            "height": 35.1875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "600",
+            "lineHeight": "35.2px",
+            "letterSpacing": "normal",
+            "color": "rgb(204, 214, 246)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "10px 0px 40px",
+            "maxWidth": "none",
+            "width": "1000px",
+            "height": "35.1875px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(204, 214, 246)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "matrix(1, 0, 0, 1, 0, 20)",
+            "transition": "all",
+            "opacity": "0",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "H2",
+          "classes": "numbered-heading overline",
+          "box": {
+            "x": 415,
+            "y": 5264.34375,
+            "width": 600,
+            "height": 17.59375
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "17.6px",
+            "letterSpacing": "normal",
+            "color": "rgb(100, 255, 218)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "10px 0px 20px",
+            "maxWidth": "none",
+            "width": "600px",
+            "height": "17.5938px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(100, 255, 218)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#about .inner",
+      "elements": [
+        {
+          "tag": "DIV",
+          "classes": "inner",
+          "box": {
+            "x": 265,
+            "y": 1105.1875,
+            "width": 900,
+            "height": 487.671875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "900px",
+            "height": "487.672px",
+            "display": "grid",
+            "gridTemplateColumns": "510px 340px",
+            "gap": "50px",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#about .wrapper",
+      "elements": [
+        {
+          "tag": "DIV",
+          "classes": "wrapper",
+          "box": {
+            "x": 825,
+            "y": 1105.1875,
+            "width": 300,
+            "height": 300
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgb(100, 255, 218)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "300px",
+            "height": "300px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "4px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#jobs [role=tablist]",
+      "elements": [
+        {
+          "tag": "DIV",
+          "classes": "jobs__StyledTabList-sc-59sdss-1 sAHTI",
+          "box": {
+            "x": 365,
+            "y": 1878.046875,
+            "width": 138.4375,
+            "height": 390.78125
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "138.438px",
+            "height": "390.781px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "3",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#jobs [role=tab]",
+      "elements": [
+        {
+          "tag": "BUTTON",
+          "classes": "jobs__StyledTabButton-sc-59sdss-2 dHdZWh",
+          "box": {
+            "x": 365,
+            "y": 1878.046875,
+            "width": 138.4375,
+            "height": 42
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "color": "rgb(100, 255, 218)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px 20px 2px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "138.438px",
+            "height": "42px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "BUTTON",
+          "classes": "jobs__StyledTabButton-sc-59sdss-2 gHbkvF",
+          "box": {
+            "x": 365,
+            "y": 1920.046875,
+            "width": 138.4375,
+            "height": 42
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px 20px 2px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "138.438px",
+            "height": "42px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "BUTTON",
+          "classes": "jobs__StyledTabButton-sc-59sdss-2 gHbkvF",
+          "box": {
+            "x": 365,
+            "y": 1962.046875,
+            "width": 138.4375,
+            "height": 42
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px 20px 2px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "138.438px",
+            "height": "42px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "BUTTON",
+          "classes": "jobs__StyledTabButton-sc-59sdss-2 gHbkvF",
+          "box": {
+            "x": 365,
+            "y": 2004.046875,
+            "width": 138.4375,
+            "height": 42
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px 20px 2px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "138.438px",
+            "height": "42px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "BUTTON",
+          "classes": "jobs__StyledTabButton-sc-59sdss-2 gHbkvF",
+          "box": {
+            "x": 365,
+            "y": 2046.046875,
+            "width": 138.4375,
+            "height": 42
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px 20px 2px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "138.438px",
+            "height": "42px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#jobs [role=tabpanel]",
+      "elements": [
+        {
+          "tag": "DIV",
+          "classes": "jobs__StyledTabPanel-sc-59sdss-5 QgHxr",
+          "box": {
+            "x": 523.4375,
+            "y": 1878.046875,
+            "width": 541.5625,
+            "height": 390.78125
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "10px 5px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "541.562px",
+            "height": "390.781px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "jobs__StyledTabPanel-sc-59sdss-5 QgHxr",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "10px 5px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "100%",
+            "height": "auto",
+            "display": "none",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "jobs__StyledTabPanel-sc-59sdss-5 QgHxr",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "10px 5px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "100%",
+            "height": "auto",
+            "display": "none",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "jobs__StyledTabPanel-sc-59sdss-5 QgHxr",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "10px 5px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "100%",
+            "height": "auto",
+            "display": "none",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "jobs__StyledTabPanel-sc-59sdss-5 QgHxr",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "10px 5px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "100%",
+            "height": "auto",
+            "display": "none",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#projects li",
+      "elements": [
+        {
+          "tag": "LI",
+          "classes": "featured__StyledProject-ywnbqt-1 gvznfB",
+          "box": {
+            "x": 215,
+            "y": 2554.015625,
+            "width": 1000,
+            "height": 362.375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 100px",
+            "maxWidth": "none",
+            "width": "1000px",
+            "height": "362.375px",
+            "display": "grid",
+            "gridTemplateColumns": "74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px",
+            "gap": "10px",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "matrix(1, 0, 0, 1, 0, 20)",
+            "transition": "all",
+            "opacity": "0",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "LI",
+          "classes": "",
+          "box": {
+            "x": 861.71875,
+            "y": 2816.6875,
+            "width": 56.265625,
+            "height": 16.890625
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "16.9px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 5px 20px",
+            "maxWidth": "none",
+            "width": "56.2656px",
+            "height": "16.8906px",
+            "display": "list-item",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "LI",
+          "classes": "",
+          "box": {
+            "x": 937.984375,
+            "y": 2816.6875,
+            "width": 96.4375,
+            "height": 16.890625
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "16.9px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 5px 20px",
+            "maxWidth": "none",
+            "width": "96.4375px",
+            "height": "16.8906px",
+            "display": "list-item",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "LI",
+          "classes": "",
+          "box": {
+            "x": 1054.421875,
+            "y": 2816.6875,
+            "width": 32.15625,
+            "height": 16.890625
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "16.9px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 5px 20px",
+            "maxWidth": "none",
+            "width": "32.1562px",
+            "height": "16.8906px",
+            "display": "list-item",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "LI",
+          "classes": "",
+          "box": {
+            "x": 1106.578125,
+            "y": 2816.6875,
+            "width": 48.21875,
+            "height": 16.890625
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "16.9px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 5px 20px",
+            "maxWidth": "none",
+            "width": "48.2188px",
+            "height": "16.8906px",
+            "display": "list-item",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "LI",
+          "classes": "",
+          "box": {
+            "x": 1174.796875,
+            "y": 2816.6875,
+            "width": 40.1875,
+            "height": 16.890625
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "16.9px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 5px 20px",
+            "maxWidth": "none",
+            "width": "40.1875px",
+            "height": "16.8906px",
+            "display": "list-item",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "LI",
+          "classes": "featured__StyledProject-ywnbqt-1 gvznfB",
+          "box": {
+            "x": 215,
+            "y": 3016.390625,
+            "width": 1000,
+            "height": 362.375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 0px 100px",
+            "maxWidth": "none",
+            "width": "1000px",
+            "height": "362.375px",
+            "display": "grid",
+            "gridTemplateColumns": "74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px 74.1562px",
+            "gap": "10px",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "matrix(1, 0, 0, 1, 0, 20)",
+            "transition": "all",
+            "opacity": "0",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "LI",
+          "classes": "",
+          "box": {
+            "x": 215,
+            "y": 3289.75,
+            "width": 40.1875,
+            "height": 16.890625
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "16.9px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px 20px 5px 0px",
+            "maxWidth": "none",
+            "width": "40.1875px",
+            "height": "16.8906px",
+            "display": "list-item",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": ".project-content",
+      "elements": [
+        {
+          "tag": "DIV",
+          "classes": "project-content",
+          "box": {
+            "x": 720,
+            "y": 2581.828125,
+            "width": 494.984375,
+            "height": 306.75
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "306.75px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-content",
+          "box": {
+            "x": 215,
+            "y": 3033.5,
+            "width": 494.984375,
+            "height": 328.140625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "328.141px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-content",
+          "box": {
+            "x": 720,
+            "y": 3478.765625,
+            "width": 494.984375,
+            "height": 455.703125
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "455.703px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": ".project-description",
+      "elements": [
+        {
+          "tag": "DIV",
+          "classes": "project-description",
+          "box": {
+            "x": 720,
+            "y": 2669.515625,
+            "width": 494.984375,
+            "height": 122.171875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "18px",
+            "fontWeight": "400",
+            "lineHeight": "23.4px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgb(17, 34, 64)",
+            "padding": "25px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "122.172px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "2",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "4px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-description",
+          "box": {
+            "x": 215,
+            "y": 3121.1875,
+            "width": 494.984375,
+            "height": 143.5625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "18px",
+            "fontWeight": "400",
+            "lineHeight": "23.4px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgb(17, 34, 64)",
+            "padding": "25px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "143.562px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "2",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "4px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-description",
+          "box": {
+            "x": 720,
+            "y": 3566.453125,
+            "width": 494.984375,
+            "height": 252.125
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "18px",
+            "fontWeight": "400",
+            "lineHeight": "23.4px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgb(17, 34, 64)",
+            "padding": "25px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "252.125px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "2",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "4px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-description",
+          "box": {
+            "x": 243,
+            "y": 4414.21875,
+            "width": 267.328125,
+            "height": 66.28125
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "17px",
+            "fontWeight": "400",
+            "lineHeight": "22.1px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.328px",
+            "height": "66.2812px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-description",
+          "box": {
+            "x": 581.328125,
+            "y": 4390.03125,
+            "width": 267.328125,
+            "height": 66.28125
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "17px",
+            "fontWeight": "400",
+            "lineHeight": "22.1px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.328px",
+            "height": "66.2812px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-description",
+          "box": {
+            "x": 919.65625,
+            "y": 4414.21875,
+            "width": 267.34375,
+            "height": 66.28125
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "17px",
+            "fontWeight": "400",
+            "lineHeight": "22.1px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.344px",
+            "height": "66.2812px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-description",
+          "box": {
+            "x": 243,
+            "y": 4709.6875,
+            "width": 267.328125,
+            "height": 110.46875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "17px",
+            "fontWeight": "400",
+            "lineHeight": "22.1px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.328px",
+            "height": "110.469px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-description",
+          "box": {
+            "x": 581.328125,
+            "y": 4709.6875,
+            "width": 267.328125,
+            "height": 44.1875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "17px",
+            "fontWeight": "400",
+            "lineHeight": "22.1px",
+            "letterSpacing": "normal",
+            "color": "rgb(168, 178, 209)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "267.328px",
+            "height": "44.1875px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(168, 178, 209)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": ".project-image",
+      "elements": [
+        {
+          "tag": "DIV",
+          "classes": "project-image",
+          "box": {
+            "x": 215,
+            "y": 2554.015625,
+            "width": 579.15625,
+            "height": 362.375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "579.156px",
+            "height": "362.375px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "1",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-image",
+          "box": {
+            "x": 635.828125,
+            "y": 3016.390625,
+            "width": 579.15625,
+            "height": 362.375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "579.156px",
+            "height": "362.375px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "1",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-image",
+          "box": {
+            "x": 215,
+            "y": 3543.625,
+            "width": 579.15625,
+            "height": 325.96875
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "579.156px",
+            "height": "325.969px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "1",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": ".project-tech-list",
+      "elements": [
+        {
+          "tag": "UL",
+          "classes": "project-tech-list",
+          "box": {
+            "x": 720,
+            "y": 2816.6875,
+            "width": 494.984375,
+            "height": 21.890625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "25px 0px 10px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "21.8906px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "2",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "UL",
+          "classes": "project-tech-list",
+          "box": {
+            "x": 215,
+            "y": 3289.75,
+            "width": 494.984375,
+            "height": 21.890625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "25px 0px 10px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "21.8906px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "2",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "UL",
+          "classes": "project-tech-list",
+          "box": {
+            "x": 720,
+            "y": 3843.578125,
+            "width": 494.984375,
+            "height": 21.890625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "25px 0px 10px",
+            "maxWidth": "none",
+            "width": "494.984px",
+            "height": "21.8906px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "2",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "UL",
+          "classes": "project-tech-list",
+          "box": {
+            "x": 243,
+            "y": 4500.5,
+            "width": 170.96875,
+            "height": 21
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "20px 0px 0px",
+            "maxWidth": "none",
+            "width": "170.969px",
+            "height": "21px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "UL",
+          "classes": "project-tech-list",
+          "box": {
+            "x": 581.328125,
+            "y": 4500.5,
+            "width": 230.296875,
+            "height": 21
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "20px 0px 0px",
+            "maxWidth": "none",
+            "width": "230.297px",
+            "height": "21px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "UL",
+          "classes": "project-tech-list",
+          "box": {
+            "x": 919.65625,
+            "y": 4500.5,
+            "width": 208.21875,
+            "height": 21
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "20px 0px 0px",
+            "maxWidth": "none",
+            "width": "208.219px",
+            "height": "21px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "UL",
+          "classes": "project-tech-list",
+          "box": {
+            "x": 243,
+            "y": 4866.34375,
+            "width": 215.46875,
+            "height": 21
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "20px 0px 0px",
+            "maxWidth": "none",
+            "width": "215.469px",
+            "height": "21px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "UL",
+          "classes": "project-tech-list",
+          "box": {
+            "x": 581.328125,
+            "y": 4866.34375,
+            "width": 96.609375,
+            "height": 21
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "20px 0px 0px",
+            "maxWidth": "none",
+            "width": "96.6094px",
+            "height": "21px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": ".projects-grid",
+      "elements": [
+        {
+          "tag": "UL",
+          "classes": "projects-grid",
+          "box": {
+            "x": 215,
+            "y": 4228.84375,
+            "width": 1000,
+            "height": 670.5
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "50px 0px 0px",
+            "maxWidth": "none",
+            "width": "1000px",
+            "height": "670.5px",
+            "display": "grid",
+            "gridTemplateColumns": "323.328px 323.328px 323.344px",
+            "gap": "15px",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": ".project-inner",
+      "elements": [
+        {
+          "tag": "DIV",
+          "classes": "project-inner",
+          "box": {
+            "x": 215,
+            "y": 4248.84375,
+            "width": 323.328125,
+            "height": 304.65625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgb(17, 34, 64)",
+            "padding": "32px 28px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "323.328px",
+            "height": "304.656px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "4px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-inner",
+          "box": {
+            "x": 553.328125,
+            "y": 4248.84375,
+            "width": 323.328125,
+            "height": 304.65625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgb(17, 34, 64)",
+            "padding": "32px 28px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "323.328px",
+            "height": "304.656px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "4px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-inner",
+          "box": {
+            "x": 891.65625,
+            "y": 4248.84375,
+            "width": 323.34375,
+            "height": 304.65625
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgb(17, 34, 64)",
+            "padding": "32px 28px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "323.344px",
+            "height": "304.656px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "4px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-inner",
+          "box": {
+            "x": 215,
+            "y": 4568.5,
+            "width": 323.328125,
+            "height": 350.84375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgb(17, 34, 64)",
+            "padding": "32px 28px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "323.328px",
+            "height": "350.844px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "4px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-inner",
+          "box": {
+            "x": 553.328125,
+            "y": 4568.5,
+            "width": 323.328125,
+            "height": 350.84375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgb(17, 34, 64)",
+            "padding": "32px 28px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "323.328px",
+            "height": "350.844px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "4px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "DIV",
+          "classes": "project-inner",
+          "box": {
+            "x": 891.65625,
+            "y": 4568.5,
+            "width": 323.34375,
+            "height": 350.84375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgb(17, 34, 64)",
+            "padding": "32px 28px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "323.344px",
+            "height": "350.844px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "4px",
+            "boxShadow": "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "#contact",
+      "elements": [
+        {
+          "tag": "SECTION",
+          "classes": "contact__StyledContactSection-sc-1m8df4t-0 fMdyDu",
+          "box": {
+            "x": 415,
+            "y": 5154.34375,
+            "width": 600,
+            "height": 507.59375
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "100px 0px",
+            "margin": "0px 265px 100px",
+            "maxWidth": "600px",
+            "width": "600px",
+            "height": "507.594px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "matrix(1, 0, 0, 1, 0, 20)",
+            "transition": "all",
+            "opacity": "0",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "footer",
+      "elements": [
+        {
+          "tag": "FOOTER",
+          "classes": "",
+          "box": {
+            "x": 243,
+            "y": 4480.5,
+            "width": 170.96875,
+            "height": 41
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "170.969px",
+            "height": "41px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "FOOTER",
+          "classes": "",
+          "box": {
+            "x": 581.328125,
+            "y": 4480.5,
+            "width": 230.296875,
+            "height": 41
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "230.297px",
+            "height": "41px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "FOOTER",
+          "classes": "",
+          "box": {
+            "x": 919.65625,
+            "y": 4480.5,
+            "width": 208.21875,
+            "height": 41
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "208.219px",
+            "height": "41px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "FOOTER",
+          "classes": "",
+          "box": {
+            "x": 243,
+            "y": 4846.34375,
+            "width": 215.46875,
+            "height": 41
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "215.469px",
+            "height": "41px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "FOOTER",
+          "classes": "",
+          "box": {
+            "x": 581.328125,
+            "y": 4846.34375,
+            "width": 96.609375,
+            "height": 41
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "96.6094px",
+            "height": "41px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "FOOTER",
+          "classes": "",
+          "box": {
+            "x": 919.65625,
+            "y": 4846.34375,
+            "width": 156.125,
+            "height": 41
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "156.125px",
+            "height": "41px",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "FOOTER",
+          "classes": "footer__StyledFooter-sc-4jwnt4-0 earxGk",
+          "box": {
+            "x": 0,
+            "y": 5741.9375,
+            "width": 1430,
+            "height": 88
+          },
+          "styles": {
+            "fontFamily": "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "400",
+            "lineHeight": "26px",
+            "letterSpacing": "normal",
+            "color": "rgb(136, 146, 176)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "15px",
+            "margin": "0px",
+            "maxWidth": "none",
+            "width": "1430px",
+            "height": "88px",
+            "display": "flex",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "static",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "0px none rgb(136, 146, 176)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "all",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "selector": "a[href=\"/resume.pdf\"]",
+      "elements": [
+        {
+          "tag": "A",
+          "classes": "resume-button",
+          "box": {
+            "x": 1297.78125,
+            "y": 30.5,
+            "width": 82.21875,
+            "height": 39
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "lineHeight": "13px",
+            "letterSpacing": "normal",
+            "color": "rgb(100, 255, 218)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "12px 16px",
+            "margin": "0px 0px 0px 15px",
+            "maxWidth": "none",
+            "width": "82.2188px",
+            "height": "39px",
+            "display": "inline-block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "0px",
+            "zIndex": "auto",
+            "border": "1px solid rgb(100, 255, 218)",
+            "borderRadius": "4px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        },
+        {
+          "tag": "A",
+          "classes": "resume-link",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "styles": {
+            "fontFamily": "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "14px",
+            "letterSpacing": "normal",
+            "color": "rgb(100, 255, 218)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "padding": "18px 50px",
+            "margin": "10% auto 0px",
+            "maxWidth": "none",
+            "width": "max-content",
+            "height": "auto",
+            "display": "block",
+            "gridTemplateColumns": "none",
+            "gap": "normal",
+            "position": "relative",
+            "top": "auto",
+            "zIndex": "auto",
+            "border": "1px solid rgb(100, 255, 218)",
+            "borderRadius": "4px",
+            "boxShadow": "none",
+            "transform": "none",
+            "transition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
+            "opacity": "1",
+            "filter": "none",
+            "mixBlendMode": "normal"
+          }
+        }
+      ]
+    }
+  ],
+  "observedValues": {
+    "color": [
+      "rgb(0, 0, 0)",
+      "rgb(136, 146, 176)",
+      "rgb(100, 255, 218)",
+      "rgb(204, 214, 246)",
+      "rgb(168, 178, 209)"
+    ],
+    "backgroundColor": [
+      "rgba(0, 0, 0, 0)",
+      "rgb(10, 25, 47)",
+      "rgba(10, 25, 47, 0.85)",
+      "rgb(239, 239, 239)",
+      "rgb(100, 255, 218)",
+      "rgb(232, 232, 232)",
+      "rgb(17, 34, 64)"
+    ],
+    "fontSize": [
+      "16px",
+      "20px",
+      "13px",
+      "13.3333px",
+      "18px",
+      "14px",
+      "12px",
+      "80px",
+      "32px",
+      "22px",
+      "28px",
+      "17px",
+      "60px"
+    ],
+    "fontFamily": [
+      "\"Times New Roman\"",
+      "Calibre, Inter, \"San Francisco\", \"SF Pro Text\", -apple-system, system-ui, sans-serif",
+      "\"SF Mono\", \"Fira Code\", \"Fira Mono\", \"Roboto Mono\", monospace",
+      "Arial"
+    ],
+    "borderRadius": [
+      "0px",
+      "4px"
+    ],
+    "boxShadow": [
+      "none",
+      "rgba(2, 12, 27, 0.7) 0px 10px 30px -15px"
+    ],
+    "marginTop": [
+      "0px",
+      "10%",
+      "20px",
+      "5px",
+      "50px",
+      "10px",
+      "25px",
+      "-4px",
+      "80px"
+    ],
+    "marginBottom": [
+      "0px",
+      "20px",
+      "30px",
+      "40px",
+      "15px",
+      "10px",
+      "2px",
+      "25px",
+      "100px",
+      "5px",
+      "35px"
+    ],
+    "paddingTop": [
+      "0px",
+      "20px",
+      "10px",
+      "12px",
+      "1px",
+      "3px",
+      "18px",
+      "100px",
+      "25px",
+      "32px",
+      "5px",
+      "15px"
+    ],
+    "paddingLeft": [
+      "0px",
+      "28px",
+      "50px",
+      "10px",
+      "16px",
+      "6px",
+      "20px",
+      "150px",
+      "5px",
+      "30px",
+      "25px",
+      "7px",
+      "15px"
+    ],
+    "gap": [
+      "normal",
+      "50px",
+      "0px 10px",
+      "10px",
+      "15px"
+    ]
+  },
+  "rules": [
+    {
+      "type": 5,
+      "css": "@font-face { font-family: Calibre; src: url(\"/static/Calibre-Regular-b0d4cbb1201155ddccc21d1b8059a670.woff2\") format(\"woff2\"), url(\"/static/Calibre-Regular-98526589fa32315c552129869e08427e.woff\") format(\"woff\"); font-weight: 400; font-style: normal; font-display: auto; }"
+    },
+    {
+      "type": 5,
+      "css": "@font-face { font-family: Calibre; src: url(\"/static/Calibre-Medium-568dce56f869a519a015d3b69443b067.woff2\") format(\"woff2\"), url(\"/static/Calibre-Medium-46693d9b57a6b8a657b5393258f6e899.woff\") format(\"woff\"); font-weight: 500; font-style: normal; font-display: auto; }"
+    },
+    {
+      "type": 5,
+      "css": "@font-face { font-family: Calibre; src: url(\"/static/Calibre-Semibold-94fc73852539d6733dc0d80252c5e3fb.woff2\") format(\"woff2\"), url(\"/static/Calibre-Semibold-6972688a249bd53a6c7e69a89e50cdd6.woff\") format(\"woff\"); font-weight: 600; font-style: normal; font-display: auto; }"
+    },
+    {
+      "type": 5,
+      "css": "@font-face { font-family: Calibre; src: url(\"/static/Calibre-RegularItalic-5f875bd7b669f1e11b622d4d6d71b5b0.woff2\") format(\"woff2\"), url(\"/static/Calibre-RegularItalic-57371b9e514dbbe9da31dad1a298de2d.woff\") format(\"woff\"); font-weight: 400; font-style: italic; font-display: auto; }"
+    },
+    {
+      "type": 5,
+      "css": "@font-face { font-family: Calibre; src: url(\"/static/Calibre-MediumItalic-7aa140573fd9ed30ae01e117c418b12b.woff2\") format(\"woff2\"), url(\"/static/Calibre-MediumItalic-aa285f95879aa2c2d26b228d5e422da6.woff\") format(\"woff\"); font-weight: 500; font-style: italic; font-display: auto; }"
+    },
+    {
+      "type": 5,
+      "css": "@font-face { font-family: Calibre; src: url(\"/static/Calibre-SemiboldItalic-5f04bffe7ce988169806d66e417a966a.woff2\") format(\"woff2\"), url(\"/static/Calibre-SemiboldItalic-ad4bd95abee7bca1bdd6a93398f84a04.woff\") format(\"woff\"); font-weight: 600; font-style: italic; font-display: auto; }"
+    },
+    {
+      "type": 5,
+      "css": "@font-face { font-family: \"SF Mono\"; src: url(\"/static/SFMono-Regular-8799e6387338d58f2f137df821c86eb4.woff2\") format(\"woff2\"), url(\"/static/SFMono-Regular-e36fa5257c93fc7711eae342068f9eda.woff\") format(\"woff\"); font-weight: 400; font-style: normal; font-display: auto; }"
+    },
+    {
+      "type": 5,
+      "css": "@font-face { font-family: \"SF Mono\"; src: url(\"/static/SFMono-Semibold-6e6f6c93f4bdf9cbd090c60e97a017e2.woff2\") format(\"woff2\"), url(\"/static/SFMono-Semibold-ee054046915420413d0068fb1e7105c3.woff\") format(\"woff\"); font-weight: 600; font-style: normal; font-display: auto; }"
+    },
+    {
+      "type": 5,
+      "css": "@font-face { font-family: \"SF Mono\"; src: url(\"/static/SFMono-RegularItalic-a596917f86217b40000ff1b894cd0e52.woff2\") format(\"woff2\"), url(\"/static/SFMono-RegularItalic-3a20a00dfdeb4ba538473fa7bf625cbd.woff\") format(\"woff\"); font-weight: 400; font-style: italic; font-display: auto; }"
+    },
+    {
+      "type": 5,
+      "css": "@font-face { font-family: \"SF Mono\"; src: url(\"/static/SFMono-SemiboldItalic-9a0ae6382e12c5e28a7342ffb41cf4da.woff2\") format(\"woff2\"), url(\"/static/SFMono-SemiboldItalic-10eb596e904940cd1aebb2cc6286015c.woff\") format(\"woff\"); font-weight: 600; font-style: italic; font-display: auto; }"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 1080px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 1080px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 1080px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 600px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(prefers-reduced-motion: no-preference)"
+    },
+    {
+      "type": "condition",
+      "condition": "(prefers-reduced-motion: no-preference)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 1080px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(prefers-reduced-motion: no-preference)"
+    },
+    {
+      "type": "condition",
+      "condition": "(prefers-reduced-motion: no-preference)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 1080px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(prefers-reduced-motion: no-preference)"
+    },
+    {
+      "type": "condition",
+      "condition": "(prefers-reduced-motion: no-preference)"
+    },
+    {
+      "type": "condition",
+      "condition": "(prefers-reduced-motion: no-preference)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 600px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 1080px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 1080px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-height: 700px) and (min-width: 700px), (max-width: 360px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 600px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(min-width: 700px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 600px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 600px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 600px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 600px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 600px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 600px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 600px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 1080px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 1080px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 480px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(min-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(prefers-reduced-motion: no-preference)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 1080px)"
+    },
+    {
+      "type": "condition",
+      "condition": "(prefers-reduced-motion: no-preference)"
+    },
+    {
+      "type": "condition",
+      "condition": "(prefers-reduced-motion: no-preference)"
+    },
+    {
+      "type": "condition",
+      "condition": "(max-width: 768px)"
+    }
+  ],
+  "stylesheetReadErrors": [],
+  "fonts": [
+    {
+      "family": "Calibre",
+      "weight": "400",
+      "status": "loaded"
+    },
+    {
+      "family": "Calibre",
+      "weight": "500",
+      "status": "loaded"
+    },
+    {
+      "family": "Calibre",
+      "weight": "600",
+      "status": "loaded"
+    },
+    {
+      "family": "Calibre",
+      "weight": "400",
+      "status": "unloaded"
+    },
+    {
+      "family": "Calibre",
+      "weight": "500",
+      "status": "unloaded"
+    },
+    {
+      "family": "Calibre",
+      "weight": "600",
+      "status": "unloaded"
+    },
+    {
+      "family": "SF Mono",
+      "weight": "400",
+      "status": "loaded"
+    },
+    {
+      "family": "SF Mono",
+      "weight": "600",
+      "status": "unloaded"
+    },
+    {
+      "family": "SF Mono",
+      "weight": "400",
+      "status": "unloaded"
+    },
+    {
+      "family": "SF Mono",
+      "weight": "600",
+      "status": "unloaded"
+    }
+  ],
+  "images": [
+    {
+      "width": 500,
+      "height": 500,
+      "loading": "auto",
+      "hasAlt": true,
+      "altEmpty": true,
+      "class": ""
+    },
+    {
+      "width": 500,
+      "height": 500,
+      "loading": "auto",
+      "hasAlt": true,
+      "altEmpty": false,
+      "class": ""
+    },
+    {
+      "width": 700,
+      "height": 438,
+      "loading": "auto",
+      "hasAlt": true,
+      "altEmpty": true,
+      "class": ""
+    },
+    {
+      "width": 700,
+      "height": 438,
+      "loading": "auto",
+      "hasAlt": true,
+      "altEmpty": true,
+      "class": ""
+    },
+    {
+      "width": 700,
+      "height": 394,
+      "loading": "auto",
+      "hasAlt": true,
+      "altEmpty": true,
+      "class": ""
+    }
+  ],
+  "meta": {
+    "generator": "Gatsby 3.4.1",
+    "styled": true,
+    "gatsby": true,
+    "scripts": [
+      "https://www.googletagmanager.com/gtag/js?id=G-4FFCWEC2WB&cx=c&_slc=1",
+      "https://www.google-analytics.com/analytics.js",
+      "https://v4.brittanychiang.com/polyfill-f4e05b864c9bf93fe2ca.js",
+      "https://v4.brittanychiang.com/546641dfde76ed00139ea2c3eae09499c5f2164a-864d945954d78269f2a3.js",
+      "https://v4.brittanychiang.com/app-d897b383ffb2c0d61f61.js",
+      "https://v4.brittanychiang.com/framework-b2d6e508d75a672689cc.js",
+      "https://v4.brittanychiang.com/webpack-runtime-ceebb9a1f8ea8d2d47fc.js"
+    ]
+  },
+  "accessibility": {
+    "landmarks": [
+      "HEADER",
+      "NAV",
+      "NAV",
+      "MAIN",
+      "HEADER",
+      "FOOTER",
+      "HEADER",
+      "FOOTER",
+      "HEADER",
+      "FOOTER",
+      "HEADER",
+      "FOOTER",
+      "HEADER",
+      "FOOTER",
+      "HEADER",
+      "FOOTER",
+      "FOOTER"
+    ],
+    "tabCount": 5,
+    "svgCount": 33
+  }
+}
