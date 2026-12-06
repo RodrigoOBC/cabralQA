@@ -1,9 +1,0 @@
-{
-  "reducedMotion": true,
-  "scrollBehavior": "smooth",
-  "revealElements": 0,
-  "bodyTransitions": "all",
-  "buttonTransition": "0.25s cubic-bezier(0.645, 0.045, 0.355, 1)",
-  "sectionOpacity": "1",
-  "animations": []
-}
