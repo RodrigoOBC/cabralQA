@@ -1,6 +1,6 @@
 {
   "site": {
-    "name": "Seu nome",
+    "name": "Rodrigo Cabral",
     "brand": "Studio Dev",
     "description": "Um espaço para compartilhar projetos e ideias.",
     "email": "ola@example.com"
@@ -18,8 +18,8 @@
   },
   "home": {
     "intro": "Olá, eu sou",
-    "headline": "Construo experiências para a web.",
-    "description": "Este é um espaço demonstrativo para apresentar seu trabalho.",
+    "headline": "Qualidade é uma estratégia, não apenas uma etapa.",
+    "description": "Desenvolvo estratégias de testes e automação, promovendo boas práticas e colaboração ao longo de todo o ciclo de desenvolvimento.",
     "action": "Conheça meu trabalho"
   }
 }
