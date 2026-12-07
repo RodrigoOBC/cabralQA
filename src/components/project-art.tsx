@@ -1,9 +1,13 @@
 import type { Project } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
+import { getContent } from "@/lib/localized-content";
 
-export function ProjectArt({ variant, compact = false }: { variant: Project["variant"]; compact?: boolean }) {
+export function ProjectArt({ variant, compact = false, locale = "pt" }: { variant: Project["variant"]; compact?: boolean; locale?: Locale }) {
+  const en = locale === "en";
   return <div className={`project-art art-${variant} ${compact ? "art-compact" : ""}`} aria-hidden="true">
     <div className="art-window">
-      <div className="art-toolbar"><i /><i /><i /><span>{variant === "analytics" ? "orbita.app / overview" : variant === "music" ? "frequencia / descobrir" : "entrelinhas / edição 01"}</span><b>↗</b></div>
+      <div className="art-toolbar"><i /><i /><i /><span>{variant === "analytics" ? "orbita.app / overview" : variant === "music" ? (en ? "frequency / discover" : "frequencia / descobrir") : (en ? "between the lines / issue 01" : "entrelinhas / edição 01")}</span><b>↗</b></div>
+      {en ? <div className="editorial-main"><div className="editorial-masthead"><span>{variant === "analytics" ? "orbit" : variant === "music" ? "frequency" : "between the lines"}</span><small>A concept study.</small></div><div className="editorial-nav"><span>Explore</span><span>Ideas</span><span>Discover</span><span>About</span></div><div className="editorial-story"><div><small>A closer look</small><h4>Ideas<br />in <em>motion.</em></h4><p>An original illustration for a sample project.</p><span>Explore ↗</span></div><div className="editorial-picture"><i /><b /><span>a new<br />perspective</span></div></div></div> : <>
       {variant === "analytics" && <div className="analytics-layout">
         <div className="art-sidebar"><span className="art-brand">ó<span>rbita</span></span><span className="sidebar-active">Visão geral</span><span>Relatórios</span><span>Audiência</span><span>Configurações</span><div className="sidebar-bottom"><i />Seu espaço</div></div>
         <div className="analytics-main"><div className="art-page-title"><div><small>Seu negócio, em perspectiva.</small><h4>Visão geral</h4></div><span>Este mês⌄</span></div>
@@ -18,14 +22,15 @@ export function ProjectArt({ variant, compact = false }: { variant: Project["var
         <div className="album-row"><div><i className="album-one" /><span>Entre o sol e o mar</span><small>Seleção da semana</small></div><div><i className="album-two" /><span>Depois das seis</span><small>Jazz & outras ideias</small></div><div><i className="album-three" /><span>Novos caminhos</span><small>Descobertas recentes</small></div></div>
       </div>}
       {variant === "editorial" && <div className="editorial-main"><div className="editorial-masthead"><span>entrelinhas</span><small>Histórias que ficam.</small></div><div className="editorial-nav"><span>Cultura</span><span>Ideias</span><span>Conversas</span><span>Sobre</span><b>Edição 01</b></div><div className="editorial-story"><div><small>Um olhar mais atento</small><h4>O espaço<br />entre uma<br /><em>ideia e outra.</em></h4><p>Sobre encontrar beleza no que quase passa despercebido.</p><span>Ler a história ↗</span></div><div className="editorial-picture"><i /><b /><span>um novo<br />ponto de vista</span></div></div><div className="editorial-bottom"><span>Palavras, encontros e outras descobertas.</span><span>01 — 2026</span></div></div>}
+      </>}
     </div>
   </div>;
 }
 
-export function AboutArt() {
-  return <div className="about-art" aria-label="Ilustração original de uma janela de código" role="img">
+export function AboutArt({ locale }: { locale: Locale }) {
+  return <div className="about-art" aria-label={getContent(locale).homeSections.artLabel} role="img">
     <div className="about-art-frame" />
-    <div className="about-terminal"><div className="terminal-top"><span /><span /><span /><small>um-pouco-sobre-mim.ts</small></div><div className="terminal-code"><span className="code-comment">{"// sempre em construção"}</span><br /><span className="code-purple">const</span> developer = {"{"}<br /><span className="code-indent">curiosidade: <span className="code-orange">&quot;infinita&quot;</span>,</span><br /><span className="code-indent">foco: <span className="code-orange">&quot;pessoas&quot;</span>,</span><br /><span className="code-indent">ferramentas: [</span><br /><span className="code-indent-double">&quot;design&quot;, &quot;código&quot;,</span><br /><span className="code-indent-double">&quot;café&quot;</span><br /><span className="code-indent">],</span><br />{"}"};<br /><br /><span className="code-comment">{"// boas ideias merecem"}</span><br /><span className="code-comment">{"// uma boa experiência."}</span><span className="terminal-cursor" /></div><div className="terminal-status"><span>● aprendendo</span><span>UTF-8</span></div></div>
-    <span className="about-art-caption">Entre a ideia e a interface.</span>
+    <div className="about-terminal"><div className="terminal-top"><span /><span /><span /><small>{locale === "en" ? "about-me.ts" : "um-pouco-sobre-mim.ts"}</small></div><div className="terminal-code"><span className="code-comment">{locale === "en" ? "// always in progress" : "// sempre em construção"}</span><br /><span className="code-purple">const</span> developer = {"{"}<br /><span className="code-indent">{locale === "en" ? "curiosity" : "curiosidade"}: <span className="code-orange">&quot;{locale === "en" ? "infinite" : "infinita"}&quot;</span>,</span><br /><span className="code-indent">{locale === "en" ? "focus" : "foco"}: <span className="code-orange">&quot;{locale === "en" ? "people" : "pessoas"}&quot;</span>,</span><br /><span className="code-indent">{locale === "en" ? "tools" : "ferramentas"}: [</span><br /><span className="code-indent-double">&quot;design&quot;, &quot;{locale === "en" ? "code" : "código"}&quot;,</span><br /><span className="code-indent-double">&quot;{locale === "en" ? "coffee" : "café"}&quot;</span><br /><span className="code-indent">],</span><br />{"}"};<br /><br /><span className="code-comment">{locale === "en" ? "// good ideas deserve" : "// boas ideias merecem"}</span><br /><span className="code-comment">{locale === "en" ? "// a great experience." : "// uma boa experiência."}</span><span className="terminal-cursor" /></div><div className="terminal-status"><span>● {locale === "en" ? "learning" : "aprendendo"}</span><span>UTF-8</span></div></div>
+    <span className="about-art-caption">{locale === "en" ? "Between idea and interface." : "Entre a ideia e a interface."}</span>
   </div>;
 }

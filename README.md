@@ -2,7 +2,7 @@
 
 Portfólio demonstrativo em **Next.js App Router + TypeScript**.
 
-Inclui página inicial, experiências com abas, projetos expansíveis, arquivo, estudos de caso, blog, filtros por assunto, currículo imprimível e página 404. Todo o conteúdo é provisório e demonstrativo.
+Inclui página inicial, experiências com abas, projetos expansíveis, arquivo, estudos de caso, blog, filtros por assunto, currículo imprimível e página 404. Parte do conteúdo é demonstrativa e deve ser revisada antes da publicação.
 
 ## Rodar localmente
 
@@ -23,10 +23,10 @@ npm run start
 
 ## Personalizar
 
-- **Textos da interface e apresentação principal:** `src/content/pt.json` e `src/content/en.json`. As rotas e o seletor de idioma estão ativos, mas a tradução das páginas e dos componentes ainda está incompleta.
-- **Experiências, projetos e artigos:** `src/lib/content.ts`.
+- **Textos da interface e apresentação principal:** `src/content/pt.json` e `src/content/en.json`.
+- **Experiências, projetos e artigos:** conteúdo português em `src/lib/content.ts` e versões inglesas em `src/content/portfolio.ts`. Mantenha os slugs e as tags compartilhados para preservar links e filtros entre idiomas; revise os dados demonstrativos em ambas as versões.
 - **Cargos na mesma empresa:** adicione uma entrada por cargo com o mesmo nome de empresa, em ordem do mais recente ao mais antigo. O primeiro cargo da empresa abre por padrão; os demais começam fechados. O cargo de exemplo da Radix deve ser substituído por dados reais.
-- **Texto da página inicial:** `src/app/[locale]/page.tsx`.
+- **Biografia da página inicial:** a apresentação personalizada em português está em `src/app/[locale]/page.tsx`; a versão inglesa é provisória e pode ser substituída nesse arquivo.
 - **Cores, tipografia e layouts:** `src/app/globals.css`.
 - **Menu, links sociais e rodapé:** `src/components/site-shell.tsx`.
 - **Ilustrações originais dos projetos:** `src/components/project-art.tsx`.

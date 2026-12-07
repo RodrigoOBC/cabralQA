@@ -25,6 +25,20 @@
   "resume": {
     "title": "Sample resume", "back": "Back to home", "print": "Print / save PDF", "eyebrow": "Template to personalize", "subtitle": "Frontend development & interface design", "notice": "This resume is a demonstration. Replace the experience, skills and contact details with your own before sharing.", "about": "About", "aboutExtra": "Interested in products that combine clarity, visual care and good experiences for different people.", "experience": "Sample experience", "skills": "Skills", "skillsText": "Semantic HTML, CSS, JavaScript, TypeScript, React, Next.js, accessibility, interface testing and design systems.", "contact": "Sample contact"
   },
+  "homeSections": {
+    "status": "Design with intention. Code with care.", "scroll": "Keep exploring", "scrollLabel": "Go to the about section", "about": "A little about me", "aboutPlaceholder": "A placeholder introduction, ready for your story.", "skills": "Some tools I use:", "aboutNote": "A placeholder introduction, ready to be personalized.", "experience": "Where I've worked", "experienceNote": "Sample experience to demonstrate the layout.", "experienceLabel": "Sample experience", "projects": "Ideas brought to life", "projectsNote": "Concept studies with original illustrations.", "viewProject": "View project", "featured": "Featured project", "exploreProject": "Explore project", "other": "Other things I've built", "archive": "view all projects in the archive", "viewStudy": "View study of", "showMore": "Show more", "showLess": "Show less", "visibleProjects": "projects visible", "blogEyebrow": "Learn, build, share", "blogHeading": "Beyond the code.", "contactEyebrow": "What's the next idea?", "contactHeading": "Let's talk.", "contactText": "A project in mind, a question or just a good conversation about the web? Every connection starts with hello.", "sayHello": "Say hello", "sampleAddress": "Sample address:", "copyEmail": "Copy sample email", "emailCopied": "Email copied", "copySuccess": "Sample address copied.", "copyFailure": "Could not copy. Address:", "artLabel": "Original illustration of a code window"
+  },
+  "code": { "copy": "Copy", "copied": "Copied", "copyExample": "Copy example in", "example": "Example in", "success": "Code copied.", "failure": "Could not copy. Select the code to copy it manually." },
+  "topics": {
+    "title": "Blog topics", "heading": "By topic.", "intro": "A path to your next discovery.", "all": "All topics", "notesAbout": "Notes on", "oneNote": "note to explore", "manyNotes": "notes to explore", "notFound": "Topic not found",
+    "labels": { "acessibilidade": "Accessibility", "css": "CSS", "design-systems": "Design systems", "javascript": "JavaScript", "performance": "Performance", "react": "React" }
+  },
+  "errors": {
+    "eyebrow": "Something went wrong", "heading": "Shall we try again?", "description": "This page could not be loaded right now.", "retry": "Try again", "notFound": "This page does not exist yet.", "notFoundDescription": "There is still plenty to explore here.", "back": "Back to home"
+  },
+  "metadata": {
+    "title": "Studio Dev — Design & development", "description": "A demonstration web development portfolio. Accessible interfaces, product projects and notes on design and code."
+  },
   "blog": {
     "metadataTitle": "Notes on design and code",
     "metadataDescription": "Thoughts on accessibility, interfaces and building for the web.",

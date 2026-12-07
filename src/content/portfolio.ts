@@ -41,6 +41,7 @@ const englishArticles: Article[] = articles.map((article, index) => ({
     ...section,
     heading: `Section ${sectionIndex + 1}`,
     paragraphs: ["Replace this placeholder with your own article content."],
+    code: section.code?.replace("'Mostrar menos'", "'Show less'").replace("'Mostrar mais'", "'Show more'"),
   })),
 }));
 

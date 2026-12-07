@@ -73,6 +73,31 @@ test("English home, archive and resume use localized interface and portfolio dat
   await expect(page.getByRole("heading", { name: english.experiences[0].role }).first()).toBeVisible();
 });
 
+test("English homepage localizes sections and interactive project controls", async ({ page }) => {
+  const english = getPortfolioContent("en");
+  await page.goto("/en");
+  await expect(page.getByRole("heading", { name: "A little about me" })).toBeVisible();
+  await expect(page.locator(".project-grid")).toContainText(english.projects[3].title);
+  await expect(page.locator(".blog-preview")).toContainText(english.articles[0].title);
+  await page.getByRole("button", { name: "Show more" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "projects visible" })).toContainText(`${english.projects.length - 3}`);
+  await expect(page.getByRole("button", { name: "Copy sample email" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Original illustration of a code window" })).toBeVisible();
+  await page.goto("/pt");
+  await expect(page.locator(".about-copy")).toContainText("Olá! Meu nome é Rodrigo Cabral");
+});
+
+test("English topic pages preserve topic URLs and localize content and errors", async ({ page }) => {
+  await page.goto("/en/blog/tags");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("By topic.");
+  await page.getByRole("link", { name: /#Accessibility/i }).click();
+  await expect(page).toHaveURL(/\/en\/blog\/tags\/acessibilidade$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("#Accessibility");
+  await expect(page.getByRole("link", { name: getPortfolioContent("en").articles[0].title })).toBeVisible();
+  await page.goto("/en/blog/unknown-article");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page does not exist yet.");
+});
+
 test("legacy paths redirect to Portuguese and invalid locales return 404", async ({ request }) => {
   const home = await request.get("/", { maxRedirects: 0 });
   expect(home.status()).toBe(308);

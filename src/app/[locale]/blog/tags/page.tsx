@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
 import Link from "@/components/localized-link";
-import { articles, tags, tagSlug } from "@/lib/content";
+import { tags, tagSlug } from "@/lib/content";
+import { getPortfolioContent } from "@/content/portfolio";
+import { getContent } from "@/lib/localized-content";
+import { localizedTag } from "@/lib/localized-tags";
+import { isLocale } from "@/lib/i18n";
+import { notFound } from "next/navigation";
 import { Icon } from "@/components/icon";
 
-export const metadata: Metadata = { title: "Assuntos do blog" };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return isLocale(locale) ? { title: getContent(locale).topics.title } : {};
+}
 
-export default function TagIndex() {
-  return <main id="conteudo" className="inner-main narrow-main"><Link className="back-link" href="/blog"><Icon name="back" size={17} />Todas as notas</Link><header className="page-heading"><h1>Por assunto.</h1><p>Um caminho para a próxima descoberta.</p></header><ul className="tag-index">{tags.map((tag) => <li key={tag}><Link href={`/blog/tags/${tagSlug(tag)}`}><span>#{tag}</span><span className="tag-count">{articles.filter((article) => article.tags.includes(tag)).length} notas <Icon name="arrow" size={18} /></span></Link></li>)}</ul></main>;
+export default async function TagIndex({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { topics, blog } = getContent(locale);
+  const { articles } = getPortfolioContent(locale);
+  return <main id="conteudo" className="inner-main narrow-main"><Link className="back-link" href="/blog"><Icon name="back" size={17} />{blog.allNotes}</Link><header className="page-heading"><h1>{topics.heading}</h1><p>{topics.intro}</p></header><ul className="tag-index">{tags.map((tag) => {
+    const count = articles.filter((article) => article.tags.includes(tag)).length;
+    return <li key={tag}><Link href={`/blog/tags/${tagSlug(tag)}`}><span>#{localizedTag(tag, locale)}</span><span className="tag-count">{count} {count === 1 ? topics.oneNote : topics.manyNotes} <Icon name="arrow" size={18} /></span></Link></li>;
+  })}</ul></main>;
 }
