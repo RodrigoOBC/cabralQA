@@ -4,18 +4,19 @@ import Link from "./localized-link";
 import { useRef, useState } from "react";
 import { experiences, profile, projects } from "@/lib/content";
 import { Icon } from "./icon";
+import type { Experience } from "@/content/portfolio";
 
-export function ExperienceTabs() {
+export function ExperienceTabs({ items = experiences, label = "Experiências demonstrativas" }: { items?: Experience[]; label?: string }) {
   const [active, setActive] = useState(0);
   const [expandedRole, setExpandedRole] = useState<number | null>(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const companies = Array.from(new Set(experiences.map((experience) => experience.company)));
+  const companies = Array.from(new Set(items.map((experience) => experience.company)));
   const selectCompany = (index: number) => {
     if (index !== active) setExpandedRole(0);
     setActive(index);
   };
   return <div className="experience-inner">
-    <div className="experience-tabs" role="tablist" aria-label="Experiências demonstrativas">
+    <div className="experience-tabs" role="tablist" aria-label={label}>
       {companies.map((company, index) => <button key={company} ref={(element) => { refs.current[index] = element; }} role="tab" id={`experience-tab-${index}`} aria-selected={active === index} aria-controls={`experience-panel-${index}`} tabIndex={active === index ? 0 : -1} onClick={() => selectCompany(index)} onKeyDown={(event) => {
         let next = index;
         if (["ArrowDown", "ArrowRight"].includes(event.key)) next = (index + 1) % companies.length;
@@ -30,7 +31,7 @@ export function ExperienceTabs() {
       }}>{company}</button>)}
     </div>
     <div className="experience-panels">{companies.map((company, index) => <div key={company} role="tabpanel" id={`experience-panel-${index}`} aria-labelledby={`experience-tab-${index}`} hidden={active !== index} tabIndex={0}>
-      {experiences.filter((experience) => experience.company === company).map((experience, roleIndex) => {
+      {items.filter((experience) => experience.company === company).map((experience, roleIndex) => {
         const expanded = active === index && expandedRole === roleIndex;
         const contentId = `experience-role-${index}-${roleIndex}`;
         return <div className="experience-role" key={`${experience.role}-${roleIndex}`}>
@@ -69,6 +70,6 @@ export function CopyEmail() {
   }}><Icon name={state === "copied" ? "check" : "copy"} size={15} /><span>{state === "copied" ? "E-mail copiado" : "Copiar e-mail de exemplo"}</span></button><span className="sr-only" role="status">{state === "error" ? `Não foi possível copiar. Endereço: ${profile.email}` : state === "copied" ? "Endereço de exemplo copiado." : ""}</span></div>;
 }
 
-export function PrintButton() {
-  return <button className="button" onClick={() => window.print()}><Icon name="download" size={17} />Imprimir / salvar PDF</button>;
+export function PrintButton({ label = "Imprimir / salvar PDF" }: { label?: string }) {
+  return <button className="button" onClick={() => window.print()}><Icon name="download" size={17} />{label}</button>;
 }

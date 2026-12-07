@@ -16,7 +16,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { home } = getContent(locale);
-  const { profile, projects } = getPortfolioContent(locale);
+  const { profile, projects, experiences } = getPortfolioContent(locale);
   return <main id="conteudo" className="home-main">
     <section className="hero section" aria-labelledby="hero-heading"><div className="hero-content"><p className="hero-intro">{home.intro}</p><h1 id="hero-heading">{profile.name}.</h1><p className="hero-statement">{home.headline}</p><p className="hero-description">{home.description}</p><Link href="#projetos" className="button hero-action">{home.action} <Icon name="arrow" size={18} /></Link></div><div className="hero-bottom"><span className="hero-status"><i />Design com intenção. Código com cuidado.</span><Link href="#sobre" className="scroll-cue" aria-label="Ir para a seção sobre"><span>Continue explorando</span><span aria-hidden="true">↓</span></Link></div></section>
 
@@ -58,7 +58,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </p>
     <p>Algumas ferramentas que fazem parte do meu dia a dia:</p><ul className="skills-list">{["JavaScript", "TypeScript", "Playwright", "Cypress", "Selenium", "K6"].map((skill) => <li key={skill}>{skill}</li>)}</ul><p className="demo-note">Uma apresentação provisória. A próxima história aqui pode ser a sua.</p></div><AboutArt /></div></section>
 
-    <section id="experiencia" className="section experience-section" aria-labelledby="experience-heading"><SectionHeading number="02" id="experience-heading">Por onde passei</SectionHeading><p className="section-disclaimer">Trajetória ilustrativa para demonstrar o layout.</p><ExperienceTabs /></section>
+    <section id="experiencia" className="section experience-section" aria-labelledby="experience-heading"><SectionHeading number="02" id="experience-heading">Por onde passei</SectionHeading><p className="section-disclaimer">Trajetória ilustrativa para demonstrar o layout.</p><ExperienceTabs items={experiences} label={locale === "en" ? "Sample experience" : "Experiências demonstrativas"} /></section>
 
     <section id="projetos" className="section featured-section" aria-labelledby="projects-heading"><SectionHeading number="03" id="projects-heading">Ideias que viraram projetos</SectionHeading><p className="section-disclaimer">Estudos conceituais com ilustrações originais.</p><div className="featured-list">{projects.slice(0, 3).map((project, index) => <article key={project.slug} className={`featured-project ${index % 2 ? "is-reversed" : ""}`}><Link href={`/projetos/${project.slug}`} className="featured-visual" aria-label={`Conhecer o projeto ${project.title}`}><ProjectArt variant={project.variant} /></Link><div className="featured-copy"><p className="eyebrow">Projeto em destaque</p><h3><Link href={`/projetos/${project.slug}`}>{project.title}</Link></h3><div className="featured-description"><p>{project.description}</p></div><ul className="tech-list">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul><Link className="project-case-link" href={`/projetos/${project.slug}`}>Explorar projeto <Icon name="external" size={17} /></Link></div></article>)}</div></section>
 

@@ -32,16 +32,18 @@ function Logo() {
 }
 
 function SocialLinks() {
+  const labels = getContent(useLocale()).shell;
   return <>
-    <a href="https://github.com" aria-label="GitHub — link de exemplo" target="_blank" rel="noreferrer"><Icon name="github" /></a>
-    <a href="https://www.linkedin.com" aria-label="LinkedIn — link de exemplo" target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
-    <Link href="/blog" aria-label="Ler o blog"><Icon name="code" /></Link>
+    <a href="https://github.com" aria-label={`GitHub — ${labels.sampleLink}`} target="_blank" rel="noreferrer"><Icon name="github" /></a>
+    <a href="https://www.linkedin.com" aria-label={`LinkedIn — ${labels.sampleLink}`} target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
+    <Link href="/blog" aria-label={labels.readBlog}><Icon name="code" /></Link>
   </>;
 }
 
 export function SiteHeader() {
   const locale = useLocale();
   const labels = getContent(locale).navigation;
+  const shell = getContent(locale).shell;
   const navigation = [
     { label: labels.about, href: "/#sobre" },
     { label: labels.experience, href: "/#experiencia" },
@@ -90,10 +92,10 @@ export function SiteHeader() {
   function closeMenu() { setOpen(false); }
 
   return <>
-    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a className="skip-link" href="#conteudo">{shell.skip}</a>
     <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
-      <Link href="/" className="logo-link" aria-label="Studio Dev — início"><Logo /></Link>
-      <nav className="desktop-nav" aria-label="Navegação principal">
+      <Link href="/" className="logo-link" aria-label={`Studio Dev — ${shell.home}`}><Logo /></Link>
+      <nav className="desktop-nav" aria-label={shell.mainNavigation}>
         {navigation.map((item) => <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined}>{item.label}</Link>)}
         <Link className="button button-small" href="/curriculo">{labels.resume}</Link>
         <LanguageSwitcher />
@@ -114,30 +116,32 @@ export function SiteHeader() {
       }
     }} onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>
       <div className="menu-panel">
-        <div className="menu-top"><span id="menu-title">Navegação</span><button className="close-menu" aria-label={labels.closeMenu} onClick={closeMenu}>×</button></div>
-        <nav aria-label="Navegação mobile">
+        <div className="menu-top"><span id="menu-title">{shell.navigation}</span><button className="close-menu" aria-label={labels.closeMenu} onClick={closeMenu}>×</button></div>
+        <nav aria-label={shell.mobileNavigation}>
           {navigation.map((item, index) => <Link key={item.href} href={item.href} onClick={closeMenu}><span className="menu-index">0{index + 1}</span>{item.label}</Link>)}
-          <Link className="button" href="/curriculo" onClick={closeMenu}>Ver currículo</Link>
+          <Link className="button" href="/curriculo" onClick={closeMenu}>{shell.viewResume}</Link>
         </nav>
         <LanguageSwitcher />
-        <span className="menu-caption">Ideias que ganham forma na web.</span>
+        <span className="menu-caption">{shell.menuCaption}</span>
       </div>
     </dialog>
   </>;
 }
 
 export function SiteRails() {
+  const labels = getContent(useLocale()).shell;
   return <>
-    <aside className="social-rail" aria-label="Links e redes de exemplo"><SocialLinks /><span className="rail-line" /></aside>
-    <aside className="email-rail" aria-label="Contato de exemplo"><a href={`mailto:${profile.email}`}>{profile.email}</a><span className="rail-line" /></aside>
+    <aside className="social-rail" aria-label={labels.socialLinks}><SocialLinks /><span className="rail-line" /></aside>
+    <aside className="email-rail" aria-label={labels.contact}><a href={`mailto:${profile.email}`}>{profile.email}</a><span className="rail-line" /></aside>
   </>;
 }
 
 export function SiteFooter() {
+  const labels = getContent(useLocale()).shell;
   return <footer className="site-footer">
     <div className="footer-socials"><SocialLinks /></div>
-    <Link href="/" className="footer-brand">Pensado com cuidado. Construído com código.</Link>
-    <p>Studio Dev <span aria-hidden="true">/</span> Portfólio demonstrativo</p>
-    <p className="footer-note">Conteúdo fictício, pronto para receber a sua história.</p>
+    <Link href="/" className="footer-brand">{labels.footer}</Link>
+    <p>Studio Dev <span aria-hidden="true">/</span> {labels.demoPortfolio}</p>
+    <p className="footer-note">{labels.footerNote}</p>
   </footer>;
 }

@@ -16,6 +16,15 @@
     "closeMenu": "Close menu",
     "language": "Language"
   },
+  "shell": {
+    "skip": "Skip to content", "home": "home", "mainNavigation": "Main navigation", "mobileNavigation": "Mobile navigation", "navigation": "Navigation", "viewResume": "View resume", "menuCaption": "Ideas taking shape on the web.", "socialLinks": "Sample social links", "contact": "Sample contact", "sampleLink": "sample link", "readBlog": "Read the blog", "footer": "Thoughtfully designed. Built with code.", "demoPortfolio": "Demonstration portfolio", "footerNote": "Sample content, ready for your story."
+  },
+  "archive": {
+    "title": "Project archive", "description": "A collection of sample web interface studies and projects.", "back": "Back to projects", "heading": "Archive.", "intro": "Experiments, ideas and small steps.", "descriptionLong": "A collection of conceptual studies. Each project is a starting point for exploring a different way to build for the web.", "caption": "Sample projects, newest first", "year": "Year", "project": "Project", "details": "Details", "open": "Open study", "note": "All projects are fictional and do not represent real clients."
+  },
+  "resume": {
+    "title": "Sample resume", "back": "Back to home", "print": "Print / save PDF", "eyebrow": "Template to personalize", "subtitle": "Frontend development & interface design", "notice": "This resume is a demonstration. Replace the experience, skills and contact details with your own before sharing.", "about": "About", "aboutExtra": "Interested in products that combine clarity, visual care and good experiences for different people.", "experience": "Sample experience", "skills": "Skills", "skillsText": "Semantic HTML, CSS, JavaScript, TypeScript, React, Next.js, accessibility, interface testing and design systems.", "contact": "Sample contact"
+  },
   "blog": {
     "metadataTitle": "Notes on design and code",
     "metadataDescription": "Thoughts on accessibility, interfaces and building for the web.",

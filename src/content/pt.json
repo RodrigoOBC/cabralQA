@@ -16,6 +16,15 @@
     "closeMenu": "Fechar menu",
     "language": "Idioma"
   },
+  "shell": {
+    "skip": "Pular para o conteúdo", "home": "início", "mainNavigation": "Navegação principal", "mobileNavigation": "Navegação mobile", "navigation": "Navegação", "viewResume": "Ver currículo", "menuCaption": "Ideias que ganham forma na web.", "socialLinks": "Links e redes de exemplo", "contact": "Contato de exemplo", "sampleLink": "link de exemplo", "readBlog": "Ler o blog", "footer": "Pensado com cuidado. Construído com código.", "demoPortfolio": "Portfólio demonstrativo", "footerNote": "Conteúdo fictício, pronto para receber a sua história."
+  },
+  "archive": {
+    "title": "Arquivo de projetos", "description": "Uma coleção de estudos e projetos demonstrativos de interfaces para a web.", "back": "Voltar aos projetos", "heading": "Arquivo.", "intro": "Experimentos, ideias e pequenos passos.", "descriptionLong": "Uma coleção de estudos conceituais. Cada projeto é um ponto de partida para explorar uma forma diferente de construir para a web.", "caption": "Projetos demonstrativos, do mais recente ao mais antigo", "year": "Ano", "project": "Projeto", "details": "Detalhes", "open": "Abrir estudo", "note": "Todos os projetos são fictícios e não representam clientes reais."
+  },
+  "resume": {
+    "title": "Currículo demonstrativo", "back": "Voltar ao início", "print": "Imprimir / salvar PDF", "eyebrow": "Modelo para personalizar", "subtitle": "Desenvolvimento frontend & design de interfaces", "notice": "Este currículo é inteiramente demonstrativo. Substitua as experiências, habilidades e o contato pelos seus dados antes de compartilhar.", "about": "Sobre", "aboutExtra": "Interesse em produtos que unem clareza, cuidado visual e boas experiências para pessoas diferentes.", "experience": "Experiências ilustrativas", "skills": "Habilidades", "skillsText": "HTML semântico, CSS, JavaScript, TypeScript, React, Next.js, acessibilidade, testes de interfaces e sistemas de design.", "contact": "Contato de exemplo"
+  },
   "blog": {
     "metadataTitle": "Notas sobre design e código",
     "metadataDescription": "Aprendizados sobre acessibilidade, interfaces e o processo de construir para a web.",

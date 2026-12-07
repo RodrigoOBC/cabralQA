@@ -21,9 +21,9 @@ const englishProjects: Array<Pick<Project, "title" | "description" | "category">
   })),
 ];
 
-const englishExperiences: Experience[] = experiences.map((_, index) => ({
-  company: `Sample organization ${index + 1}`,
-  role: "Frontend developer",
+const englishExperiences: Experience[] = experiences.map((experience, index) => ({
+  company: experience.company,
+  role: `Sample role ${index + 1}`,
   period: "Sample dates",
   description: "A placeholder for your professional experience.",
   bullets: [

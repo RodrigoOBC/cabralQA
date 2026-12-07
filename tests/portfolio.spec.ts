@@ -59,6 +59,20 @@ test("English pages display localized content and metadata", async ({ page }) =>
   await expect(page).toHaveTitle(new RegExp(english.projects[0].title));
 });
 
+test("English home, archive and resume use localized interface and portfolio data", async ({ page }) => {
+  const english = getPortfolioContent("en");
+  await page.goto("/en");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toHaveCount(1);
+  await expect(page.getByRole("tab", { name: english.experiences[0].company })).toBeVisible();
+  await expect(page.getByRole("tabpanel")).toContainText(english.experiences[0].role);
+  await page.goto("/en/arquivo");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Archive");
+  await expect(page.getByRole("link", { name: english.projects[0].title, exact: true })).toBeVisible();
+  await page.goto("/en/curriculo");
+  await expect(page).toHaveTitle(/Resume/i);
+  await expect(page.getByRole("heading", { name: english.experiences[0].role }).first()).toBeVisible();
+});
+
 test("legacy paths redirect to Portuguese and invalid locales return 404", async ({ request }) => {
   const home = await request.get("/", { maxRedirects: 0 });
   expect(home.status()).toBe(308);
