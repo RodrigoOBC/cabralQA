@@ -24,7 +24,7 @@ logo                         navegação + currículo
 
 ## Revisão da direção
 
-A identidade “Studio Dev”, a linguagem em português e os visuais de produtos desenhados em CSS/SVG são demonstrativos.
+A identidade “RodrigoOBC”, a linguagem em português e os visuais de produtos desenhados em CSS/SVG são demonstrativos.
 
 Melhorias intencionais: H1 com identidade principal, menu com estado ARIA e foco controlado, conteúdo sempre visível, preferência de movimento reduzido completa, arquivo com detalhes acessíveis no celular, grades sem descontinuidade de 1080px, blog acessível na navegação.
 

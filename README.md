@@ -1,4 +1,4 @@
-# Studio Dev
+# RodrigoOBC
 
 Portfólio demonstrativo em **Next.js App Router + TypeScript**.
 

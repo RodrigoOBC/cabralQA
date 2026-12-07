@@ -1,9 +1,9 @@
 {
   "site": {
     "name": "Rodrigo Cabral",
-    "brand": "Studio Dev",
+    "brand": "RodrigoOBC",
     "description": "Um espaço para compartilhar projetos e ideias.",
-    "email": "ola@example.com"
+    "email": "rodrigo.cabral.qa@gmail.com"
   },
   "navigation": {
     "about": "Sobre",
@@ -37,7 +37,7 @@
     "eyebrow": "Algo não saiu como esperado", "heading": "Vamos tentar de novo?", "description": "Não foi possível carregar esta página agora.", "retry": "Tentar novamente", "notFound": "Esse caminho ainda não existe.", "notFoundDescription": "Mas tem muita coisa para explorar por aqui.", "back": "Voltar ao início"
   },
   "metadata": {
-    "title": "Studio Dev — Design & desenvolvimento", "description": "Um portfólio demonstrativo de desenvolvimento web. Interfaces acessíveis, projetos de produto e notas sobre design e código."
+    "title": "RodrigoOBC — Design & desenvolvimento", "description": "Um portfólio demonstrativo de desenvolvimento web. Interfaces acessíveis, projetos de produto e notas sobre design e código."
   },
   "blog": {
     "metadataTitle": "Notas sobre design e código",

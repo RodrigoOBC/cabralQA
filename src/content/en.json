@@ -1,9 +1,9 @@
 {
   "site": {
     "name": "Your name",
-    "brand": "Studio Dev",
+    "brand": "RodrigoOBC",
     "description": "A space to share projects and ideas.",
-    "email": "ola@example.com"
+    "email": "rodrigo.cabral.qa@gmail.com"
   },
   "navigation": {
     "about": "About",
@@ -37,7 +37,7 @@
     "eyebrow": "Something went wrong", "heading": "Shall we try again?", "description": "This page could not be loaded right now.", "retry": "Try again", "notFound": "This page does not exist yet.", "notFoundDescription": "There is still plenty to explore here.", "back": "Back to home"
   },
   "metadata": {
-    "title": "Studio Dev — Design & development", "description": "A demonstration web development portfolio. Accessible interfaces, product projects and notes on design and code."
+    "title": "RodrigoOBC — Design & development", "description": "A demonstration web development portfolio. Accessible interfaces, product projects and notes on design and code."
   },
   "blog": {
     "metadataTitle": "Notes on design and code",

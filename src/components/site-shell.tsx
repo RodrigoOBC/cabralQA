@@ -34,8 +34,8 @@ function Logo() {
 function SocialLinks() {
   const labels = getContent(useLocale()).shell;
   return <>
-    <a href="https://github.com" aria-label={`GitHub — ${labels.sampleLink}`} target="_blank" rel="noreferrer"><Icon name="github" /></a>
-    <a href="https://www.linkedin.com" aria-label={`LinkedIn — ${labels.sampleLink}`} target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
+    <a href="https://github.com/RodrigoOBC/" aria-label={`GitHub — ${labels.sampleLink}`} target="_blank" rel="noreferrer"><Icon name="github" /></a>
+    <a href="https://www.linkedin.com/in/rodrigo-cabral-0280b3121/" aria-label={`LinkedIn — ${labels.sampleLink}`} target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
     <Link href="/blog" aria-label={labels.readBlog}><Icon name="code" /></Link>
   </>;
 }
@@ -94,7 +94,7 @@ export function SiteHeader() {
   return <>
     <a className="skip-link" href="#conteudo">{shell.skip}</a>
     <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
-      <Link href="/" className="logo-link" aria-label={`Studio Dev — ${shell.home}`}><Logo /></Link>
+      <Link href="/" className="logo-link" aria-label={`RodrigoOBC — ${shell.home}`}><Logo /></Link>
       <nav className="desktop-nav" aria-label={shell.mainNavigation}>
         {navigation.map((item) => <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined}>{item.label}</Link>)}
         <Link className="button button-small" href="/curriculo">{labels.resume}</Link>
@@ -141,7 +141,7 @@ export function SiteFooter() {
   return <footer className="site-footer">
     <div className="footer-socials"><SocialLinks /></div>
     <Link href="/" className="footer-brand">{labels.footer}</Link>
-    <p>Studio Dev <span aria-hidden="true">/</span> {labels.demoPortfolio}</p>
+    <p>RodrigoOBC <span aria-hidden="true">/</span> {labels.demoPortfolio}</p>
     <p className="footer-note">{labels.footerNote}</p>
   </footer>;
 }
