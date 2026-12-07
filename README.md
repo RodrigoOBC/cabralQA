@@ -2,7 +2,7 @@
 
 Portfólio demonstrativo em **Next.js App Router + TypeScript**.
 
-Inclui página inicial, experiências com abas, projetos expansíveis, arquivo, estudos de caso, blog, filtros por assunto, currículo imprimível e página 404. Todo o conteúdo é provisório e demonstrativo.
+Inclui página inicial, experiências com abas, projetos expansíveis, arquivo, estudos de caso, blog, filtros por assunto, currículo imprimível e página 404. Parte do conteúdo é demonstrativa e deve ser revisada antes da publicação.
 
 ## Rodar localmente
 
@@ -23,12 +23,14 @@ npm run start
 
 ## Personalizar
 
-- **Identidade, e-mail, experiências, projetos e artigos:** `src/lib/content.ts`.
-- **Texto da página inicial:** `src/app/page.tsx`.
+- **Textos da interface e apresentação principal:** `src/content/pt.json` e `src/content/en.json`.
+- **Experiências, projetos e artigos:** conteúdo português em `src/lib/content.ts` e versões inglesas em `src/content/portfolio.ts`. Mantenha os slugs e as tags compartilhados para preservar links e filtros entre idiomas; revise os dados demonstrativos em ambas as versões.
+- **Cargos na mesma empresa:** adicione uma entrada por cargo com o mesmo nome de empresa, em ordem do mais recente ao mais antigo. O primeiro cargo da empresa abre por padrão; os demais começam fechados. O cargo de exemplo da Radix deve ser substituído por dados reais.
+- **Biografia da página inicial:** a apresentação personalizada em português está em `src/app/[locale]/page.tsx`; a versão inglesa é provisória e pode ser substituída nesse arquivo.
 - **Cores, tipografia e layouts:** `src/app/globals.css`.
 - **Menu, links sociais e rodapé:** `src/components/site-shell.tsx`.
 - **Ilustrações originais dos projetos:** `src/components/project-art.tsx`.
-- **Metadados:** `src/app/layout.tsx` e os arquivos `page.tsx` de cada rota.
+- **Metadados:** `src/app/[locale]/layout.tsx` e os arquivos `page.tsx` de cada rota.
 
 `Seu nome`, as organizações, os projetos e `ola@example.com` são exemplos. Os links de GitHub/LinkedIn apontam para as páginas gerais dessas plataformas, não para perfis pessoais. Substitua-os antes de publicar.
 
@@ -40,7 +42,7 @@ A indexação está **desativada intencionalmente**, via metadados e `src/app/ro
 
 | Rota | Conteúdo |
 |---|---|
-| `/` | Portfólio |
+| `/pt` e `/en` | Portfólio por idioma |
 | `/arquivo` | Todos os 17 estudos de projeto |
 | `/projetos/[slug]` | Estudo de caso conceitual |
 | `/blog` | Quatro artigos originais |
@@ -49,7 +51,7 @@ A indexação está **desativada intencionalmente**, via metadados e `src/app/ro
 | `/blog/tags/[tag]` | Artigos por assunto |
 | `/curriculo` | Currículo demonstrativo imprimível |
 
-`/archive` redireciona para `/arquivo`; `/pensieve` para `/blog`. Rotas inexistentes retornam 404.
+Os endereços antigos sem idioma redirecionam para suas versões em português. `/archive` redireciona para `/pt/arquivo` e `/pensieve` para `/pt/blog`. Rotas inexistentes retornam 404.
 
 ## Testes
 
@@ -75,3 +77,5 @@ Space Grotesk e IBM Plex Mono são servidas localmente pelos pacotes Fontsource,
 Documentação de direção e decisões: [`docs/implementation/DESIGN.md`](docs/implementation/DESIGN.md).
 
 Resultados de testes e referências visuais: [`docs/implementation/QA.md`](docs/implementation/QA.md).
+
+Decisão sobre internacionalização e conteúdo: [`docs/adr/0001-internacionalizacao-e-conteudo.md`](docs/adr/0001-internacionalizacao-e-conteudo.md).

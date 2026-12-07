@@ -1,6 +1,127 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { articles, projects, tags, tagSlug } from "../src/lib/content";
+import { articles, experiences, projects, tags, tagSlug } from "../src/lib/content";
+import { formatLocalizedDate, htmlLang, isLocale, switchLocale } from "../src/lib/i18n";
+import { getContent } from "../src/lib/localized-content";
+import { getPortfolioContent } from "../src/content/portfolio";
+
+test("localized portfolio content preserves stable identifiers", () => {
+  const pt = getPortfolioContent("pt");
+  const en = getPortfolioContent("en");
+  expect(en.projects.map((project) => project.slug)).toEqual(pt.projects.map((project) => project.slug));
+  expect(en.articles.map((article) => article.slug)).toEqual(pt.articles.map((article) => article.slug));
+  expect(en.experiences).toHaveLength(pt.experiences.length);
+  expect(en.projects[0].description).not.toBe(pt.projects[0].description);
+  expect(en.articles[0].sections[0].paragraphs[0]).not.toBe(pt.articles[0].sections[0].paragraphs[0]);
+});
+
+test("generic content is loaded from matching locale files", () => {
+  expect(getContent("pt").site.name).toBeTruthy();
+  expect(getContent("en").site.name).toBe("Your name");
+  expect(Object.keys(getContent("pt").navigation).sort()).toEqual(Object.keys(getContent("en").navigation).sort());
+});
+
+test("Portuguese homepage and navigation render the editable JSON content", async ({ page }) => {
+  const content = getContent("pt");
+  await page.goto("/");
+  await expect(page.locator(".hero-intro")).toHaveText(content.home.intro);
+  await expect(page.locator("#hero-heading")).toHaveText(`${content.site.name}.`);
+  await expect(page.locator(".hero-statement")).toHaveText(content.home.headline);
+  await expect(page.locator(".hero-description")).toHaveText(content.home.description);
+  await expect(page.locator(".hero-action")).toContainText(content.home.action);
+  await expect(page.locator(".desktop-nav")).toContainText(content.navigation.about);
+});
+
+test("localized pages load generic content and preserve the destination when switching", async ({ page }) => {
+  await page.goto("/pt");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(getContent("pt").site.name);
+  await page.getByRole("link", { name: "English" }).first().click();
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your name");
+  await page.goto("/en/blog/interfaces-que-incluem?source=test#conteudo");
+  await page.getByRole("link", { name: "Português" }).first().click();
+  await expect(page).toHaveURL(/\/pt\/blog\/interfaces-que-incluem\?source=test#conteudo$/);
+});
+
+test("English pages display localized content and metadata", async ({ page }) => {
+  await page.goto("/en/blog");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("ideas");
+  await expect(page).toHaveTitle(/Notes/i);
+  const english = getPortfolioContent("en");
+  await expect(page.getByRole("link", { name: english.articles[0].title })).toBeVisible();
+  await page.goto(`/en/blog/${english.articles[0].slug}`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.articles[0].title);
+  await expect(page.locator("time")).toContainText(formatLocalizedDate(english.articles[0].date, "en"));
+  await page.goto(`/en/projetos/${english.projects[0].slug}`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.projects[0].title);
+  await expect(page).toHaveTitle(new RegExp(english.projects[0].title));
+});
+
+test("English home, archive and resume use localized interface and portfolio data", async ({ page }) => {
+  const english = getPortfolioContent("en");
+  await page.goto("/en");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toHaveCount(1);
+  await expect(page.getByRole("tab", { name: english.experiences[0].company })).toBeVisible();
+  await expect(page.getByRole("tabpanel")).toContainText(english.experiences[0].role);
+  await page.goto("/en/arquivo");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Archive");
+  await expect(page.getByRole("link", { name: english.projects[0].title, exact: true })).toBeVisible();
+  await page.goto("/en/curriculo");
+  await expect(page).toHaveTitle(/Resume/i);
+  await expect(page.getByRole("heading", { name: english.experiences[0].role }).first()).toBeVisible();
+});
+
+test("English homepage localizes sections and interactive project controls", async ({ page }) => {
+  const english = getPortfolioContent("en");
+  await page.goto("/en");
+  await expect(page.getByRole("heading", { name: "A little about me" })).toBeVisible();
+  await expect(page.locator(".project-grid")).toContainText(english.projects[3].title);
+  await expect(page.locator(".blog-preview")).toContainText(english.articles[0].title);
+  await page.getByRole("button", { name: "Show more" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "projects visible" })).toContainText(`${english.projects.length - 3}`);
+  await expect(page.getByRole("button", { name: "Copy sample email" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Original illustration of a code window" })).toBeVisible();
+  await page.goto("/pt");
+  await expect(page.locator(".about-copy")).toContainText("Olá! Meu nome é Rodrigo Cabral");
+});
+
+test("English topic pages preserve topic URLs and localize content and errors", async ({ page }) => {
+  await page.goto("/en/blog/tags");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("By topic.");
+  await page.getByRole("link", { name: /#Accessibility/i }).click();
+  await expect(page).toHaveURL(/\/en\/blog\/tags\/acessibilidade$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("#Accessibility");
+  await expect(page.getByRole("link", { name: getPortfolioContent("en").articles[0].title })).toBeVisible();
+  await page.goto("/en/blog/unknown-article");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page does not exist yet.");
+});
+
+test("legacy paths redirect to Portuguese and invalid locales return 404", async ({ request }) => {
+  const home = await request.get("/", { maxRedirects: 0 });
+  expect(home.status()).toBe(308);
+  expect(home.headers().location).toBe("/pt");
+  const archive = await request.get("/arquivo", { maxRedirects: 0 });
+  expect(archive.status()).toBe(308);
+  expect(archive.headers().location).toBe("/pt/arquivo");
+  expect((await request.get("/fr")).status()).toBe(404);
+});
+
+test("locale helpers preserve paths, queries and anchors", () => {
+  expect(isLocale("pt")).toBe(true);
+  expect(isLocale("en")).toBe(true);
+  expect(isLocale("fr")).toBe(false);
+  expect(htmlLang("pt")).toBe("pt-BR");
+  expect(htmlLang("en")).toBe("en");
+  expect(switchLocale("/pt/blog/example?from=home#section", "en")).toBe("/en/blog/example?from=home#section");
+  expect(switchLocale("/blog", "pt")).toBe("/pt/blog");
+  expect(switchLocale("/", "en")).toBe("/en");
+  expect(() => switchLocale("//example.com", "en")).toThrow();
+  expect(() => switchLocale("/\\example.com/path", "en")).toThrow();
+  expect(formatLocalizedDate("2026-05-18", "pt")).toBe("18 de maio de 2026");
+  expect(formatLocalizedDate("2026-05-18", "en")).toBe("May 18, 2026");
+});
 
 test("Matrix palette and swapped desktop rails persist across breakpoints", async ({ page }) => {
   await page.goto("/");
@@ -56,6 +177,40 @@ test("experience tabs support every state and keyboard navigation", async ({ pag
   await expect(tabs.first()).toBeFocused();
 });
 
+test("company roles expand exclusively and reset to the most recent role", async ({ page }) => {
+  await page.goto("/pt");
+  const company = experiences.find((experience) => experiences.filter((item) => item.company === experience.company).length > 1)?.company;
+  expect(company).toBeTruthy();
+  const roles = experiences.filter((experience) => experience.company === company);
+  const companyTab = page.getByRole("tab", { name: company! });
+  await companyTab.click();
+  const panel = page.getByRole("tabpanel");
+  const recent = panel.getByRole("button").nth(0);
+  const example = panel.getByRole("button").nth(1);
+  await expect(recent).toContainText(roles[0].role);
+  await expect(example).toContainText(roles[1].role);
+  await expect(recent).toHaveAttribute("aria-expanded", "true");
+  await expect(example).toHaveAttribute("aria-expanded", "false");
+  await expect(example).toContainText(roles[1].period);
+  const recentContent = page.locator(`#${await recent.getAttribute("aria-controls")}`);
+  const exampleContent = page.locator(`#${await example.getAttribute("aria-controls")}`);
+  await expect(recentContent).toBeVisible();
+  await expect(exampleContent).toBeHidden();
+  await example.focus();
+  await page.keyboard.press("Enter");
+  await expect(example).toHaveAttribute("aria-expanded", "true");
+  await expect(exampleContent).toBeVisible();
+  await expect(recentContent).toBeHidden();
+  await page.keyboard.press("Space");
+  await expect(example).toHaveAttribute("aria-expanded", "false");
+  await expect(exampleContent).toBeHidden();
+  const otherCompany = experiences.find((experience) => experience.company !== company)!.company;
+  await page.getByRole("tab", { name: otherCompany }).click();
+  await companyTab.click();
+  await expect(recent).toHaveAttribute("aria-expanded", "true");
+  await expect(example).toHaveAttribute("aria-expanded", "false");
+});
+
 test("project expansion is reversible and announces its state", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#project-list > li")).toHaveCount(6);
@@ -76,7 +231,7 @@ test("mobile menu traps focus, closes with Escape, restores focus and follows an
   await expect(dialog).toBeVisible();
   await expect(opener).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
-  await page.getByRole("link", { name: "Ver currículo", exact: true }).focus();
+  await dialog.getByRole("link", { name: "English" }).focus();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Fechar menu" })).toBeFocused();
   await page.keyboard.press("Escape");
@@ -113,12 +268,12 @@ test("drawer dismisses outside its panel and on a desktop resize", async ({ page
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 });
 
-test("representative pages hydrate without browser errors or third-party requests", async ({ page }) => {
+test("representative pages hydrate without browser errors or third-party requests", async ({ page, baseURL }) => {
   const errors: string[] = [];
   const external: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("request", (request) => {
-    if (!request.url().startsWith("http://127.0.0.1:3000") && !request.url().startsWith("data:")) external.push(request.url());
+    if (new URL(request.url()).origin !== new URL(baseURL!).origin && !request.url().startsWith("data:")) external.push(request.url());
   });
   for (const route of ["/", "/blog", `/blog/${articles[0].slug}`, "/arquivo", "/projetos/orbita", "/curriculo"]) {
     await page.goto(route);
@@ -132,10 +287,10 @@ test("representative pages hydrate without browser errors or third-party request
 test("blog, tags and reading links navigate correctly", async ({ page }) => {
   await page.goto("/blog");
   await page.getByRole("heading", { name: articles[0].title }).getByRole("link").click();
-  await expect(page).toHaveURL(`/blog/${articles[0].slug}`);
+  await expect(page).toHaveURL(`/pt/blog/${articles[0].slug}`);
   await expect(page.locator("h1")).toHaveText(articles[0].title);
   await page.getByRole("link", { name: "#Acessibilidade", exact: true }).click();
-  await expect(page).toHaveURL("/blog/tags/acessibilidade");
+  await expect(page).toHaveURL("/pt/blog/tags/acessibilidade");
   await page.getByRole("link", { name: "Todos os assuntos" }).click();
   await expect(page.locator(".tag-index li")).toHaveCount(6);
 });

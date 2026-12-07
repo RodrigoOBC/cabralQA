@@ -1,0 +1,81 @@
+{
+  "site": {
+    "name": "Your name",
+    "brand": "Studio Dev",
+    "description": "A space to share projects and ideas.",
+    "email": "ola@example.com"
+  },
+  "navigation": {
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact",
+    "resume": "Resume",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "shell": {
+    "skip": "Skip to content", "home": "home", "mainNavigation": "Main navigation", "mobileNavigation": "Mobile navigation", "navigation": "Navigation", "viewResume": "View resume", "menuCaption": "Ideas taking shape on the web.", "socialLinks": "Sample social links", "contact": "Sample contact", "sampleLink": "sample link", "readBlog": "Read the blog", "footer": "Thoughtfully designed. Built with code.", "demoPortfolio": "Demonstration portfolio", "footerNote": "Sample content, ready for your story."
+  },
+  "archive": {
+    "title": "Project archive", "description": "A collection of sample web interface studies and projects.", "back": "Back to projects", "heading": "Archive.", "intro": "Experiments, ideas and small steps.", "descriptionLong": "A collection of conceptual studies. Each project is a starting point for exploring a different way to build for the web.", "caption": "Sample projects, newest first", "year": "Year", "project": "Project", "details": "Details", "open": "Open study", "note": "All projects are fictional and do not represent real clients."
+  },
+  "resume": {
+    "title": "Sample resume", "back": "Back to home", "print": "Print / save PDF", "eyebrow": "Template to personalize", "subtitle": "Frontend development & interface design", "notice": "This resume is a demonstration. Replace the experience, skills and contact details with your own before sharing.", "about": "About", "aboutExtra": "Interested in products that combine clarity, visual care and good experiences for different people.", "experience": "Sample experience", "skills": "Skills", "skillsText": "Semantic HTML, CSS, JavaScript, TypeScript, React, Next.js, accessibility, interface testing and design systems.", "contact": "Sample contact"
+  },
+  "homeSections": {
+    "status": "Design with intention. Code with care.", "scroll": "Keep exploring", "scrollLabel": "Go to the about section", "about": "A little about me", "aboutPlaceholder": "A placeholder introduction, ready for your story.", "skills": "Some tools I use:", "aboutNote": "A placeholder introduction, ready to be personalized.", "experience": "Where I've worked", "experienceNote": "Sample experience to demonstrate the layout.", "experienceLabel": "Sample experience", "projects": "Ideas brought to life", "projectsNote": "Concept studies with original illustrations.", "viewProject": "View project", "featured": "Featured project", "exploreProject": "Explore project", "other": "Other things I've built", "archive": "view all projects in the archive", "viewStudy": "View study of", "showMore": "Show more", "showLess": "Show less", "visibleProjects": "projects visible", "blogEyebrow": "Learn, build, share", "blogHeading": "Beyond the code.", "contactEyebrow": "What's the next idea?", "contactHeading": "Let's talk.", "contactText": "A project in mind, a question or just a good conversation about the web? Every connection starts with hello.", "sayHello": "Say hello", "sampleAddress": "Sample address:", "copyEmail": "Copy sample email", "emailCopied": "Email copied", "copySuccess": "Sample address copied.", "copyFailure": "Could not copy. Address:", "artLabel": "Original illustration of a code window"
+  },
+  "code": { "copy": "Copy", "copied": "Copied", "copyExample": "Copy example in", "example": "Example in", "success": "Code copied.", "failure": "Could not copy. Select the code to copy it manually." },
+  "topics": {
+    "title": "Blog topics", "heading": "By topic.", "intro": "A path to your next discovery.", "all": "All topics", "notesAbout": "Notes on", "oneNote": "note to explore", "manyNotes": "notes to explore", "notFound": "Topic not found",
+    "labels": { "acessibilidade": "Accessibility", "css": "CSS", "design-systems": "Design systems", "javascript": "JavaScript", "performance": "Performance", "react": "React" }
+  },
+  "errors": {
+    "eyebrow": "Something went wrong", "heading": "Shall we try again?", "description": "This page could not be loaded right now.", "retry": "Try again", "notFound": "This page does not exist yet.", "notFoundDescription": "There is still plenty to explore here.", "back": "Back to home"
+  },
+  "metadata": {
+    "title": "Studio Dev — Design & development", "description": "A demonstration web development portfolio. Accessible interfaces, product projects and notes on design and code."
+  },
+  "blog": {
+    "metadataTitle": "Notes on design and code",
+    "metadataDescription": "Thoughts on accessibility, interfaces and building for the web.",
+    "backHome": "Back to home",
+    "eyebrow": "An open notebook",
+    "heading": "Between ideas and lines of code.",
+    "intro": "Notes on what I learn while building.",
+    "notes": "notes to explore",
+    "exploreTags": "Explore by topic",
+    "allNotes": "All notes",
+    "reading": "read",
+    "topics": "Topics",
+    "original": "Original text created for this demonstration portfolio.",
+    "continueReading": "Continue reading"
+  },
+  "project": {
+    "notFound": "Project not found",
+    "allProjects": "All projects",
+    "conceptualStudy": "Concept study",
+    "summary": "At a glance",
+    "category": "Category",
+    "technologies": "Suggested technologies",
+    "nature": "Nature",
+    "demo": "Demonstration project, no real client",
+    "concept": "The concept",
+    "conceptDescription": "This study explores how an interface can organize information and make the next action clear. The image above is an original product illustration, not an application connected to real data.",
+    "decisions": "Interface decisions",
+    "decisionsDescription": "Clear typography, consistent spacing and comfortable contrast help people find what matters. The layout considers small screens from the start and does not rely solely on hover effects.",
+    "implementation": "In a real product, keyboard navigation, empty states, errors and loading would receive the same care as the main screen.",
+    "nextStep": "The next step",
+    "nextStepDescription": "Turn the concept into a testable prototype, listen to people and revisit decisions. This space can hold your process, results and real links when the portfolio is personalized.",
+    "nextStudy": "Next study"
+  },
+  "home": {
+    "intro": "Hello, I'm",
+    "headline": "I build experiences for the web.",
+    "description": "This is a demonstration space to showcase your work.",
+    "action": "Explore my work"
+  }
+}

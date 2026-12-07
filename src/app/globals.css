@@ -68,6 +68,9 @@ svg { flex: none; vertical-align: middle; }
 .logo-link:hover .logo-mark::before { transform: translateX(-3px); }
 .logo-link:hover .logo-mark::after { transform: translateX(3px); }
 .desktop-nav { display: flex; align-items: center; gap: 30px; font-family: var(--mono); font-size: 11px; }
+.language-switcher { display: flex; gap: 10px; align-items: center; font-family: var(--mono); font-size: 11px; }
+.language-switcher a { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 44px; }
+.language-switcher a[aria-current="true"] { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
 .desktop-nav > a:not(.button) { display: flex; min-height: 44px; align-items: center; }
 .desktop-nav a[aria-current="page"] { color: var(--accent); }
 .menu-toggle { display: none; width: 48px; height: 48px; padding: 10px 5px; border: 0; background: transparent; align-items: flex-end; justify-content: center; flex-direction: column; gap: 6px; }
@@ -148,9 +151,13 @@ svg { flex: none; vertical-align: middle; }
 .experience-tabs button[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
 .experience-panels { min-height: 340px; padding: 6px 0; }
 .experience-panels h3 { font-size: 19px; line-height: 1.6; letter-spacing: -.03em; }
-.experience-panels h3 span { color: var(--accent); }
+.experience-role { border-bottom: 1px solid var(--border); }
+.experience-role-toggle { width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; text-align: left; color: inherit; background: none; border: 0; }
+.experience-role-toggle:hover .experience-role-title { color: var(--accent); }
+.experience-role-title { display: block; }
+.experience-role-indicator { color: var(--accent); font-size: 24px; font-weight: 400; }
 .mobile-role-break { display: none; }
-.experience-period { font-family: var(--mono); font-size: 11px; margin: 7px 0 18px; }
+.experience-period { display: block; font-family: var(--mono); font-size: 11px; font-weight: 400; margin: 4px 0 0; }
 .experience-description { font-size: 14px; line-height: 1.8; }
 .triangle-list { display: flex; flex-direction: column; gap: 14px; }
 .triangle-list li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.8; }
@@ -424,7 +431,6 @@ svg { flex: none; vertical-align: middle; }
   .experience-inner { grid-template-columns: 150px 1fr; gap: 24px; }
   .experience-tabs button { font-size: 10px; padding-inline: 12px; }
   .experience-panels h3 { font-size: 17px; }
-  .experience-panels h3 span { display: block; }
   .featured-list { gap: 60px; }
   .featured-project { display: flex; flex-direction: column; align-items: stretch; border: 1px solid var(--border); background: var(--surface); border-radius: 4px; overflow: hidden; }
   .featured-visual { width: 100%; }
@@ -495,7 +501,6 @@ svg { flex: none; vertical-align: middle; }
   .skills-list { font-size: 10px; gap: 9px 15px; }
   .section-disclaimer { font-size: 9px; margin-top: -12px; margin-bottom: 28px; }
   .experience-panels h3 { font-size: 18px; }
-  .experience-panels h3 span { font-size: 16px; }
   .experience-description, .triangle-list li { font-size: 13px; }
   .featured-list { gap: 35px; padding-top: 5px; }
   .featured-visual .project-art { padding: 20px 18px; aspect-ratio: 1.32; }
