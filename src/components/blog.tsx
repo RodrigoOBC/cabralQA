@@ -1,13 +1,15 @@
 import Link from "./localized-link";
-import { articles, dateLabel, tagSlug, type Article } from "@/lib/content";
+import { articles, tagSlug, type Article } from "@/lib/content";
 import { Icon } from "./icon";
+import { formatLocalizedDate, type Locale } from "@/lib/i18n";
+import { getContent } from "@/lib/localized-content";
 
-export function Tags({ values }: { values: string[] }) {
-  return <ul className="tag-links" aria-label="Assuntos">{values.map((tag) => <li key={tag}><Link href={`/blog/tags/${tagSlug(tag)}`}>#{tag}</Link></li>)}</ul>;
+export function Tags({ values, locale = "pt" }: { values: string[]; locale?: Locale }) {
+  return <ul className="tag-links" aria-label={getContent(locale).blog.topics}>{values.map((tag) => <li key={tag}><Link href={`/blog/tags/${tagSlug(tag)}`}>#{tag}</Link></li>)}</ul>;
 }
 
-export function PostCard({ article }: { article: Article }) {
-  return <article className="post-card"><Icon name="bookmark" size={30} /><h2><Link className="stretched-link" href={`/blog/${article.slug}`}>{article.title}</Link></h2><p>{article.summary}</p><div className="post-card-footer"><time dateTime={article.date}>{dateLabel(article.date)}</time><Tags values={article.tags} /></div></article>;
+export function PostCard({ article, locale = "pt" }: { article: Article; locale?: Locale }) {
+  return <article className="post-card"><Icon name="bookmark" size={30} /><h2><Link className="stretched-link" href={`/blog/${article.slug}`}>{article.title}</Link></h2><p>{article.summary}</p><div className="post-card-footer"><time dateTime={article.date}>{formatLocalizedDate(article.date, locale)}</time><Tags values={article.tags} locale={locale} /></div></article>;
 }
 
 export function BlogPreview() {

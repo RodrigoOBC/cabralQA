@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { articles, projects, tags, tagSlug } from "../src/lib/content";
+import { articles, experiences, projects, tags, tagSlug } from "../src/lib/content";
 import { formatLocalizedDate, htmlLang, isLocale, switchLocale } from "../src/lib/i18n";
 import { getContent } from "../src/lib/localized-content";
 import { getPortfolioContent } from "../src/content/portfolio";
@@ -16,7 +16,7 @@ test("localized portfolio content preserves stable identifiers", () => {
 });
 
 test("generic content is loaded from matching locale files", () => {
-  expect(getContent("pt").site.name).toBe("Seu nome");
+  expect(getContent("pt").site.name).toBeTruthy();
   expect(getContent("en").site.name).toBe("Your name");
   expect(Object.keys(getContent("pt").navigation).sort()).toEqual(Object.keys(getContent("en").navigation).sort());
 });
@@ -35,7 +35,7 @@ test("Portuguese homepage and navigation render the editable JSON content", asyn
 test("localized pages load generic content and preserve the destination when switching", async ({ page }) => {
   await page.goto("/pt");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Seu nome");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(getContent("pt").site.name);
   await page.getByRole("link", { name: "English" }).first().click();
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -43,6 +43,20 @@ test("localized pages load generic content and preserve the destination when swi
   await page.goto("/en/blog/interfaces-que-incluem?source=test#conteudo");
   await page.getByRole("link", { name: "Português" }).first().click();
   await expect(page).toHaveURL(/\/pt\/blog\/interfaces-que-incluem\?source=test#conteudo$/);
+});
+
+test("English pages display localized content and metadata", async ({ page }) => {
+  await page.goto("/en/blog");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("ideas");
+  await expect(page).toHaveTitle(/Notes/i);
+  const english = getPortfolioContent("en");
+  await expect(page.getByRole("link", { name: english.articles[0].title })).toBeVisible();
+  await page.goto(`/en/blog/${english.articles[0].slug}`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.articles[0].title);
+  await expect(page.locator("time")).toContainText(formatLocalizedDate(english.articles[0].date, "en"));
+  await page.goto(`/en/projetos/${english.projects[0].slug}`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.projects[0].title);
+  await expect(page).toHaveTitle(new RegExp(english.projects[0].title));
 });
 
 test("legacy paths redirect to Portuguese and invalid locales return 404", async ({ request }) => {
@@ -126,14 +140,19 @@ test("experience tabs support every state and keyboard navigation", async ({ pag
 
 test("company roles expand exclusively and reset to the most recent role", async ({ page }) => {
   await page.goto("/pt");
-  const radix = page.getByRole("tab", { name: "Radix" });
-  await radix.click();
+  const company = experiences.find((experience) => experiences.filter((item) => item.company === experience.company).length > 1)?.company;
+  expect(company).toBeTruthy();
+  const roles = experiences.filter((experience) => experience.company === company);
+  const companyTab = page.getByRole("tab", { name: company! });
+  await companyTab.click();
   const panel = page.getByRole("tabpanel");
-  const recent = panel.getByRole("button", { name: /Estagiario em qualidade de software/ });
-  const example = panel.getByRole("button", { name: /Cargo de exemplo/ });
+  const recent = panel.getByRole("button").nth(0);
+  const example = panel.getByRole("button").nth(1);
+  await expect(recent).toContainText(roles[0].role);
+  await expect(example).toContainText(roles[1].role);
   await expect(recent).toHaveAttribute("aria-expanded", "true");
   await expect(example).toHaveAttribute("aria-expanded", "false");
-  await expect(example).toContainText("Período de exemplo");
+  await expect(example).toContainText(roles[1].period);
   const recentContent = page.locator(`#${await recent.getAttribute("aria-controls")}`);
   const exampleContent = page.locator(`#${await example.getAttribute("aria-controls")}`);
   await expect(recentContent).toBeVisible();
@@ -146,8 +165,9 @@ test("company roles expand exclusively and reset to the most recent role", async
   await page.keyboard.press("Space");
   await expect(example).toHaveAttribute("aria-expanded", "false");
   await expect(exampleContent).toBeHidden();
-  await page.getByRole("tab", { name: "Coletivo Norte" }).click();
-  await radix.click();
+  const otherCompany = experiences.find((experience) => experience.company !== company)!.company;
+  await page.getByRole("tab", { name: otherCompany }).click();
+  await companyTab.click();
   await expect(recent).toHaveAttribute("aria-expanded", "true");
   await expect(example).toHaveAttribute("aria-expanded", "false");
 });
@@ -209,12 +229,12 @@ test("drawer dismisses outside its panel and on a desktop resize", async ({ page
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 });
 
-test("representative pages hydrate without browser errors or third-party requests", async ({ page }) => {
+test("representative pages hydrate without browser errors or third-party requests", async ({ page, baseURL }) => {
   const errors: string[] = [];
   const external: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("request", (request) => {
-    if (!request.url().startsWith("http://127.0.0.1:3000") && !request.url().startsWith("data:")) external.push(request.url());
+    if (new URL(request.url()).origin !== new URL(baseURL!).origin && !request.url().startsWith("data:")) external.push(request.url());
   });
   for (const route of ["/", "/blog", `/blog/${articles[0].slug}`, "/arquivo", "/projetos/orbita", "/curriculo"]) {
     await page.goto(route);

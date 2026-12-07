@@ -23,14 +23,14 @@ npm run start
 
 ## Personalizar
 
-- **Identidade e apresentação principal (português):** `src/content/pt.json`. Há um arquivo `src/content/en.json` preparado, mas o idioma inglês ainda não está integrado à navegação.
+- **Textos da interface e apresentação principal:** `src/content/pt.json` e `src/content/en.json`. As rotas e o seletor de idioma estão ativos, mas a tradução das páginas e dos componentes ainda está incompleta.
 - **Experiências, projetos e artigos:** `src/lib/content.ts`.
 - **Cargos na mesma empresa:** adicione uma entrada por cargo com o mesmo nome de empresa, em ordem do mais recente ao mais antigo. O primeiro cargo da empresa abre por padrão; os demais começam fechados. O cargo de exemplo da Radix deve ser substituído por dados reais.
-- **Texto da página inicial:** `src/app/page.tsx`.
+- **Texto da página inicial:** `src/app/[locale]/page.tsx`.
 - **Cores, tipografia e layouts:** `src/app/globals.css`.
 - **Menu, links sociais e rodapé:** `src/components/site-shell.tsx`.
 - **Ilustrações originais dos projetos:** `src/components/project-art.tsx`.
-- **Metadados:** `src/app/layout.tsx` e os arquivos `page.tsx` de cada rota.
+- **Metadados:** `src/app/[locale]/layout.tsx` e os arquivos `page.tsx` de cada rota.
 
 `Seu nome`, as organizações, os projetos e `ola@example.com` são exemplos. Os links de GitHub/LinkedIn apontam para as páginas gerais dessas plataformas, não para perfis pessoais. Substitua-os antes de publicar.
 
@@ -42,7 +42,7 @@ A indexação está **desativada intencionalmente**, via metadados e `src/app/ro
 
 | Rota | Conteúdo |
 |---|---|
-| `/` | Portfólio |
+| `/pt` e `/en` | Portfólio por idioma |
 | `/arquivo` | Todos os 17 estudos de projeto |
 | `/projetos/[slug]` | Estudo de caso conceitual |
 | `/blog` | Quatro artigos originais |
@@ -51,7 +51,7 @@ A indexação está **desativada intencionalmente**, via metadados e `src/app/ro
 | `/blog/tags/[tag]` | Artigos por assunto |
 | `/curriculo` | Currículo demonstrativo imprimível |
 
-`/archive` redireciona para `/arquivo`; `/pensieve` para `/blog`. Rotas inexistentes retornam 404.
+Os endereços antigos sem idioma redirecionam para suas versões em português. `/archive` redireciona para `/pt/arquivo` e `/pensieve` para `/pt/blog`. Rotas inexistentes retornam 404.
 
 ## Testes
 

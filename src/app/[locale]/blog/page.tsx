@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
 import Link from "@/components/localized-link";
-import { articles } from "@/lib/content";
+import { getPortfolioContent } from "@/content/portfolio";
+import { getContent } from "@/lib/localized-content";
+import { isLocale } from "@/lib/i18n";
+import { notFound } from "next/navigation";
 import { PostCard } from "@/components/blog";
 import { Icon } from "@/components/icon";
 
-export const metadata: Metadata = { title: "Notas sobre design e código", description: "Aprendizados sobre acessibilidade, interfaces e o processo de construir para a web." };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const { blog } = getContent(locale);
+  return { title: blog.metadataTitle, description: blog.metadataDescription };
+}
 
-export default function Blog() {
-  return <main id="conteudo" className="inner-main blog-main"><Link className="back-link" href="/"><Icon name="back" size={17} />Voltar ao início</Link><header className="page-heading centered"><p className="eyebrow">Um caderno aberto</p><h1>Entre ideias<br />e linhas de código.</h1><p>Notas sobre o que aprendo enquanto construo.</p></header><div className="blog-toolbar"><span>{articles.length} notas para explorar</span><Link className="text-link" href="/blog/tags">Explorar por assunto <Icon name="arrow" size={17} /></Link></div><div className="posts-grid">{articles.map((article) => <PostCard key={article.slug} article={article} />)}</div></main>;
+export default async function Blog({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { blog } = getContent(locale);
+  const { articles } = getPortfolioContent(locale);
+  return <main id="conteudo" className="inner-main blog-main"><Link className="back-link" href="/"><Icon name="back" size={17} />{blog.backHome}</Link><header className="page-heading centered"><p className="eyebrow">{blog.eyebrow}</p><h1>{blog.heading}</h1><p>{blog.intro}</p></header><div className="blog-toolbar"><span>{articles.length} {blog.notes}</span><Link className="text-link" href="/blog/tags">{blog.exploreTags} <Icon name="arrow" size={17} /></Link></div><div className="posts-grid">{articles.map((article) => <PostCard key={article.slug} article={article} locale={locale} />)}</div></main>;
 }
