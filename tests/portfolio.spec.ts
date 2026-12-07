@@ -32,6 +32,19 @@ test("Portuguese homepage and navigation render the editable JSON content", asyn
   await expect(page.locator(".desktop-nav")).toContainText(content.navigation.about);
 });
 
+test("about portrait loads in both languages and reveals its colors on hover", async ({ page }) => {
+  for (const locale of ["pt", "en"]) {
+    await page.goto(`/${locale}`);
+    const image = page.locator(".about-photo img");
+    await expect(image).toBeVisible();
+    expect(await image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+    await expect(page.locator(".about-photo-overlay")).toHaveCSS("opacity", "0.55");
+    await page.locator(".about-photo").hover();
+    await expect(page.locator(".about-photo-overlay")).toHaveCSS("opacity", "0");
+    await page.mouse.move(0, 0);
+  }
+});
+
 test("localized pages load generic content and preserve the destination when switching", async ({ page }) => {
   await page.goto("/pt");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
@@ -82,7 +95,7 @@ test("English homepage localizes sections and interactive project controls", asy
   await page.getByRole("button", { name: "Show more" }).click();
   await expect(page.getByRole("status").filter({ hasText: "projects visible" })).toContainText(`${english.projects.length - 3}`);
   await expect(page.getByRole("button", { name: "Copy sample email" })).toBeVisible();
-  await expect(page.getByRole("img", { name: "Original illustration of a code window" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Portrait of Rodrigo Cabral" })).toBeVisible();
   await page.goto("/pt");
   await expect(page.locator(".about-copy")).toContainText("Olá! Meu nome é Rodrigo Cabral");
 });

@@ -1,6 +1,6 @@
 import type { Project } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
-import { getContent } from "@/lib/localized-content";
+import Image from "next/image";
 
 export function ProjectArt({ variant, compact = false, locale = "pt" }: { variant: Project["variant"]; compact?: boolean; locale?: Locale }) {
   const en = locale === "en";
@@ -28,9 +28,14 @@ export function ProjectArt({ variant, compact = false, locale = "pt" }: { varian
 }
 
 export function AboutArt({ locale }: { locale: Locale }) {
-  return <div className="about-art" aria-label={getContent(locale).homeSections.artLabel} role="img">
-    <div className="about-art-frame" />
-    <div className="about-terminal"><div className="terminal-top"><span /><span /><span /><small>{locale === "en" ? "about-me.ts" : "um-pouco-sobre-mim.ts"}</small></div><div className="terminal-code"><span className="code-comment">{locale === "en" ? "// always in progress" : "// sempre em construção"}</span><br /><span className="code-purple">const</span> developer = {"{"}<br /><span className="code-indent">{locale === "en" ? "curiosity" : "curiosidade"}: <span className="code-orange">&quot;{locale === "en" ? "infinite" : "infinita"}&quot;</span>,</span><br /><span className="code-indent">{locale === "en" ? "focus" : "foco"}: <span className="code-orange">&quot;{locale === "en" ? "people" : "pessoas"}&quot;</span>,</span><br /><span className="code-indent">{locale === "en" ? "tools" : "ferramentas"}: [</span><br /><span className="code-indent-double">&quot;design&quot;, &quot;{locale === "en" ? "code" : "código"}&quot;,</span><br /><span className="code-indent-double">&quot;{locale === "en" ? "coffee" : "café"}&quot;</span><br /><span className="code-indent">],</span><br />{"}"};<br /><br /><span className="code-comment">{locale === "en" ? "// good ideas deserve" : "// boas ideias merecem"}</span><br /><span className="code-comment">{locale === "en" ? "// a great experience." : "// uma boa experiência."}</span><span className="terminal-cursor" /></div><div className="terminal-status"><span>● {locale === "en" ? "learning" : "aprendendo"}</span><span>UTF-8</span></div></div>
+  return <div className="about-art">
+    <div className="about-photo">
+      <div className="about-art-frame" aria-hidden="true" />
+      <div className="about-photo-image">
+        <Image src="/foto-perfil.png" alt={locale === "en" ? "Portrait of Rodrigo Cabral" : "Retrato de Rodrigo Cabral"} width={400} height={400} sizes="(max-width: 768px) 330px, 350px" />
+        <span className="about-photo-overlay" aria-hidden="true" />
+      </div>
+    </div>
     <span className="about-art-caption">{locale === "en" ? "Between idea and interface." : "Entre a ideia e a interface."}</span>
   </div>;
 }
