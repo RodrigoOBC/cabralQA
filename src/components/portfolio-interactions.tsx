@@ -7,24 +7,40 @@ import { Icon } from "./icon";
 
 export function ExperienceTabs() {
   const [active, setActive] = useState(0);
+  const [expandedRole, setExpandedRole] = useState<number | null>(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const companies = Array.from(new Set(experiences.map((experience) => experience.company)));
+  const selectCompany = (index: number) => {
+    if (index !== active) setExpandedRole(0);
+    setActive(index);
+  };
   return <div className="experience-inner">
     <div className="experience-tabs" role="tablist" aria-label="Experiências demonstrativas">
-      {experiences.map((experience, index) => <button key={experience.company} ref={(element) => { refs.current[index] = element; }} role="tab" id={`experience-tab-${index}`} aria-selected={active === index} aria-controls={`experience-panel-${index}`} tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)} onKeyDown={(event) => {
+      {companies.map((company, index) => <button key={company} ref={(element) => { refs.current[index] = element; }} role="tab" id={`experience-tab-${index}`} aria-selected={active === index} aria-controls={`experience-panel-${index}`} tabIndex={active === index ? 0 : -1} onClick={() => selectCompany(index)} onKeyDown={(event) => {
         let next = index;
-        if (["ArrowDown", "ArrowRight"].includes(event.key)) next = (index + 1) % experiences.length;
-        else if (["ArrowUp", "ArrowLeft"].includes(event.key)) next = (index - 1 + experiences.length) % experiences.length;
+        if (["ArrowDown", "ArrowRight"].includes(event.key)) next = (index + 1) % companies.length;
+        else if (["ArrowUp", "ArrowLeft"].includes(event.key)) next = (index - 1 + companies.length) % companies.length;
         else if (event.key === "Home") next = 0;
-        else if (event.key === "End") next = experiences.length - 1;
+        else if (event.key === "End") next = companies.length - 1;
         else return;
         event.preventDefault();
-        setActive(next);
+        selectCompany(next);
         refs.current[next]?.focus();
         refs.current[next]?.scrollIntoView({ block: "nearest", inline: "nearest" });
-      }}>{experience.company}</button>)}
+      }}>{company}</button>)}
     </div>
-    <div className="experience-panels">{experiences.map((experience, index) => <div key={experience.company} role="tabpanel" id={`experience-panel-${index}`} aria-labelledby={`experience-tab-${index}`} hidden={active !== index} tabIndex={0}>
-      <h3>{experience.role}<br className="mobile-role-break" /><span> @ {experience.company}</span></h3><p className="experience-period">{experience.period}</p><p className="experience-description">{experience.description}</p><ul className="triangle-list">{experience.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+    <div className="experience-panels">{companies.map((company, index) => <div key={company} role="tabpanel" id={`experience-panel-${index}`} aria-labelledby={`experience-tab-${index}`} hidden={active !== index} tabIndex={0}>
+      {experiences.filter((experience) => experience.company === company).map((experience, roleIndex) => {
+        const expanded = active === index && expandedRole === roleIndex;
+        const contentId = `experience-role-${index}-${roleIndex}`;
+        return <div className="experience-role" key={`${experience.role}-${roleIndex}`}>
+          <h3><button className="experience-role-toggle" aria-expanded={expanded} aria-controls={contentId} onClick={() => setExpandedRole(expanded ? null : roleIndex)}>
+            <span><span className="experience-role-title">{experience.role}</span><span className="experience-period">{experience.period}</span></span>
+            <span className="experience-role-indicator" aria-hidden="true">{expanded ? "−" : "+"}</span>
+          </button></h3>
+          <div id={contentId} hidden={!expanded}><p className="experience-description">{experience.description}</p><ul className="triangle-list">{experience.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></div>
+        </div>;
+      })}
     </div>)}</div>
   </div>;
 }
