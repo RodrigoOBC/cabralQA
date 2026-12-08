@@ -7,6 +7,7 @@ import { Icon } from "./icon";
 import { profile } from "@/lib/content";
 import { getContent } from "@/lib/localized-content";
 import { isLocale, switchLocale, type Locale } from "@/lib/i18n";
+import { blogEnabled } from "@/lib/feature-flags";
 
 function useLocale(): Locale {
   const segment = usePathname().split("/")[1];
@@ -36,7 +37,7 @@ function SocialLinks() {
   return <>
     <a href="https://github.com/RodrigoOBC/" aria-label="GitHub" target="_blank" rel="noreferrer"><Icon name="github" /></a>
     <a href="https://www.linkedin.com/in/rodrigo-cabral-0280b3121/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
-    <Link href="/blog" aria-label={labels.readBlog}><Icon name="code" /></Link>
+    {blogEnabled && <Link href="/blog" aria-label={labels.readBlog}><Icon name="code" /></Link>}
   </>;
 }
 
@@ -48,7 +49,7 @@ export function SiteHeader() {
     { label: labels.about, href: "/#sobre" },
     { label: labels.experience, href: "/#experiencia" },
     { label: labels.projects, href: "/#projetos" },
-    { label: labels.blog, href: "/blog" },
+    ...(blogEnabled ? [{ label: labels.blog, href: "/blog" }] : []),
     { label: labels.contact, href: "/#contato" },
   ];
   const [scrolled, setScrolled] = useState(false);

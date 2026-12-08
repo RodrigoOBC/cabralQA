@@ -23,6 +23,7 @@ npm run start
 
 ## Personalizar
 
+- **Blog:** está desativado por padrão. Para habilitá-lo, defina `NEXT_PUBLIC_BLOG_ENABLED=true` antes de executar `npm run build` (na Vercel, configure a variável no projeto e faça um novo deploy). Com a flag desligada, a seção inicial e os links ficam ocultos e as rotas do blog retornam 404. A flag é pública e aplicada no build; não a use para proteger conteúdo privado.
 - **Textos da interface e apresentação principal:** `src/content/pt.json` e `src/content/en.json`.
 - **Experiências, projetos e artigos:** conteúdo português em `src/lib/content.ts` e versões inglesas em `src/content/portfolio.ts`. Mantenha os slugs e as tags compartilhados para preservar links e filtros entre idiomas; revise os dados demonstrativos em ambas as versões.
 - **Repositórios em destaque:** edite nomes, links e tecnologias em `src/content/featured-repositories.ts`, junto às descrições em português e inglês.

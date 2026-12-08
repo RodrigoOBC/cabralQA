@@ -11,6 +11,7 @@ import { education } from "@/content/education";
 import { EducationContent } from "@/components/education-section";
 import { getFeaturedRepositories } from "@/content/featured-repositories";
 import { getOtherRepositories } from "@/content/other-repositories";
+import { blogEnabled } from "@/lib/feature-flags";
 import { notFound } from "next/navigation";
 
 function SectionHeading({ number, children, id }: { number: string; children: React.ReactNode; id: string }) {
@@ -103,7 +104,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </li>)}</ul>
     </section>
 
-    <BlogPreview articles={articles} locale={locale} />
+    {blogEnabled && <BlogPreview articles={articles} locale={locale} />}
 
     <section id="contato" className="section contact-section" aria-labelledby="contact-heading"><p className="eyebrow"><span aria-hidden="true">05.</span> {labels.contactEyebrow}</p><h2 id="contact-heading">{labels.contactHeading}</h2><p>{labels.contactText}</p><a className="button" href={`mailto:${profile.email}`}>{labels.sayHello} <Icon name="mail" size={18} /></a><CopyEmail email={profile.email} locale={locale} /></section>
   </main>;
