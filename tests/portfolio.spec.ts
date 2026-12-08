@@ -7,6 +7,7 @@ import { getPortfolioContent } from "../src/content/portfolio";
 import { education } from "../src/content/education";
 import { getFeaturedRepositories } from "../src/content/featured-repositories";
 import { getOtherRepositories } from "../src/content/other-repositories";
+import { blogEnabled } from "../src/lib/feature-flags";
 import { EducationContent } from "../src/components/education-section";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -46,6 +47,24 @@ test("generic content is loaded from matching locale files", () => {
   expect(getContent("pt").site.name).toBeTruthy();
   expect(getContent("en").site.name).toBe("Rodrigo Cabral");
   expect(Object.keys(getContent("pt").navigation).sort()).toEqual(Object.keys(getContent("en").navigation).sort());
+});
+
+test("blog feature flag controls navigation, preview and direct routes", async ({ page, request }) => {
+  for (const locale of ["pt", "en"] as const) {
+    await page.goto(`/${locale}`);
+    await expect(page.locator(".blog-preview")).toHaveCount(blogEnabled ? 1 : 0);
+    await expect(page.locator(`.desktop-nav a[href="/${locale}/blog"]`)).toHaveCount(blogEnabled ? 1 : 0);
+    await expect(page.locator(`.footer-socials a[href="/${locale}/blog"]`)).toHaveCount(blogEnabled ? 1 : 0);
+    for (const path of ["/blog", `/blog/${articles[0].slug}`, "/blog/tags", "/blog/tags/acessibilidade"]) {
+      expect((await request.get(`/${locale}${path}`)).status(), `/${locale}${path}`).toBe(blogEnabled ? 200 : 404);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("button", { name: getContent(locale).navigation.openMenu }).click();
+    const menu = page.getByRole("dialog");
+    await expect(menu.getByRole("link", { name: getContent(locale).navigation.blog, exact: false })).toHaveCount(blogEnabled ? 1 : 0);
+    await page.getByRole("button", { name: getContent(locale).navigation.closeMenu }).click();
+    await page.setViewportSize({ width: 1280, height: 720 });
+  }
 });
 
 test("education renders grouped entries and optional certificates", () => {
@@ -140,20 +159,22 @@ test("localized pages load generic content and preserve the destination when swi
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Rodrigo Cabral");
-  await page.goto("/en/blog/interfaces-que-incluem?source=test#conteudo");
+  await page.goto("/en/arquivo?source=test#conteudo");
   await page.getByRole("link", { name: "Português" }).first().click();
-  await expect(page).toHaveURL(/\/pt\/blog\/interfaces-que-incluem\?source=test#conteudo$/);
+  await expect(page).toHaveURL(/\/pt\/arquivo\?source=test#conteudo$/);
 });
 
 test("English pages display localized content and metadata", async ({ page }) => {
-  await page.goto("/en/blog");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("ideas");
-  await expect(page).toHaveTitle(/Notes/i);
   const english = getPortfolioContent("en");
-  await expect(page.getByRole("link", { name: english.articles[0].title })).toBeVisible();
-  await page.goto(`/en/blog/${english.articles[0].slug}`);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.articles[0].title);
-  await expect(page.locator("time")).toContainText(formatLocalizedDate(english.articles[0].date, "en"));
+  if (blogEnabled) {
+    await page.goto("/en/blog");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("ideas");
+    await expect(page).toHaveTitle(/Notes/i);
+    await expect(page.getByRole("link", { name: english.articles[0].title })).toBeVisible();
+    await page.goto(`/en/blog/${english.articles[0].slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.articles[0].title);
+    await expect(page.locator("time")).toContainText(formatLocalizedDate(english.articles[0].date, "en"));
+  }
   await page.goto(`/en/projetos/${english.projects[0].slug}`);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.projects[0].title);
   await expect(page).toHaveTitle(new RegExp(english.projects[0].title));
@@ -178,7 +199,8 @@ test("English homepage localizes sections and repository content", async ({ page
   await page.goto("/en");
   await expect(page.getByRole("heading", { name: "A little about me" })).toBeVisible();
   await expect(page.locator(".project-grid")).toContainText(getOtherRepositories("en")[0].name);
-  await expect(page.locator(".blog-preview")).toContainText(english.articles[0].title);
+  if (blogEnabled) await expect(page.locator(".blog-preview")).toContainText(english.articles[0].title);
+  else await expect(page.locator(".blog-preview")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Copy email" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Portrait of Rodrigo Cabral" })).toBeVisible();
   await page.goto("/pt");
@@ -186,6 +208,7 @@ test("English homepage localizes sections and repository content", async ({ page
 });
 
 test("English topic pages preserve topic URLs and localize content and errors", async ({ page }) => {
+  test.skip(!blogEnabled, "Blog is disabled");
   await page.goto("/en/blog/tags");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("By topic.");
   await page.getByRole("link", { name: /#Accessibility/i }).click();
@@ -387,6 +410,7 @@ test("representative pages hydrate without browser errors or third-party request
 });
 
 test("blog, tags and reading links navigate correctly", async ({ page }) => {
+  test.skip(!blogEnabled, "Blog is disabled");
   await page.goto("/blog");
   await page.getByRole("heading", { name: articles[0].title }).getByRole("link").click();
   await expect(page).toHaveURL(`/pt/blog/${articles[0].slug}`);
@@ -399,10 +423,12 @@ test("blog, tags and reading links navigate correctly", async ({ page }) => {
 
 test("clipboard actions copy original code and the demo address", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto(`/blog/${articles[0].slug}`);
-  await page.getByRole("button", { name: "Copiar exemplo de CSS" }).click();
-  await expect(page.getByRole("button", { name: "Copiar exemplo de CSS" })).toHaveText("Copiado");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(":focus-visible");
+  if (blogEnabled) {
+    await page.goto(`/blog/${articles[0].slug}`);
+    await page.getByRole("button", { name: "Copiar exemplo de CSS" }).click();
+    await expect(page.getByRole("button", { name: "Copiar exemplo de CSS" })).toHaveText("Copiado");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(":focus-visible");
+  }
   await page.goto("/");
   await page.getByRole("button", { name: "Copiar e-mail" }).click();
   await expect(page.getByRole("button", { name: "E-mail copiado" })).toBeVisible();
@@ -410,7 +436,7 @@ test("clipboard actions copy original code and the demo address", async ({ page,
 });
 
 test("all content routes, redirects and missing paths return appropriate responses", async ({ request }) => {
-  const routes = ["/", "/arquivo", "/blog", "/blog/tags", "/curriculo", "/robots.txt", ...articles.map((a) => `/blog/${a.slug}`), ...tags.map((tag) => `/blog/tags/${tagSlug(tag)}`), ...projects.map((p) => `/projetos/${p.slug}`)];
+  const routes = ["/", "/arquivo", "/curriculo", "/robots.txt", ...projects.map((p) => `/projetos/${p.slug}`), ...(blogEnabled ? ["/blog", "/blog/tags", ...articles.map((a) => `/blog/${a.slug}`), ...tags.map((tag) => `/blog/tags/${tagSlug(tag)}`)] : [])];
   for (const route of routes) expect((await request.get(route)).status(), route).toBe(200);
   expect((await request.get("/archive", { maxRedirects: 0 })).status()).toBe(308);
   expect((await request.get("/pensieve", { maxRedirects: 0 })).status()).toBe(308);
