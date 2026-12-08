@@ -10,7 +10,7 @@ export type EducationEntry = {
   certificateUrl?: string;
 };
 
-// Exemplos demonstrativos: substitua pelos seus dados, mantendo o mesmo id nos dois idiomas.
+// Mantenha o mesmo id para cada entrada nos dois idiomas.
 export const education: Record<Locale, EducationEntry[]> = {
   pt: [
     {
@@ -46,7 +46,7 @@ export const education: Record<Locale, EducationEntry[]> = {
       description: "Curso de especialização em Inteligência Artificial aplicada à Qualidade de Software, abordando técnicas de aprendizado de máquina, análise de dados e automação de testes para melhorar a eficiência e a precisão dos processos de desenvolvimento de software.",
     },
     {
-      id: "AI-Academy",
+      id: "Playwright-eXpress",
       type: "course",
       title: "Playwright eXpress",
       institution: "Roverstack",
@@ -56,20 +56,44 @@ export const education: Record<Locale, EducationEntry[]> = {
   ],
   en: [
     {
-      id: "formacao-exemplo",
+      id: "MBA-Gestao-de-Projetos",
       type: "education",
-      title: "Sample education",
-      institution: "Sample institution",
-      period: "Sample dates",
-      description: "Replace with details about your education.",
+      title: "MBA in Strategic IT Management",
+      institution: "PUC Minas",
+      period: "2025 - 2026",
+      description: "Postgraduate program in Strategic Information Technology Management, covering advanced topics in planning, implementation and management of IT projects.",
     },
     {
-      id: "curso-exemplo",
+      id: "POS-CIENCIA-DADOS",
+      type: "education",
+      title: "Postgraduate Program in Data Science and Big Data",
+      institution: "PUC Minas",
+      period: "2020 - 2022",
+      description: "Postgraduate program in Data Science and Big Data, focused on large-scale data analysis, machine learning and advanced data visualization techniques.",
+    },
+    {
+      id: "BACHAREL-CIENCIAS-COMPUTACAO",
+      type: "education",
+      title: "Bachelor's Degree in Computer Science",
+      institution: "UNICARIOCA",
+      period: "2015 - 2019",
+      description: "Undergraduate program in Computer Science, covering programming fundamentals, algorithms, data structures, operating systems and software development.",
+    },
+    {
+      id: "AI-Academy",
       type: "course",
-      title: "Sample course",
-      institution: "Sample institution",
-      period: "Sample dates",
-      description: "Replace with details about your course.",
+      title: "AI Academy | AI Applied to Software Quality",
+      institution: "Radix",
+      period: "2025",
+      description: "Specialization course in artificial intelligence applied to software quality, covering machine learning, data analysis and test automation techniques to improve the efficiency and accuracy of software development processes.",
+    },
+    {
+      id: "Playwright-eXpress",
+      type: "course",
+      title: "Playwright eXpress",
+      institution: "Roverstack",
+      period: "2023",
+      description: "Specialization course focused on web application test automation with Playwright, covering advanced testing techniques, continuous integration and best practices for software quality.",
     },
   ],
 };

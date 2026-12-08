@@ -17,8 +17,29 @@ test("localized portfolio content preserves stable identifiers", () => {
   expect(en.projects.map((project) => project.slug)).toEqual(pt.projects.map((project) => project.slug));
   expect(en.articles.map((article) => article.slug)).toEqual(pt.articles.map((article) => article.slug));
   expect(en.experiences).toHaveLength(pt.experiences.length);
+  expect(en.experiences.map((experience) => experience.company)).toEqual(pt.experiences.map((experience) => experience.company));
+  expect(en.experiences[0].role).toBe("Software Quality Technical Lead");
+  expect(en.experiences[0].period).toBe("2024 — present");
   expect(en.projects[0].description).not.toBe(pt.projects[0].description);
   expect(en.articles[0].sections[0].paragraphs[0]).not.toBe(pt.articles[0].sections[0].paragraphs[0]);
+});
+
+test("education translations preserve identifiers, institutions and periods", () => {
+  expect(education.en.map(({ id, type, institution, period }) => ({ id, type, institution, period })))
+    .toEqual(education.pt.map(({ id, type, institution, period }) => ({ id, type, institution, period })));
+  expect(new Set(education.pt.map((entry) => entry.id)).size).toBe(education.pt.length);
+  expect(education.en).toHaveLength(5);
+});
+
+test("English homepage presents translated biography, experience and education", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.locator("#sobre")).toContainText("QA Tech Lead");
+  await expect(page.locator("#sobre")).toContainText("IT Project Management");
+  await expect(page.locator("#experiencia")).toContainText("Software Quality Technical Lead");
+  await expect(page.locator("#formacao")).toContainText("MBA in Strategic IT Management");
+  await expect(page.locator("#formacao")).toContainText("Playwright eXpress");
+  await page.getByRole("tab", { name: "MOBI2BUY" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("Data Science Intern");
 });
 
 test("generic content is loaded from matching locale files", () => {

@@ -65,10 +65,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         sobre automação, ferramentas e boas práticas de qualidade
         de software.
       </p>
-    </> : <p>Hi! I&apos;m Rodrigo Cabral, a software quality professional focused on test automation, quality engineering and artificial intelligence. I have a background in computer science and have worked in QA since 2019.</p>}
+    </> : <>
+      <p>Hi! My name is Rodrigo Cabral. I have a degree in Computer Science and an MBA in IT Project Management, and I&apos;m passionate about technology and software quality. My QA journey began in 2019, when I discovered how test automation could transform the way software is developed.</p>
+      <p>I currently work as a QA Tech Lead at{" "}<a href="https://www.radixeng.com/" target="_blank" rel="noopener noreferrer">Radix Engenharia e Software</a>, focusing on{" "}<span className="accent">test automation, quality engineering and artificial intelligence</span>, leading initiatives to make software development more efficient, reliable and scalable.</p>
+      <p>I also enjoy sharing knowledge with the community by developing test automation standards and frameworks that I share on{" "}<a href="GITHUB_PROFILE_URL" target="_blank" rel="noopener noreferrer">GitHub</a>{" "}and publishing technical articles on{" "}<a href="MEDIUM_PROFILE_URL" target="_blank" rel="noopener noreferrer">Medium</a>{" "}about automation, tools and software quality best practices.</p>
+    </>}
     <p>{labels.skills}</p><ul className="skills-list">{["JavaScript", "TypeScript", "Playwright", "Cypress", "Selenium", "K6"].map((skill) => <li key={skill}>{skill}</li>)}</ul></div><AboutArt locale={locale} /></div></section>
 
-    <section id="experiencia" className="section experience-section" aria-labelledby="experience-heading"><SectionHeading number="02" id="experience-heading">{labels.experience}</SectionHeading><ExperienceTabs items={experiences} label={locale === "pt" ? "Experiências profissionais" : labels.experienceLabel} /></section>
+    <section id="experiencia" className="section experience-section" aria-labelledby="experience-heading"><SectionHeading number="02" id="experience-heading">{labels.experience}</SectionHeading><ExperienceTabs items={experiences} label={locale === "pt" ? "Experiências profissionais" : "Professional experience"} /></section>
 
     <section id="formacao" className="section education-section" aria-labelledby="education-heading"><SectionHeading number="03" id="education-heading">{getContent(locale).education.heading}</SectionHeading><EducationContent items={education[locale]} locale={locale} /></section>
 
