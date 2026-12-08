@@ -6,6 +6,8 @@ import { Icon } from "@/components/icon";
 import { getContent } from "@/lib/localized-content";
 import { isLocale } from "@/lib/i18n";
 import { getPortfolioContent } from "@/content/portfolio";
+import { education } from "@/content/education";
+import { EducationContent } from "@/components/education-section";
 import { notFound } from "next/navigation";
 
 function SectionHeading({ number, children, id }: { number: string; children: React.ReactNode; id: string }) {
@@ -62,12 +64,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
     <section id="experiencia" className="section experience-section" aria-labelledby="experience-heading"><SectionHeading number="02" id="experience-heading">{labels.experience}</SectionHeading><p className="section-disclaimer">{labels.experienceNote}</p><ExperienceTabs items={experiences} label={labels.experienceLabel} /></section>
 
-    <section id="projetos" className="section featured-section" aria-labelledby="projects-heading"><SectionHeading number="03" id="projects-heading">{labels.projects}</SectionHeading><p className="section-disclaimer">{labels.projectsNote}</p><div className="featured-list">{projects.slice(0, 3).map((project, index) => <article key={project.slug} className={`featured-project ${index % 2 ? "is-reversed" : ""}`}><Link href={`/projetos/${project.slug}`} className="featured-visual" aria-label={`${labels.viewProject} ${project.title}`}><ProjectArt variant={project.variant} locale={locale} /></Link><div className="featured-copy"><p className="eyebrow">{labels.featured}</p><h3><Link href={`/projetos/${project.slug}`}>{project.title}</Link></h3><div className="featured-description"><p>{project.description}</p></div><ul className="tech-list">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul><Link className="project-case-link" href={`/projetos/${project.slug}`}>{labels.exploreProject} <Icon name="external" size={17} /></Link></div></article>)}</div></section>
+    <section id="formacao" className="section education-section" aria-labelledby="education-heading"><SectionHeading number="03" id="education-heading">{getContent(locale).education.heading}</SectionHeading><EducationContent items={education[locale]} locale={locale} /></section>
+
+    <section id="projetos" className="section featured-section" aria-labelledby="projects-heading"><SectionHeading number="04" id="projects-heading">{labels.projects}</SectionHeading><p className="section-disclaimer">{labels.projectsNote}</p><div className="featured-list">{projects.slice(0, 3).map((project, index) => <article key={project.slug} className={`featured-project ${index % 2 ? "is-reversed" : ""}`}><Link href={`/projetos/${project.slug}`} className="featured-visual" aria-label={`${labels.viewProject} ${project.title}`}><ProjectArt variant={project.variant} locale={locale} /></Link><div className="featured-copy"><p className="eyebrow">{labels.featured}</p><h3><Link href={`/projetos/${project.slug}`}>{project.title}</Link></h3><div className="featured-description"><p>{project.description}</p></div><ul className="tech-list">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul><Link className="project-case-link" href={`/projetos/${project.slug}`}>{labels.exploreProject} <Icon name="external" size={17} /></Link></div></article>)}</div></section>
 
     <section className="section other-projects" aria-labelledby="other-heading"><h2 id="other-heading">{labels.other}</h2><Link href="/arquivo" className="inline-link">{labels.archive}</Link><ProjectGrid projects={projects} locale={locale} /></section>
 
     <BlogPreview articles={articles} locale={locale} />
 
-    <section id="contato" className="section contact-section" aria-labelledby="contact-heading"><p className="eyebrow"><span aria-hidden="true">04.</span> {labels.contactEyebrow}</p><h2 id="contact-heading">{labels.contactHeading}</h2><p>{labels.contactText}</p><a className="button" href={`mailto:${profile.email}`}>{labels.sayHello} <Icon name="mail" size={18} /></a><CopyEmail email={profile.email} locale={locale} /><p className="demo-note">{labels.sampleAddress} {profile.email}</p></section>
+    <section id="contato" className="section contact-section" aria-labelledby="contact-heading"><p className="eyebrow"><span aria-hidden="true">05.</span> {labels.contactEyebrow}</p><h2 id="contact-heading">{labels.contactHeading}</h2><p>{labels.contactText}</p><a className="button" href={`mailto:${profile.email}`}>{labels.sayHello} <Icon name="mail" size={18} /></a><CopyEmail email={profile.email} locale={locale} /><p className="demo-note">{labels.sampleAddress} {profile.email}</p></section>
   </main>;
 }

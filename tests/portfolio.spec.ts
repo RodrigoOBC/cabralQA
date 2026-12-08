@@ -4,6 +4,10 @@ import { articles, experiences, projects, tags, tagSlug } from "../src/lib/conte
 import { formatLocalizedDate, htmlLang, isLocale, switchLocale } from "../src/lib/i18n";
 import { getContent } from "../src/lib/localized-content";
 import { getPortfolioContent } from "../src/content/portfolio";
+import { education } from "../src/content/education";
+import { EducationContent } from "../src/components/education-section";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 test("localized portfolio content preserves stable identifiers", () => {
   const pt = getPortfolioContent("pt");
@@ -19,6 +23,33 @@ test("generic content is loaded from matching locale files", () => {
   expect(getContent("pt").site.name).toBeTruthy();
   expect(getContent("en").site.name).toBe("Your name");
   expect(Object.keys(getContent("pt").navigation).sort()).toEqual(Object.keys(getContent("en").navigation).sort());
+});
+
+test("education renders grouped entries and optional certificates", () => {
+  const html = renderToStaticMarkup(createElement(EducationContent, {
+    locale: "en",
+    items: [
+      { id: "course", type: "course", title: "Testing", institution: "Example", period: "2024", certificateUrl: "https://example.com/certificate" },
+      { id: "degree", type: "education", title: "Computing", institution: "University", period: "2020", description: "Studies" },
+    ],
+  }));
+  expect(html.indexOf("Computing")).toBeLessThan(html.indexOf("Testing"));
+  expect(html).toContain("View certificate");
+  expect(html).toContain("https://example.com/certificate");
+  expect(html).toContain("Studies");
+});
+
+test("education section is localized and preserves its anchor", async ({ page }) => {
+  await page.goto("/pt?source=test");
+  await expect(page.locator("#formacao")).toContainText(education.pt[0].title);
+  await expect(page.locator("#formacao")).toContainText(education.pt[1].title);
+  await expect(page.getByRole("heading", { name: getContent("pt").education.heading })).toBeVisible();
+  await page.evaluate(() => history.replaceState(null, "", "#formacao"));
+  await page.getByRole("link", { name: "English" }).first().click();
+  await expect(page).toHaveURL(/\/en\?source=test#formacao$/);
+  await expect(page.locator("#formacao")).toContainText(education.en[0].title);
+  await expect(page.locator("#formacao")).toContainText(education.en[1].title);
+  await expect(page.getByRole("heading", { name: getContent("en").education.heading })).toBeVisible();
 });
 
 test("Portuguese homepage and navigation render the editable JSON content", async ({ page }) => {
