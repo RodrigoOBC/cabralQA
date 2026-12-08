@@ -1,6 +1,7 @@
 import Link from "@/components/localized-link";
-import { AboutArt, ProjectArt } from "@/components/project-art";
-import { ExperienceTabs, ProjectGrid, CopyEmail } from "@/components/portfolio-interactions";
+import Image from "next/image";
+import { AboutArt } from "@/components/project-art";
+import { ExperienceTabs, CopyEmail } from "@/components/portfolio-interactions";
 import { BlogPreview } from "@/components/blog";
 import { Icon } from "@/components/icon";
 import { getContent } from "@/lib/localized-content";
@@ -8,6 +9,8 @@ import { isLocale } from "@/lib/i18n";
 import { getPortfolioContent } from "@/content/portfolio";
 import { education } from "@/content/education";
 import { EducationContent } from "@/components/education-section";
+import { getFeaturedRepositories } from "@/content/featured-repositories";
+import { getOtherRepositories } from "@/content/other-repositories";
 import { notFound } from "next/navigation";
 
 function SectionHeading({ number, children, id }: { number: string; children: React.ReactNode; id: string }) {
@@ -18,7 +21,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { home, homeSections: labels } = getContent(locale);
-  const { profile, projects, experiences, articles } = getPortfolioContent(locale);
+  const { profile, experiences, articles } = getPortfolioContent(locale);
+  const repositories = getFeaturedRepositories(locale);
+  const otherRepositories = [...repositories, ...getOtherRepositories(locale)];
+  const repositoryLabels = getContent(locale).repositories;
   return <main id="conteudo" className="home-main">
     <section className="hero section" aria-labelledby="hero-heading"><div className="hero-content"><p className="hero-intro">{home.intro}</p><h1 id="hero-heading">{profile.name}.</h1><p className="hero-statement">{home.headline}</p><p className="hero-description">{home.description}</p><Link href="#projetos" className="button hero-action">{home.action} <Icon name="arrow" size={18} /></Link></div><div className="hero-bottom"><span className="hero-status"><i />{labels.status}</span><Link href="#sobre" className="scroll-cue" aria-label={labels.scrollLabel}><span>{labels.scroll}</span><span aria-hidden="true">↓</span></Link></div></section>
 
@@ -59,19 +65,42 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         sobre automação, ferramentas e boas práticas de qualidade
         de software.
       </p>
-    </> : <p>{labels.aboutPlaceholder}</p>}
-    <p>{labels.skills}</p><ul className="skills-list">{["JavaScript", "TypeScript", "Playwright", "Cypress", "Selenium", "K6"].map((skill) => <li key={skill}>{skill}</li>)}</ul><p className="demo-note">{labels.aboutNote}</p></div><AboutArt locale={locale} /></div></section>
+    </> : <p>Hi! I&apos;m Rodrigo Cabral, a software quality professional focused on test automation, quality engineering and artificial intelligence. I have a background in computer science and have worked in QA since 2019.</p>}
+    <p>{labels.skills}</p><ul className="skills-list">{["JavaScript", "TypeScript", "Playwright", "Cypress", "Selenium", "K6"].map((skill) => <li key={skill}>{skill}</li>)}</ul></div><AboutArt locale={locale} /></div></section>
 
-    <section id="experiencia" className="section experience-section" aria-labelledby="experience-heading"><SectionHeading number="02" id="experience-heading">{labels.experience}</SectionHeading><p className="section-disclaimer">{labels.experienceNote}</p><ExperienceTabs items={experiences} label={labels.experienceLabel} /></section>
+    <section id="experiencia" className="section experience-section" aria-labelledby="experience-heading"><SectionHeading number="02" id="experience-heading">{labels.experience}</SectionHeading><ExperienceTabs items={experiences} label={locale === "pt" ? "Experiências profissionais" : labels.experienceLabel} /></section>
 
     <section id="formacao" className="section education-section" aria-labelledby="education-heading"><SectionHeading number="03" id="education-heading">{getContent(locale).education.heading}</SectionHeading><EducationContent items={education[locale]} locale={locale} /></section>
 
-    <section id="projetos" className="section featured-section" aria-labelledby="projects-heading"><SectionHeading number="04" id="projects-heading">{labels.projects}</SectionHeading><p className="section-disclaimer">{labels.projectsNote}</p><div className="featured-list">{projects.slice(0, 3).map((project, index) => <article key={project.slug} className={`featured-project ${index % 2 ? "is-reversed" : ""}`}><Link href={`/projetos/${project.slug}`} className="featured-visual" aria-label={`${labels.viewProject} ${project.title}`}><ProjectArt variant={project.variant} locale={locale} /></Link><div className="featured-copy"><p className="eyebrow">{labels.featured}</p><h3><Link href={`/projetos/${project.slug}`}>{project.title}</Link></h3><div className="featured-description"><p>{project.description}</p></div><ul className="tech-list">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul><Link className="project-case-link" href={`/projetos/${project.slug}`}>{labels.exploreProject} <Icon name="external" size={17} /></Link></div></article>)}</div></section>
+    <section id="projetos" className="section featured-section" aria-labelledby="projects-heading">
+      <SectionHeading number="04" id="projects-heading">{labels.projects}</SectionHeading>
+      <p className="section-disclaimer">{repositoryLabels.intro}</p>
+      <div className="featured-list">{repositories.map((repository, index) => <article key={repository.name} className={`featured-project ${index % 2 ? "is-reversed" : ""}`}>
+        {repository.image ? <div className="featured-visual repository-preview" aria-hidden="true">
+          <Image src={repository.image} alt="" fill sizes="(max-width: 768px) 100vw, 650px" />
+        </div> : <div className="featured-visual repository-art" aria-hidden="true">
+          <div className="repository-window">
+            <div className="repository-toolbar"><span /><span /><span /><small>github.com / RodrigoOBC</small></div>
+            <div className="repository-art-content"><span className="repository-symbol">&lt;/&gt;</span><p>{repository.visualLabel}</p><strong>{repository.name}</strong></div>
+          </div>
+        </div>}
+        <div className="featured-copy"><p className="eyebrow">{labels.featured}</p><h3>{repository.name}</h3><div className="featured-description"><p>{repository.description}</p></div><ul className="tech-list">{repository.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul><a className="project-case-link" href={repository.url} target="_blank" rel="noopener noreferrer">{repositoryLabels.open}<span className="sr-only"> {repository.name} {repositoryLabels.newTab}</span> <Icon name="external" size={17} /></a></div>
+      </article>)}</div>
+    </section>
 
-    <section className="section other-projects" aria-labelledby="other-heading"><h2 id="other-heading">{labels.other}</h2><Link href="/arquivo" className="inline-link">{labels.archive}</Link><ProjectGrid projects={projects} locale={locale} /></section>
+    <section className="section other-projects" aria-labelledby="other-heading">
+      <h2 id="other-heading">{labels.other}</h2>
+      <Link href="/arquivo" className="inline-link">{repositoryLabels.demoArchive}</Link>
+      <ul className="project-grid" id="project-list">{otherRepositories.map((repository) => <li key={repository.name} className="project-card">
+        <div className="card-top"><Icon name="folder" size={36} /><Icon name="github" /></div>
+        <h3><a className="stretched-link" href={repository.url} target="_blank" rel="noopener noreferrer">{repository.name}<span className="sr-only"> {repositoryLabels.newTab}</span></a></h3>
+        <p>{repository.description}</p>
+        <ul className="tech-list">{repository.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+      </li>)}</ul>
+    </section>
 
     <BlogPreview articles={articles} locale={locale} />
 
-    <section id="contato" className="section contact-section" aria-labelledby="contact-heading"><p className="eyebrow"><span aria-hidden="true">05.</span> {labels.contactEyebrow}</p><h2 id="contact-heading">{labels.contactHeading}</h2><p>{labels.contactText}</p><a className="button" href={`mailto:${profile.email}`}>{labels.sayHello} <Icon name="mail" size={18} /></a><CopyEmail email={profile.email} locale={locale} /><p className="demo-note">{labels.sampleAddress} {profile.email}</p></section>
+    <section id="contato" className="section contact-section" aria-labelledby="contact-heading"><p className="eyebrow"><span aria-hidden="true">05.</span> {labels.contactEyebrow}</p><h2 id="contact-heading">{labels.contactHeading}</h2><p>{labels.contactText}</p><a className="button" href={`mailto:${profile.email}`}>{labels.sayHello} <Icon name="mail" size={18} /></a><CopyEmail email={profile.email} locale={locale} /></section>
   </main>;
 }

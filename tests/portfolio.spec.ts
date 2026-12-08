@@ -5,6 +5,8 @@ import { formatLocalizedDate, htmlLang, isLocale, switchLocale } from "../src/li
 import { getContent } from "../src/lib/localized-content";
 import { getPortfolioContent } from "../src/content/portfolio";
 import { education } from "../src/content/education";
+import { getFeaturedRepositories } from "../src/content/featured-repositories";
+import { getOtherRepositories } from "../src/content/other-repositories";
 import { EducationContent } from "../src/components/education-section";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -21,7 +23,7 @@ test("localized portfolio content preserves stable identifiers", () => {
 
 test("generic content is loaded from matching locale files", () => {
   expect(getContent("pt").site.name).toBeTruthy();
-  expect(getContent("en").site.name).toBe("Your name");
+  expect(getContent("en").site.name).toBe("Rodrigo Cabral");
   expect(Object.keys(getContent("pt").navigation).sort()).toEqual(Object.keys(getContent("en").navigation).sort());
 });
 
@@ -50,6 +52,39 @@ test("education section is localized and preserves its anchor", async ({ page })
   await expect(page.locator("#formacao")).toContainText(education.en[0].title);
   await expect(page.locator("#formacao")).toContainText(education.en[1].title);
   await expect(page.getByRole("heading", { name: getContent("en").education.heading })).toBeVisible();
+});
+
+test("featured repositories link to GitHub in both languages", async ({ page }) => {
+  for (const locale of ["pt", "en"] as const) {
+    await page.goto(`/${locale}`);
+    const cards = page.locator("#projetos .featured-project");
+    const repositories = getFeaturedRepositories(locale);
+    await expect(cards).toHaveCount(3);
+    for (const [index, repository] of repositories.entries()) {
+      await expect(cards.nth(index).getByRole("heading", { name: repository.name })).toBeVisible();
+      await expect(cards.nth(index)).toContainText(repository.description);
+      await expect(cards.nth(index).getByRole("link")).toHaveAttribute("href", repository.url);
+    }
+    const preview = cards.first().locator(".repository-preview img");
+    await preview.scrollIntoViewIfNeeded();
+    await expect(preview).toBeVisible();
+    await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  }
+});
+
+test("featured visuals reveal their colors on hover and keyboard focus", async ({ page }) => {
+  await page.goto("/pt");
+  const card = page.locator("#projetos .featured-project").first();
+  const visual = card.locator(".featured-visual");
+  const opacity = () => visual.evaluate((element) => getComputedStyle(element, "::after").opacity);
+  await visual.scrollIntoViewIfNeeded();
+  await expect.poll(opacity).toBe("0.32");
+  await visual.hover({ position: { x: 20, y: 20 } });
+  await expect.poll(opacity).toBe("0");
+  await page.mouse.move(0, 0);
+  await expect.poll(opacity).toBe("0.32");
+  await card.getByRole("link").focus();
+  await expect.poll(opacity).toBe("0");
 });
 
 test("Portuguese homepage and navigation render the editable JSON content", async ({ page }) => {
@@ -83,7 +118,7 @@ test("localized pages load generic content and preserve the destination when swi
   await page.getByRole("link", { name: "English" }).first().click();
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your name");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Rodrigo Cabral");
   await page.goto("/en/blog/interfaces-que-incluem?source=test#conteudo");
   await page.getByRole("link", { name: "Português" }).first().click();
   await expect(page).toHaveURL(/\/pt\/blog\/interfaces-que-incluem\?source=test#conteudo$/);
@@ -117,15 +152,13 @@ test("English home, archive and resume use localized interface and portfolio dat
   await expect(page.getByRole("heading", { name: english.experiences[0].role }).first()).toBeVisible();
 });
 
-test("English homepage localizes sections and interactive project controls", async ({ page }) => {
+test("English homepage localizes sections and repository content", async ({ page }) => {
   const english = getPortfolioContent("en");
   await page.goto("/en");
   await expect(page.getByRole("heading", { name: "A little about me" })).toBeVisible();
-  await expect(page.locator(".project-grid")).toContainText(english.projects[3].title);
+  await expect(page.locator(".project-grid")).toContainText(getOtherRepositories("en")[0].name);
   await expect(page.locator(".blog-preview")).toContainText(english.articles[0].title);
-  await page.getByRole("button", { name: "Show more" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "projects visible" })).toContainText(`${english.projects.length - 3}`);
-  await expect(page.getByRole("button", { name: "Copy sample email" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Copy email" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Portrait of Rodrigo Cabral" })).toBeVisible();
   await page.goto("/pt");
   await expect(page.locator(".about-copy")).toContainText("Olá! Meu nome é Rodrigo Cabral");
@@ -204,8 +237,9 @@ test("skip link and scroll-direction header remain keyboard accessible", async (
 test("experience tabs support every state and keyboard navigation", async ({ page }) => {
   await page.goto("/");
   const tabs = page.getByRole("tab");
-  await expect(tabs).toHaveCount(5);
-  for (let index = 0; index < 5; index++) {
+  const companyCount = new Set(experiences.map((experience) => experience.company)).size;
+  await expect(tabs).toHaveCount(companyCount);
+  for (let index = 0; index < companyCount; index++) {
     await tabs.nth(index).click();
     await expect(tabs.nth(index)).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("tabpanel")).toHaveCount(1);
@@ -255,15 +289,18 @@ test("company roles expand exclusively and reset to the most recent role", async
   await expect(example).toHaveAttribute("aria-expanded", "false");
 });
 
-test("project expansion is reversible and announces its state", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("#project-list > li")).toHaveCount(6);
-  await page.getByRole("button", { name: "Mostrar mais" }).click();
-  await expect(page.locator("#project-list > li")).toHaveCount(projects.length - 3);
-  await expect(page.getByRole("button", { name: "Mostrar menos" })).toHaveAttribute("aria-expanded", "true");
-  await page.getByRole("button", { name: "Mostrar menos" }).click();
-  await expect(page.locator("#project-list > li")).toHaveCount(6);
-  await expect(page.getByRole("button", { name: "Mostrar mais" })).toBeInViewport();
+test("other repositories show localized details and GitHub links", async ({ page }) => {
+  for (const locale of ["pt", "en"] as const) {
+    await page.goto(`/${locale}`);
+    const cards = page.locator("#project-list > li");
+    const repositories = [...getFeaturedRepositories(locale), ...getOtherRepositories(locale)];
+    await expect(cards).toHaveCount(6);
+    for (const [index, repository] of repositories.entries()) {
+      await expect(cards.nth(index)).toContainText(repository.description);
+      await expect(cards.nth(index).getByRole("link")).toHaveAttribute("href", repository.url);
+      await expect(cards.nth(index)).toContainText(repository.name);
+    }
+  }
 });
 
 test("mobile menu traps focus, closes with Escape, restores focus and follows anchors", async ({ page }) => {
@@ -346,9 +383,9 @@ test("clipboard actions copy original code and the demo address", async ({ page,
   await expect(page.getByRole("button", { name: "Copiar exemplo de CSS" })).toHaveText("Copiado");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(":focus-visible");
   await page.goto("/");
-  await page.getByRole("button", { name: "Copiar e-mail de exemplo" }).click();
+  await page.getByRole("button", { name: "Copiar e-mail" }).click();
   await expect(page.getByRole("button", { name: "E-mail copiado" })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("ola@example.com");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(getContent("pt").site.email);
 });
 
 test("all content routes, redirects and missing paths return appropriate responses", async ({ request }) => {

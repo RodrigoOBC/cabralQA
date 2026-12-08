@@ -34,8 +34,8 @@ function Logo() {
 function SocialLinks() {
   const labels = getContent(useLocale()).shell;
   return <>
-    <a href="https://github.com/RodrigoOBC/" aria-label={`GitHub — ${labels.sampleLink}`} target="_blank" rel="noreferrer"><Icon name="github" /></a>
-    <a href="https://www.linkedin.com/in/rodrigo-cabral-0280b3121/" aria-label={`LinkedIn — ${labels.sampleLink}`} target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
+    <a href="https://github.com/RodrigoOBC/" aria-label="GitHub" target="_blank" rel="noreferrer"><Icon name="github" /></a>
+    <a href="https://www.linkedin.com/in/rodrigo-cabral-0280b3121/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
     <Link href="/blog" aria-label={labels.readBlog}><Icon name="code" /></Link>
   </>;
 }
@@ -141,7 +141,6 @@ export function SiteFooter() {
   return <footer className="site-footer">
     <div className="footer-socials"><SocialLinks /></div>
     <Link href="/" className="footer-brand">{labels.footer}</Link>
-    <p>RodrigoOBC <span aria-hidden="true">/</span> {labels.demoPortfolio}</p>
-    <p className="footer-note">{labels.footerNote}</p>
+    <p>RodrigoOBC</p>
   </footer>;
 }

@@ -25,6 +25,8 @@ npm run start
 
 - **Textos da interface e apresentação principal:** `src/content/pt.json` e `src/content/en.json`.
 - **Experiências, projetos e artigos:** conteúdo português em `src/lib/content.ts` e versões inglesas em `src/content/portfolio.ts`. Mantenha os slugs e as tags compartilhados para preservar links e filtros entre idiomas; revise os dados demonstrativos em ambas as versões.
+- **Repositórios em destaque:** edite nomes, links e tecnologias em `src/content/featured-repositories.ts`, junto às descrições em português e inglês.
+- **Outros repositórios:** edite nomes, links, tecnologias e descrições em `src/content/other-repositories.ts`. O arquivo de projetos continua demonstrativo.
 - **Cargos na mesma empresa:** adicione uma entrada por cargo com o mesmo nome de empresa, em ordem do mais recente ao mais antigo. O primeiro cargo da empresa abre por padrão; os demais começam fechados. O cargo de exemplo da Radix deve ser substituído por dados reais.
 - **Formação e cursos:** substitua os exemplos nos arrays `pt` e `en` em `src/content/education.ts`. Use o mesmo `id` nos dois idiomas, `type: "education"` para formação ou `type: "course"` para curso, e preencha `title`, `institution` e `period`. `description` e `certificateUrl` são opcionais. As entradas aparecem na ordem cadastrada dentro de cada grupo; listas vazias exibem uma mensagem provisória.
 - **Biografia da página inicial:** a apresentação personalizada em português está em `src/app/[locale]/page.tsx`; a versão inglesa é provisória e pode ser substituída nesse arquivo.
