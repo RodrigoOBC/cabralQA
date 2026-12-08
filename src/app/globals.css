@@ -160,9 +160,46 @@ svg { flex: none; vertical-align: middle; }
 .triangle-list { display: flex; flex-direction: column; gap: 14px; }
 .triangle-list li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.8; }
 .triangle-list li::before { position: absolute; left: 0; }
+.education-section { max-width: 900px; }
+.education-empty { padding: 24px; border-left: 2px solid var(--accent); background: var(--surface); font-size: 14px; }
+.education-groups { display: grid; gap: 36px; }
+.education-group-title { margin-bottom: 16px; color: var(--accent); font-family: var(--mono); font-size: 13px; font-weight: 400; }
+.education-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.education-card { min-width: 0; padding: 24px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); overflow-wrap: anywhere; }
+.education-period { margin-bottom: 12px; color: var(--accent); font-family: var(--mono); font-size: 12px; }
+.education-card h4 { margin-bottom: 8px; font-size: 18px; line-height: 1.4; }
+.education-institution, .education-description { font-size: 14px; line-height: 1.7; }
+.education-description { margin-top: 12px; }
+.education-certificate { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; margin-top: 8px; color: var(--accent); font-family: var(--mono); font-size: 12px; }
 .featured-list { display: flex; flex-direction: column; gap: 120px; padding-top: 20px; }
 .featured-project { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
 .featured-visual { position: relative; grid-area: 1 / 1 / 2 / 9; display: block; border-radius: 5px; overflow: hidden; }
+.featured-visual::after { content: ""; position: absolute; inset: 0; background: #168c65; opacity: .32; pointer-events: none; transition: opacity var(--transition); }
+.featured-project:focus-within .featured-visual::after { opacity: 0; }
+@media (hover: hover) {
+  .featured-visual:hover::after { opacity: 0; }
+}
+@media (hover: none) {
+  .featured-visual::after { opacity: 0; }
+}
+.repository-preview { aspect-ratio: 1.46; background: #000; }
+.repository-preview img { object-fit: contain; filter: grayscale(.65); transition: filter var(--transition); }
+.featured-project:focus-within .repository-preview img { filter: none; }
+@media (hover: hover) {
+  .repository-preview:hover img { filter: none; }
+}
+@media (hover: none) {
+  .repository-preview img { filter: none; }
+}
+.repository-art { aspect-ratio: 1.46; padding: clamp(20px, 4vw, 48px); background: var(--accent-soft); }
+.repository-window { height: 100%; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); box-shadow: 0 12px 30px -15px var(--shadow); }
+.repository-toolbar { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-bottom: 1px solid var(--border); }
+.repository-toolbar > span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .7; }
+.repository-toolbar small { margin-left: 8px; font-family: var(--mono); font-size: 10px; }
+.repository-art-content { display: flex; height: calc(100% - 38px); flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: clamp(18px, 3vw, 38px); }
+.repository-symbol { color: var(--accent); font-family: var(--mono); font-size: clamp(22px, 3vw, 36px); }
+.repository-art-content p { margin: 0; font-family: var(--mono); font-size: 11px; }
+.repository-art-content strong { max-width: 100%; color: var(--heading); font-size: clamp(17px, 2.3vw, 28px); overflow-wrap: anywhere; line-height: 1.2; }
 .featured-copy { grid-area: 1 / 7 / 2 / -1; position: relative; z-index: 2; text-align: right; pointer-events: none; }
 .featured-copy a { pointer-events: auto; }
 .featured-copy h3 { font-size: 28px; margin-bottom: 22px; }
@@ -183,7 +220,7 @@ svg { flex: none; vertical-align: middle; }
 .card-top { display: flex; justify-content: space-between; align-items: center; margin: 0 -8px 25px 0; }
 .card-top > svg { color: var(--accent); }
 .card-top > a { position: relative; z-index: 2; display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; }
-.project-card h3 { font-size: 19px; line-height: 1.4; margin-bottom: 14px; letter-spacing: -.025em; }
+.project-card h3 { font-size: 19px; line-height: 1.4; margin-bottom: 14px; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .project-card p { font-size: 13px; line-height: 1.8; margin-bottom: 25px; }
 .project-card .tech-list { margin-top: auto; font-size: 9px; gap: 5px 12px; }
 .stretched-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 4px; }

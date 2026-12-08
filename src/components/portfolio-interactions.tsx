@@ -71,7 +71,7 @@ export function CopyEmail({ email, locale }: { email: string; locale: Locale }) 
   return <div className="copy-email"><button onClick={async () => {
     try { await navigator.clipboard.writeText(email); setState("copied"); }
     catch { setState("error"); }
-  }}><Icon name={state === "copied" ? "check" : "copy"} size={15} /><span>{state === "copied" ? labels.emailCopied : labels.copyEmail}</span></button><span className="sr-only" role="status">{state === "error" ? `${labels.copyFailure} ${email}` : state === "copied" ? labels.copySuccess : ""}</span></div>;
+  }}><Icon name={state === "copied" ? "check" : "copy"} size={15} /><span>{state === "copied" ? labels.emailCopied : labels.copyEmail}</span></button><span className="sr-only" role="status">{state === "error" ? `${labels.copyFailure} ${email}` : state === "copied" ? (locale === "pt" ? "Endereço copiado." : "Address copied.") : ""}</span></div>;
 }
 
 export function PrintButton({ label = "Imprimir / salvar PDF" }: { label?: string }) {

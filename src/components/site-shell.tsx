@@ -7,6 +7,7 @@ import { Icon } from "./icon";
 import { profile } from "@/lib/content";
 import { getContent } from "@/lib/localized-content";
 import { isLocale, switchLocale, type Locale } from "@/lib/i18n";
+import { blogEnabled } from "@/lib/feature-flags";
 
 function useLocale(): Locale {
   const segment = usePathname().split("/")[1];
@@ -34,9 +35,9 @@ function Logo() {
 function SocialLinks() {
   const labels = getContent(useLocale()).shell;
   return <>
-    <a href="https://github.com" aria-label={`GitHub — ${labels.sampleLink}`} target="_blank" rel="noreferrer"><Icon name="github" /></a>
-    <a href="https://www.linkedin.com" aria-label={`LinkedIn — ${labels.sampleLink}`} target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
-    <Link href="/blog" aria-label={labels.readBlog}><Icon name="code" /></Link>
+    <a href="https://github.com/RodrigoOBC/" aria-label="GitHub" target="_blank" rel="noreferrer"><Icon name="github" /></a>
+    <a href="https://www.linkedin.com/in/rodrigo-cabral-0280b3121/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
+    {blogEnabled && <Link href="/blog" aria-label={labels.readBlog}><Icon name="code" /></Link>}
   </>;
 }
 
@@ -48,7 +49,7 @@ export function SiteHeader() {
     { label: labels.about, href: "/#sobre" },
     { label: labels.experience, href: "/#experiencia" },
     { label: labels.projects, href: "/#projetos" },
-    { label: labels.blog, href: "/blog" },
+    ...(blogEnabled ? [{ label: labels.blog, href: "/blog" }] : []),
     { label: labels.contact, href: "/#contato" },
   ];
   const [scrolled, setScrolled] = useState(false);
@@ -94,7 +95,7 @@ export function SiteHeader() {
   return <>
     <a className="skip-link" href="#conteudo">{shell.skip}</a>
     <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
-      <Link href="/" className="logo-link" aria-label={`Studio Dev — ${shell.home}`}><Logo /></Link>
+      <Link href="/" className="logo-link" aria-label={`RodrigoOBC — ${shell.home}`}><Logo /></Link>
       <nav className="desktop-nav" aria-label={shell.mainNavigation}>
         {navigation.map((item) => <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined}>{item.label}</Link>)}
         <Link className="button button-small" href="/curriculo">{labels.resume}</Link>
@@ -141,7 +142,6 @@ export function SiteFooter() {
   return <footer className="site-footer">
     <div className="footer-socials"><SocialLinks /></div>
     <Link href="/" className="footer-brand">{labels.footer}</Link>
-    <p>Studio Dev <span aria-hidden="true">/</span> {labels.demoPortfolio}</p>
-    <p className="footer-note">{labels.footerNote}</p>
+    <p>RodrigoOBC</p>
   </footer>;
 }

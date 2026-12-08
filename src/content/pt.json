@@ -1,9 +1,9 @@
 {
   "site": {
     "name": "Rodrigo Cabral",
-    "brand": "Studio Dev",
+    "brand": "RodrigoOBC",
     "description": "Um espaço para compartilhar projetos e ideias.",
-    "email": "ola@example.com"
+    "email": "rodrigo.cabral.qa@gmail.com"
   },
   "navigation": {
     "about": "Sobre",
@@ -17,7 +17,7 @@
     "language": "Idioma"
   },
   "shell": {
-    "skip": "Pular para o conteúdo", "home": "início", "mainNavigation": "Navegação principal", "mobileNavigation": "Navegação mobile", "navigation": "Navegação", "viewResume": "Ver currículo", "menuCaption": "Ideias que ganham forma na web.", "socialLinks": "Links e redes de exemplo", "contact": "Contato de exemplo", "sampleLink": "link de exemplo", "readBlog": "Ler o blog", "footer": "Pensado com cuidado. Construído com código.", "demoPortfolio": "Portfólio demonstrativo", "footerNote": "Conteúdo fictício, pronto para receber a sua história."
+    "skip": "Pular para o conteúdo", "home": "início", "mainNavigation": "Navegação principal", "mobileNavigation": "Navegação mobile", "navigation": "Navegação", "viewResume": "Ver currículo", "menuCaption": "Ideias que ganham forma na web.", "socialLinks": "Links e redes sociais", "contact": "Contato", "sampleLink": "rede social", "readBlog": "Ler o blog", "footer": "Pensado com cuidado. Construído com código.", "demoPortfolio": "Portfólio", "footerNote": ""
   },
   "archive": {
     "title": "Arquivo de projetos", "description": "Uma coleção de estudos e projetos demonstrativos de interfaces para a web.", "back": "Voltar aos projetos", "heading": "Arquivo.", "intro": "Experimentos, ideias e pequenos passos.", "descriptionLong": "Uma coleção de estudos conceituais. Cada projeto é um ponto de partida para explorar uma forma diferente de construir para a web.", "caption": "Projetos demonstrativos, do mais recente ao mais antigo", "year": "Ano", "project": "Projeto", "details": "Detalhes", "open": "Abrir estudo", "note": "Todos os projetos são fictícios e não representam clientes reais."
@@ -26,8 +26,10 @@
     "title": "Currículo demonstrativo", "back": "Voltar ao início", "print": "Imprimir / salvar PDF", "eyebrow": "Modelo para personalizar", "subtitle": "Desenvolvimento frontend & design de interfaces", "notice": "Este currículo é inteiramente demonstrativo. Substitua as experiências, habilidades e o contato pelos seus dados antes de compartilhar.", "about": "Sobre", "aboutExtra": "Interesse em produtos que unem clareza, cuidado visual e boas experiências para pessoas diferentes.", "experience": "Experiências ilustrativas", "skills": "Habilidades", "skillsText": "HTML semântico, CSS, JavaScript, TypeScript, React, Next.js, acessibilidade, testes de interfaces e sistemas de design.", "contact": "Contato de exemplo"
   },
   "homeSections": {
-    "status": "Design com intenção. Código com cuidado.", "scroll": "Continue explorando", "scrollLabel": "Ir para a seção sobre", "about": "Um pouco sobre mim", "aboutPlaceholder": "Uma apresentação provisória, pronta para receber sua história.", "skills": "Algumas ferramentas que fazem parte do meu dia a dia:", "aboutNote": "Uma apresentação provisória. A próxima história aqui pode ser a sua.", "experience": "Por onde passei", "experienceNote": "Trajetória ilustrativa para demonstrar o layout.", "experienceLabel": "Experiências demonstrativas", "projects": "Ideias que viraram projetos", "projectsNote": "Estudos conceituais com ilustrações originais.", "viewProject": "Conhecer o projeto", "featured": "Projeto em destaque", "exploreProject": "Explorar projeto", "other": "Outras coisas que construí", "archive": "ver todos os projetos no arquivo", "viewStudy": "Ver estudo de", "showMore": "Mostrar mais", "showLess": "Mostrar menos", "visibleProjects": "projetos visíveis", "blogEyebrow": "Aprender, construir, compartilhar", "blogHeading": "Do outro lado do código.", "contactEyebrow": "E a próxima ideia?", "contactHeading": "Vamos conversar.", "contactText": "Um projeto em mente, uma pergunta ou só uma boa conversa sobre a web? Toda conexão começa com um olá.", "sayHello": "Diga olá", "sampleAddress": "Endereço demonstrativo:", "copyEmail": "Copiar e-mail de exemplo", "emailCopied": "E-mail copiado", "copySuccess": "Endereço de exemplo copiado.", "copyFailure": "Não foi possível copiar. Endereço:", "artLabel": "Ilustração original de uma janela de código"
+    "status": "Design com intenção. Código com cuidado.", "scroll": "Continue explorando", "scrollLabel": "Ir para a seção sobre", "about": "Um pouco sobre mim", "aboutPlaceholder": "Uma apresentação provisória, pronta para receber sua história.", "skills": "Algumas ferramentas que fazem parte do meu dia a dia:", "aboutNote": "Uma apresentação provisória. A próxima história aqui pode ser a sua.", "experience": "Por onde passei", "experienceNote": "Trajetória ilustrativa para demonstrar o layout.", "experienceLabel": "Experiências demonstrativas", "projects": "Ideias que viraram projetos", "projectsNote": "Estudos conceituais com ilustrações originais.", "viewProject": "Conhecer o projeto", "featured": "Projeto em destaque", "exploreProject": "Explorar projeto", "other": "Outras coisas que construí", "archive": "ver todos os projetos no arquivo", "viewStudy": "Ver estudo de", "showMore": "Mostrar mais", "showLess": "Mostrar menos", "visibleProjects": "projetos visíveis", "blogEyebrow": "Aprender, construir, compartilhar", "blogHeading": "Do outro lado do código.", "contactEyebrow": "E a próxima ideia?", "contactHeading": "Vamos conversar.", "contactText": "Um projeto em mente, uma pergunta ou só uma boa conversa sobre a web? Toda conexão começa com um olá.", "sayHello": "Diga olá", "sampleAddress": "Endereço demonstrativo:", "copyEmail": "Copiar e-mail", "emailCopied": "E-mail copiado", "copySuccess": "Endereço de exemplo copiado.", "copyFailure": "Não foi possível copiar. Endereço:", "artLabel": "Ilustração original de uma janela de código"
   },
+  "education": { "heading": "Formação e cursos", "education": "Formação", "course": "Cursos", "empty": "Em breve, minhas formações e cursos estarão aqui.", "certificate": "Ver certificado", "newTab": "(abre em nova aba)" },
+  "repositories": { "intro": "Uma seleção de repositórios que desenvolvi e compartilho no GitHub.", "open": "Ver repositório no GitHub", "newTab": "(abre em nova aba)", "demoArchive": "ver arquivo de projetos demonstrativos" },
   "code": { "copy": "Copiar", "copied": "Copiado", "copyExample": "Copiar exemplo de", "example": "Exemplo em", "success": "Código copiado.", "failure": "Não foi possível copiar. Selecione o código para copiá-lo manualmente." },
   "topics": {
     "title": "Assuntos do blog", "heading": "Por assunto.", "intro": "Um caminho para a próxima descoberta.", "all": "Todos os assuntos", "notesAbout": "Notas sobre", "oneNote": "nota para explorar", "manyNotes": "notas para explorar", "notFound": "Assunto não encontrado",
@@ -37,7 +39,7 @@
     "eyebrow": "Algo não saiu como esperado", "heading": "Vamos tentar de novo?", "description": "Não foi possível carregar esta página agora.", "retry": "Tentar novamente", "notFound": "Esse caminho ainda não existe.", "notFoundDescription": "Mas tem muita coisa para explorar por aqui.", "back": "Voltar ao início"
   },
   "metadata": {
-    "title": "Studio Dev — Design & desenvolvimento", "description": "Um portfólio demonstrativo de desenvolvimento web. Interfaces acessíveis, projetos de produto e notas sobre design e código."
+    "title": "RodrigoOBC — Design & desenvolvimento", "description": "Um portfólio profissional de um simples QA. Interfaces acessíveis, projetos de produto e notas sobre design e código."
   },
   "blog": {
     "metadataTitle": "Notas sobre design e código",
@@ -51,7 +53,7 @@
     "allNotes": "Todas as notas",
     "reading": "de leitura",
     "topics": "Assuntos",
-    "original": "Texto original produzido para este portfólio demonstrativo.",
+    "original": "Texto original produzido sobre minha carreira profissional e pessoal.",
     "continueReading": "Continue a leitura"
   },
   "project": {

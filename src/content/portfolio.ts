@@ -21,17 +21,74 @@ const englishProjects: Array<Pick<Project, "title" | "description" | "category">
   })),
 ];
 
-const englishExperiences: Experience[] = experiences.map((experience, index) => ({
-  company: experience.company,
-  role: `Sample role ${index + 1}`,
-  period: "Sample dates",
-  description: "A placeholder for your professional experience.",
-  bullets: [
-    "Describe a responsibility or achievement here.",
-    "Add a second example of your work here.",
-    "Replace this demonstration content with your own experience.",
-  ],
-}));
+const englishExperiences: Experience[] = [
+  {
+    company: "Radix",
+    role: "Software Quality Technical Lead",
+    period: "2024 — present",
+    description: "Quality architecture, reliability at scale and strategic alignment between engineering and business.",
+    bullets: [
+      "Strengthened my architectural perspective by designing and evolving scalable frameworks with Playwright, Cypress and K6 for end-to-end, API and performance testing.",
+      "Led strategic reliability initiatives to eliminate regression bottlenecks and flaky tests, accelerating releases.",
+      "Connected quality engineering to business objectives, working alongside technical leaders, product teams and stakeholders.",
+    ],
+  },
+  {
+    company: "Radix",
+    role: "Senior Software Quality Engineer",
+    period: "2023 — 2024",
+    description: "Technical specialization in performance, contract testing and fostering an agile quality culture.",
+    bullets: [
+      "Raised teams' technical maturity by implementing automated performance tests with K6 directly in CI/CD pipelines.",
+      "Introduced modern test architecture practices, leading the adoption of Playwright and contract testing with Pact.",
+      "Structured BDD scenarios that brought QA, product and engineering closer together, turning requirements into clear, collaborative validations.",
+    ],
+  },
+  {
+    company: "Radix",
+    role: "Software Quality Engineer",
+    period: "2022 — 2023",
+    description: "Expanded technical expertise in web and API automation, framework architecture and continuous integration.",
+    bullets: [
+      "Expanded my technical expertise by automating complex web and API workflows with Playwright, Selenium and Cypress.",
+      "Moved from executing tests to building solutions, improving the architecture and maintainability of existing automation frameworks.",
+      "Integrated and optimized automated suites in CI/CD pipelines, ensuring rapid feedback for each release.",
+    ],
+  },
+  {
+    company: "Radix",
+    role: "Junior Software Quality Engineer",
+    period: "2020 — 2022",
+    description: "Transition from manual validation to independent end-to-end automation and delivery planning.",
+    bullets: [
+      "Progressed from manual validation to automation, creating and executing end-to-end scenarios that reduced the team's repetitive work.",
+      "Gained autonomy throughout the quality lifecycle, supporting test planning and ensuring stable releases.",
+      "Collaborated actively with developers and QA professionals to expand automated product coverage.",
+    ],
+  },
+  {
+    company: "Radix",
+    role: "Software Quality Intern",
+    period: "2019 — 2020",
+    description: "Building a foundation in test engineering and taking the first steps in API automation and BDD.",
+    bullets: [
+      "Built a solid foundation in quality engineering by creating comprehensive test plans for functional, integration and system testing.",
+      "Started my automation journey by developing API tests and BDD scenarios with Gauge.",
+      "Helped accelerate the team's early feedback cycles by turning functional specifications into executable scripts.",
+    ],
+  },
+  {
+    company: "MOBI2BUY",
+    role: "Data Science Intern",
+    period: "2018",
+    description: "The starting point in programming and automation: cloud data processing, SQL and scripts to eliminate repetitive tasks.",
+    bullets: [
+      "Developed my first operational automation routines using Python and R, sparking a focus on efficiency and eliminating manual tasks.",
+      "Structured and optimized SQL queries in relational and analytical databases (PostgreSQL and AWS Redshift) for data extraction and validation.",
+      "Built automated cloud data integration and transfer routines connecting Python and R to AWS S3.",
+    ],
+  },
+];
 
 const englishArticles: Article[] = articles.map((article, index) => ({
   ...article,

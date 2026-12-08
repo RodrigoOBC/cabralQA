@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return { robots: { index: false, follow: false } };
   const labels = getContent(locale).metadata;
   return {
-    title: { default: labels.title, template: "%s | Studio Dev" },
+    title: { default: labels.title, template: "%s | RodrigoOBC" },
     description: labels.description,
     robots: { index: false, follow: false },
   };
