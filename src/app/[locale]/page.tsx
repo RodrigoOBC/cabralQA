@@ -14,6 +14,7 @@ import { getOtherRepositories } from "@/content/other-repositories";
 import { blogEnabled } from "@/lib/feature-flags";
 import { notFound } from "next/navigation";
 
+
 function SectionHeading({ number, children, id }: { number: string; children: React.ReactNode; id: string }) {
   return <h2 className="numbered-heading" id={id}><span aria-hidden="true">{number}.</span>{children}<i aria-hidden="true" /></h2>;
 }
