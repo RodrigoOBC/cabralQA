@@ -29,7 +29,7 @@ Abra [localhost:3000](http://localhost:3000) e escolha entre `/pt` e `/en`.
 | Menu, redes sociais e rodapé | `src/components/site-shell.tsx` |
 | Estilos | `src/app/globals.css` |
 
-Antes de publicar, personalize os dados e links em ambos os idiomas e revise os metadados e as regras de indexação. Para habilitar o blog, defina `NEXT_PUBLIC_BLOG_ENABLED=true` antes do build.
+Antes de publicar, personalize os dados e links em ambos os idiomas e revise os metadados e as regras de indexação. Para habilitar **Artigos** em `/blog`, defina `NEXT_PUBLIC_BLOG_ENABLED=true` antes do build. Em `src/lib/content.ts`, use `blogArticles` para textos locais e `externalArticles` para links do Medium e do DEV.to.
 
 ### Verificações
 
@@ -77,7 +77,7 @@ Open [localhost:3000](http://localhost:3000) and choose between `/pt` and `/en`.
 | Navigation, social links, and footer | `src/components/site-shell.tsx` |
 | Styles | `src/app/globals.css` |
 
-Before publishing, update the content and links in both languages and review the metadata and indexing rules. To enable the blog, set `NEXT_PUBLIC_BLOG_ENABLED=true` before building.
+Before publishing, update the content and links in both languages and review the metadata and indexing rules. To enable **Articles** at `/blog`, set `NEXT_PUBLIC_BLOG_ENABLED=true` before building. In `src/lib/content.ts`, use `blogArticles` for local posts and `externalArticles` for Medium and DEV.to links.
 
 ### Checks
 

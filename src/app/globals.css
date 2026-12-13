@@ -348,7 +348,7 @@ svg { flex: none; vertical-align: middle; }
 .posts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .post-card { display: flex; flex-direction: column; position: relative; min-height: 330px; background: var(--surface); border-radius: 4px; padding: 30px; transition: transform var(--transition); }
 .post-card:hover, .post-card:focus-within { transform: translateY(-5px); }
-.post-card > svg { color: var(--accent); margin-bottom: 32px; }
+.post-source { display: flex; align-items: center; gap: 10px; color: var(--accent); margin-bottom: 32px; font-family: var(--mono); font-size: 12px; }
 .post-card h2 { font-size: 22px; line-height: 1.35; margin-bottom: 16px; }
 .post-card p { font-size: 14px; margin-bottom: 25px; }
 .post-card-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: auto; font-family: var(--mono); font-size: 9px; }

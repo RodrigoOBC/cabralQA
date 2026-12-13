@@ -9,8 +9,27 @@ export function Tags({ values, locale = "pt" }: { values: string[]; locale?: Loc
   return <ul className="tag-links" aria-label={getContent(locale).blog.topics}>{values.map((tag) => <li key={tag}><Link href={`/blog/tags/${tagSlug(tag)}`}>#{localizedTag(tag, locale)}</Link></li>)}</ul>;
 }
 
+const sources = { blog: "Blog", medium: "Medium", devto: "DEV.to" };
+
 export function PostCard({ article, locale = "pt" }: { article: Article; locale?: Locale }) {
-  return <article className="post-card"><Icon name="bookmark" size={30} /><h2><Link className="stretched-link" href={`/blog/${article.slug}`}>{article.title}</Link></h2><p>{article.summary}</p><div className="post-card-footer"><time dateTime={article.date}>{formatLocalizedDate(article.date, locale)}</time><Tags values={article.tags} locale={locale} /></div></article>;
+  const source = sources[article.source];
+  return <article className="post-card">
+    <span className="post-source">
+      <Icon name={article.source === "blog" ? "bookmark" : article.source} size={30} />
+      {source}
+    </span>
+    <h2>{article.source === "blog"
+      ? <Link className="stretched-link" href={`/blog/${article.slug}`}>{article.title}</Link>
+      : <a className="stretched-link" href={article.url} target="_blank" rel="noopener noreferrer">
+          {article.title}<span className="sr-only"> — {source} {getContent(locale).blog.newTab}</span>
+        </a>}
+    </h2>
+    <p>{article.summary}</p>
+    <div className="post-card-footer">
+      <time dateTime={article.date}>{formatLocalizedDate(article.date, locale)}</time>
+      <Tags values={article.tags} locale={locale} />
+    </div>
+  </article>;
 }
 
 export function BlogPreview({ articles, locale }: { articles: Article[]; locale: Locale }) {

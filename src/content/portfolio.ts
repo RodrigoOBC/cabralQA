@@ -1,4 +1,4 @@
-import { articles, experiences, projects, profile, type Article, type Project } from "../lib/content";
+import { blogArticles, externalArticles, experiences, projects, profile, type Article, type BlogArticle, type Project } from "../lib/content";
 import type { Locale } from "../lib/i18n";
 import { getContent } from "../lib/localized-content";
 
@@ -90,7 +90,7 @@ const englishExperiences: Experience[] = [
   },
 ];
 
-const englishArticles: Article[] = articles.map((article, index) => ({
+const englishArticles: BlogArticle[] = blogArticles.map((article, index) => ({
   ...article,
   title: `Sample article ${index + 1}`,
   summary: "A placeholder article for your portfolio.",
@@ -103,12 +103,12 @@ const englishArticles: Article[] = articles.map((article, index) => ({
 }));
 
 const portfolio: Record<Locale, PortfolioContent> = {
-  pt: { profile, projects, experiences, articles },
+  pt: { profile, projects, experiences, articles: [...externalArticles, ...blogArticles] },
   en: {
     profile: getContent("en").site,
     projects: projects.map((project, index) => ({ ...project, ...englishProjects[index] })),
     experiences: englishExperiences,
-    articles: englishArticles,
+    articles: [...externalArticles.map(({ en, ...article }) => ({ ...article, ...en })), ...englishArticles],
   },
 };
 

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { articles, experiences, projects, tags, tagSlug } from "../src/lib/content";
+import { blogArticles as articles, experiences, projects, tags, tagSlug } from "../src/lib/content";
 import { formatLocalizedDate, htmlLang, isLocale, switchLocale } from "../src/lib/i18n";
 import { getContent } from "../src/lib/localized-content";
 import { getPortfolioContent } from "../src/content/portfolio";
@@ -22,7 +22,8 @@ test("localized portfolio content preserves stable identifiers", () => {
   expect(en.experiences[0].role).toBe("Software Quality Technical Lead");
   expect(en.experiences[0].period).toBe("2024 — present");
   expect(en.projects[0].description).not.toBe(pt.projects[0].description);
-  expect(en.articles[0].sections[0].paragraphs[0]).not.toBe(pt.articles[0].sections[0].paragraphs[0]);
+  const englishPost = en.articles.find((article) => article.source === "blog")!;
+  expect(englishPost.sections[0].paragraphs[0]).not.toBe(articles[0].sections[0].paragraphs[0]);
 });
 
 test("education translations preserve identifiers, institutions and periods", () => {
@@ -64,6 +65,28 @@ test("blog feature flag controls navigation, preview and direct routes", async (
     await expect(menu.getByRole("link", { name: getContent(locale).navigation.blog, exact: false })).toHaveCount(blogEnabled ? 1 : 0);
     await page.getByRole("button", { name: getContent(locale).navigation.closeMenu }).click();
     await page.setViewportSize({ width: 1280, height: 720 });
+  }
+});
+
+test("article cards show their source and send readers to the original publication", async ({ page, request }) => {
+  test.skip(!blogEnabled, "Blog is disabled");
+  for (const locale of ["pt", "en"] as const) {
+    await page.goto(`/${locale}/blog`);
+    await expect(page.locator("h1")).toHaveText(locale === "pt" ? "Artigos" : "Articles");
+    const posts = getPortfolioContent(locale).articles.filter((item) => item.source !== "blog");
+    for (const [source, label, host] of [["medium", "Medium", "medium.com"], ["devto", "DEV.to", "dev.to"]] as const) {
+      const post = posts.find((item) => item.source === source)!;
+      const card = page.locator(".post-card").filter({ hasText: post.title });
+      await expect(card.locator(".post-source")).toHaveText(label);
+      await expect(card.locator(".post-source svg")).toBeVisible();
+      const link = card.getByRole("link", { name: post.title });
+      await expect(link).toHaveAttribute("href", post.url);
+      await expect(link).toHaveAttribute("target", "_blank");
+      expect(new URL(post.url).hostname).toBe(host);
+      expect((await request.get(`/${locale}/blog/${post.slug}`)).status()).toBe(404);
+    }
+    await page.getByRole("link", { name: "#Playwright", exact: true }).first().click();
+    await expect(page.locator(".post-source")).toHaveText(["Medium", "DEV.to"]);
   }
 });
 
@@ -168,12 +191,12 @@ test("English pages display localized content and metadata", async ({ page }) =>
   const english = getPortfolioContent("en");
   if (blogEnabled) {
     await page.goto("/en/blog");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("ideas");
-    await expect(page).toHaveTitle(/Notes/i);
-    await expect(page.getByRole("link", { name: english.articles[0].title })).toBeVisible();
-    await page.goto(`/en/blog/${english.articles[0].slug}`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.articles[0].title);
-    await expect(page.locator("time")).toContainText(formatLocalizedDate(english.articles[0].date, "en"));
+    const post = english.articles.find((article) => article.source === "blog")!;
+    await expect(page).toHaveTitle(/Articles/i);
+    await page.getByRole("link", { name: post.title }).click();
+    await expect(page).toHaveURL(`/en/blog/${post.slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(post.title);
+    await expect(page.locator("time")).toContainText(formatLocalizedDate(post.date, "en"));
   }
   await page.goto(`/en/projetos/${english.projects[0].slug}`);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.projects[0].title);
@@ -214,7 +237,8 @@ test("English topic pages preserve topic URLs and localize content and errors", 
   await page.getByRole("link", { name: /#Accessibility/i }).click();
   await expect(page).toHaveURL(/\/en\/blog\/tags\/acessibilidade$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("#Accessibility");
-  await expect(page.getByRole("link", { name: getPortfolioContent("en").articles[0].title })).toBeVisible();
+  const post = getPortfolioContent("en").articles.find((article) => article.tags.includes("Acessibilidade"))!;
+  await expect(page.getByRole("link", { name: post.title })).toBeVisible();
   await page.goto("/en/blog/unknown-article");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page does not exist yet.");
 });
@@ -412,13 +436,14 @@ test("representative pages hydrate without browser errors or third-party request
 test("blog, tags and reading links navigate correctly", async ({ page }) => {
   test.skip(!blogEnabled, "Blog is disabled");
   await page.goto("/blog");
+  await expect(page.locator(".post-card").filter({ hasText: articles[0].title }).locator(".post-source")).toHaveText("Blog");
   await page.getByRole("heading", { name: articles[0].title }).getByRole("link").click();
   await expect(page).toHaveURL(`/pt/blog/${articles[0].slug}`);
   await expect(page.locator("h1")).toHaveText(articles[0].title);
   await page.getByRole("link", { name: "#Acessibilidade", exact: true }).click();
   await expect(page).toHaveURL("/pt/blog/tags/acessibilidade");
   await page.getByRole("link", { name: "Todos os assuntos" }).click();
-  await expect(page.locator(".tag-index li")).toHaveCount(6);
+  await expect(page.locator(".tag-index li")).toHaveCount(tags.length);
 });
 
 test("clipboard actions copy original code and the demo address", async ({ page, context }) => {
