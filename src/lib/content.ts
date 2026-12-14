@@ -1,3 +1,4 @@
+import { mediumArticles } from "../content/medium-articles";
 import { getContent } from "./localized-content";
 
 export const profile = getContent("pt").site;
@@ -103,10 +104,14 @@ export const experiences = [
 ];
 
 export type ArticleSection = { heading: string; paragraphs: string[]; code?: string; language?: string };
-export type Article = { slug: string; title: string; summary: string; date: string; tags: string[]; readTime: string; sections: ArticleSection[] };
+type ArticleInfo = { slug: string; title: string; summary: string; date: string; tags: string[] };
+export type BlogArticle = ArticleInfo & { source: "blog"; readTime: string; sections: ArticleSection[] };
+type ExternalArticle = ArticleInfo & { source: "medium"; url: `https://medium.com/${string}`; language: "pt" | "en" };
+export type Article = BlogArticle | ExternalArticle;
 
-export const articles: Article[] = [
+export const blogArticles: BlogArticle[] = [
   {
+    source: "blog",
     slug: "interfaces-que-incluem", title: "Interfaces que incluem desde o começo", summary: "Acessibilidade não é uma etapa final. É um jeito melhor de tomar decisões.", date: "2026-05-18", tags: ["Acessibilidade", "CSS"], readTime: "4 min", sections: [
       { heading: "Antes do primeiro componente", paragraphs: ["Uma interface acessível começa com perguntas simples: o conteúdo faz sentido sem o visual? A ordem de leitura acompanha a intenção da página? Uma pessoa consegue realizar a mesma tarefa usando apenas o teclado?", "Essas perguntas ajudam a escolher os elementos certos antes de escrever estilos. Um botão executa uma ação. Um link leva a um destino. A aparência pode ser parecida, mas o comportamento precisa ser previsível."] },
       { heading: "O foco também faz parte do design", paragraphs: ["O indicador de foco é um ponto de referência. Removê-lo sem uma alternativa é como apagar a posição do cursor enquanto alguém digita.", "Um estilo compartilhado deixa os controles reconhecíveis. Em componentes com superfícies diferentes, vale conferir o contraste do contorno em cada contexto."], language: "CSS", code: ":focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 4px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  html { scroll-behavior: auto; }\n}" },
@@ -114,6 +119,7 @@ export const articles: Article[] = [
     ]
   },
   {
+    source: "blog",
     slug: "tokens-que-fazem-sentido", title: "Tokens que fazem sentido para o produto", summary: "Como transformar valores isolados em uma linguagem compartilhada de design.", date: "2026-04-09", tags: ["Design systems", "CSS"], readTime: "5 min", sections: [
       { heading: "Nomear a intenção", paragraphs: ["Uma cor não é apenas um código hexadecimal. Em um produto, ela pode indicar uma superfície, uma ação ou um estado. Tokens semânticos ajudam a registrar essa intenção sem prender o componente a uma aparência específica.", "É útil separar valores primitivos de decisões de uso. Assim, alterar uma paleta não exige revisar cada componente manualmente."] },
       { heading: "Uma estrutura pequena já ajuda", paragraphs: ["Não é necessário antecipar todas as necessidades. Comece com as decisões que já se repetem e mantenha os nomes próximos da linguagem do time."], language: "CSS", code: ":root {\n  --mint-400: #64ffda;\n  --navy-900: #0a192f;\n\n  --color-background: var(--navy-900);\n  --color-action: var(--mint-400);\n  --space-section: clamp(4rem, 8vw, 7rem);\n}" },
@@ -121,6 +127,7 @@ export const articles: Article[] = [
     ]
   },
   {
+    source: "blog",
     slug: "performance-no-cotidiano", title: "Performance nas pequenas decisões", summary: "Imagens, fontes e JavaScript: o que vale observar antes de otimizar tudo.", date: "2026-03-22", tags: ["Performance", "JavaScript"], readTime: "3 min", sections: [
       { heading: "Medir antes de mudar", paragraphs: ["Otimizar sem entender o problema costuma trocar uma complexidade por outra. Comece observando o carregamento em uma conexão limitada e identifique quando o conteúdo principal realmente fica disponível.", "Uma imagem grande, uma fonte bloqueante ou um componente desnecessário podem ter mais impacto que uma pequena função chamada muitas vezes."] },
       { heading: "Reservar espaço é cuidar da leitura", paragraphs: ["Defina dimensões ou proporções para imagens e elementos carregados depois. Isso evita que o conteúdo mude de posição justamente quando alguém começa a interagir."], language: "CSS", code: ".project-preview {\n  aspect-ratio: 16 / 10;\n  overflow: hidden;\n}\n\n.project-preview img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}" },
@@ -128,6 +135,7 @@ export const articles: Article[] = [
     ]
   },
   {
+    source: "blog",
     slug: "componentes-previsiveis", title: "Componentes pequenos, comportamentos previsíveis", summary: "Um bom componente explica seu estado e não surpreende quem está usando.", date: "2026-02-14", tags: ["React", "JavaScript"], readTime: "4 min", sections: [
       { heading: "Comece pelo comportamento", paragraphs: ["Antes de desenhar uma API de componente, liste as ações disponíveis e o que muda depois de cada uma. Isso ajuda a perceber quando dois elementos visualmente parecidos têm responsabilidades diferentes.", "Uma aba troca um painel. Uma navegação muda de destino. Separar essas intenções melhora tanto a implementação quanto o uso por tecnologias assistivas."] },
       { heading: "O estado precisa ser observável", paragraphs: ["Um botão que expande conteúdo deve informar se está aberto e qual região controla. O nome e os atributos devem continuar coerentes depois da interação."], language: "TSX", code: "<button\n  aria-expanded={expanded}\n  aria-controls=\"project-list\"\n  onClick={() => setExpanded(!expanded)}\n>\n  {expanded ? 'Mostrar menos' : 'Mostrar mais'}\n</button>" },
@@ -137,5 +145,5 @@ export const articles: Article[] = [
 ];
 
 export const tagSlug = (tag: string) => tag.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "-");
-export const tags = [...new Set(articles.flatMap((article) => article.tags))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+export const tags = [...new Set([...mediumArticles, ...blogArticles].flatMap((article) => article.tags))].sort((a, b) => a.localeCompare(b, "pt-BR"));
 export const dateLabel = (date: string) => new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
