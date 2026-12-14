@@ -1,4 +1,4 @@
-import { mediumArticles } from "../content/medium-articles";
+import { publishedArticles, type PublishedArticle } from "../content/published-articles";
 import { getContent } from "./localized-content";
 
 export const profile = getContent("pt").site;
@@ -106,7 +106,10 @@ export const experiences = [
 export type ArticleSection = { heading: string; paragraphs: string[]; code?: string; language?: string };
 type ArticleInfo = { slug: string; title: string; summary: string; date: string; tags: string[] };
 export type BlogArticle = ArticleInfo & { source: "blog"; readTime: string; sections: ArticleSection[] };
-type ExternalArticle = ArticleInfo & { source: "medium"; url: `https://medium.com/${string}`; language: "pt" | "en" };
+type ExternalArticle = Omit<PublishedArticle, "summaries"> & {
+  summary: string;
+  alternates: Array<Pick<PublishedArticle, "title" | "language" | "url" | "source">>;
+};
 export type Article = BlogArticle | ExternalArticle;
 
 export const blogArticles: BlogArticle[] = [
@@ -145,5 +148,5 @@ export const blogArticles: BlogArticle[] = [
 ];
 
 export const tagSlug = (tag: string) => tag.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "-");
-export const tags = [...new Set([...mediumArticles, ...blogArticles].flatMap((article) => article.tags))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+export const tags = [...new Set([...publishedArticles, ...blogArticles].flatMap((article) => article.tags))].sort((a, b) => a.localeCompare(b, "pt-BR"));
 export const dateLabel = (date: string) => new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));

@@ -29,7 +29,7 @@ Abra [localhost:3000](http://localhost:3000) e escolha entre `/pt` e `/en`.
 | Menu, redes sociais e rodapé | `src/components/site-shell.tsx` |
 | Estilos | `src/app/globals.css` |
 
-Antes de publicar, personalize os dados e links em ambos os idiomas e revise os metadados e as regras de indexação. **Artigos** fica visível por padrão em `/blog`. Para ocultar a seção, defina `NEXT_PUBLIC_BLOG_ENABLED=false` antes do build. Edite `src/content/medium-articles.ts` para catalogar artigos públicos, com links para os originais.
+Antes de publicar, personalize os dados e links em ambos os idiomas e revise os metadados e as regras de indexação. **Artigos** fica visível por padrão em `/blog`. Para ocultar a seção, defina `NEXT_PUBLIC_BLOG_ENABLED=false` antes do build. Edite `src/content/published-articles.ts` para catalogar artigos públicos do Medium e do DEV.to. Os textos locais ficam em `src/lib/content.ts`.
 
 ### Verificações
 
@@ -77,7 +77,7 @@ Open [localhost:3000](http://localhost:3000) and choose between `/pt` and `/en`.
 | Navigation, social links, and footer | `src/components/site-shell.tsx` |
 | Styles | `src/app/globals.css` |
 
-Before publishing, update the content and links in both languages and review the metadata and indexing rules. **Articles** is visible by default at `/blog`. To hide it, set `NEXT_PUBLIC_BLOG_ENABLED=false` before building. Edit `src/content/medium-articles.ts` to catalog public articles and link to their originals.
+Before publishing, update the content and links in both languages and review the metadata and indexing rules. **Articles** is visible by default at `/blog`. To hide it, set `NEXT_PUBLIC_BLOG_ENABLED=false` before building. Edit `src/content/published-articles.ts` to catalog public articles from Medium and DEV.to. Local posts live in `src/lib/content.ts`.
 
 ### Checks
 

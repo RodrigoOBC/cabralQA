@@ -17,9 +17,8 @@ export default async function TagIndex({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { topics, blog } = getContent(locale);
-  const articles = getPortfolioContent(locale).articles.filter((article) => article.source !== "blog");
-  const publishedTags = tags.filter((tag) => articles.some((article) => article.tags.includes(tag)));
-  return <main id="conteudo" className="inner-main narrow-main"><Link className="back-link" href="/blog"><Icon name="back" size={17} />{blog.allNotes}</Link><header className="page-heading"><h1>{topics.heading}</h1><p>{topics.intro}</p></header><ul className="tag-index">{publishedTags.map((tag) => {
+  const { articles } = getPortfolioContent(locale);
+  return <main id="conteudo" className="inner-main narrow-main"><Link className="back-link" href="/blog"><Icon name="back" size={17} />{blog.allNotes}</Link><header className="page-heading"><h1>{topics.heading}</h1><p>{topics.intro}</p></header><ul className="tag-index">{tags.map((tag) => {
     const count = articles.filter((article) => article.tags.includes(tag)).length;
     return <li key={tag}><Link href={`/blog/tags/${tagSlug(tag)}`}><span>#{localizedTag(tag, locale)}</span><span className="tag-count">{count} {count === 1 ? topics.oneNote : topics.manyNotes} <Icon name="arrow" size={18} /></span></Link></li>;
   })}</ul></main>;

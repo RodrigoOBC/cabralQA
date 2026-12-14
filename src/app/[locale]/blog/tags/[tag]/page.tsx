@@ -25,8 +25,6 @@ export default async function TagPage({ params }: { params: Promise<{ locale: st
   if (!tag) notFound();
   const { articles } = getPortfolioContent(locale);
   const { topics } = getContent(locale);
-  const tagged = articles.filter((article) => article.tags.includes(tag));
-  const published = tagged.filter((article) => article.source !== "blog");
-  const matching = published.length ? published : tagged;
+  const matching = articles.filter((article) => article.tags.includes(tag));
   return <main id="conteudo" className="inner-main blog-main"><Link className="back-link" href="/blog/tags"><Icon name="back" size={17} />{topics.all}</Link><header className="page-heading"><p className="eyebrow">{topics.notesAbout}</p><h1 className="tag-heading">#{localizedTag(tag, locale)}</h1><p>{matching.length} {matching.length === 1 ? topics.oneNote : topics.manyNotes}</p></header><div className="posts-grid">{matching.map((article) => <PostCard key={article.slug} article={article} locale={locale} />)}</div></main>;
 }

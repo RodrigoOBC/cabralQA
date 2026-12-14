@@ -357,6 +357,7 @@ svg { flex: none; vertical-align: middle; }
 .tag-links a { position: relative; z-index: 2; }
 .tag-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .post-card .tag-links { font-size: 9px; }
+.post-card .article-editions { margin-bottom: 18px; font-size: 11px; }
 .narrow-main, .resume-main { max-width: 760px; }
 .tag-index { margin-top: 45px; }
 .tag-index li { border-bottom: 1px solid var(--border); }

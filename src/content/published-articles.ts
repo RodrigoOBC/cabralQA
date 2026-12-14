@@ -1,15 +1,17 @@
-export type MediumArticle = {
+export type PublishedArticle = {
   slug: string;
   title: string;
   date: string;
   tags: string[];
   language: "pt" | "en";
-  url: `https://medium.com/${string}`;
   summaries: { pt: string; en: string };
-};
+} & (
+  | { source: "medium"; url: `https://medium.com/${string}` }
+  | { source: "devto"; url: `https://dev.to/${string}` }
+);
 
-// Only original publications verified as readable without a Medium subscription.
-export const mediumArticles: MediumArticle[] = [
+// List only verified public editions. Translations share a slug.
+export const publishedArticles: PublishedArticle[] = [
   {
     "slug": "playwright-cli-ia",
     "title": "Playwright com TypeScript: será que a IA veio para ajudar? Playwright-CLI?",
@@ -20,6 +22,7 @@ export const mediumArticles: MediumArticle[] = [
       "IA"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/playwright-com-typescript-ser%C3%A1-que-a-ia-veio-para-ajudar-playwright-cli-9f6001030a3c",
     "summaries": {
       "pt": "Um experimento com Playwright CLI e IA para automatizar fluxos do OrangeHRM, com revisão do código gerado.",
@@ -35,6 +38,7 @@ export const mediumArticles: MediumArticle[] = [
       "TypeScript"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/playwright-com-typescript-construindo-um-framework-de-automa%C3%A7%C3%A3o-parte-1-40dafb68409a",
     "summaries": {
       "pt": "Como organizar um template de automação com TypeScript, separar responsabilidades e preparar a base para novos testes.",
@@ -50,6 +54,7 @@ export const mediumArticles: MediumArticle[] = [
       "Page Object"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/automatizando-testes-com-playwright-components-page-object-model-7d83b8ceedb3",
     "summaries": {
       "pt": "Uma evolução do Page Object para reaproveitar componentes de interface em diferentes páginas e cenários.",
@@ -65,6 +70,7 @@ export const mediumArticles: MediumArticle[] = [
       "Testes Web"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/de-qa-para-qa-manipulando-requests-no-playwright-para-testes-de-falha-dad8eb79ff38",
     "summaries": {
       "pt": "Como interceptar requisições e alterar respostas para testar estados da interface que dependem da API.",
@@ -80,6 +86,7 @@ export const mediumArticles: MediumArticle[] = [
       "Page Object"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/automatizando-testes-com-cypress-e-pageobject-uma-abordagem-pr%C3%A1tica-0c0e4e89e291",
     "summaries": {
       "pt": "Uma estrutura prática para separar cenários de teste dos detalhes de interação com a interface.",
@@ -95,6 +102,7 @@ export const mediumArticles: MediumArticle[] = [
       "Portfólio"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/de-qa-para-qa-criando-seu-primeiro-portif%C3%B3lio-website-68179bc1bffc",
     "summaries": {
       "pt": "Um guia para montar um portfólio em Flask e manter experiências e projetos em arquivos JSON.",
@@ -110,6 +118,7 @@ export const mediumArticles: MediumArticle[] = [
       "Docker"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/docker-para-qas-ambiente-de-desenvolvimento-cypress-com-docker-545daa77824a",
     "summaries": {
       "pt": "Como preparar um ambiente reproduzível para executar testes Cypress com Docker e Rancher Desktop.",
@@ -125,6 +134,7 @@ export const mediumArticles: MediumArticle[] = [
       "Docker"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/docker-para-qas-padronizando-seus-testes-com-playwright-8a0d1babd90d",
     "summaries": {
       "pt": "Uma configuração de contêiner para rodar os mesmos testes Playwright sem depender do ambiente de cada máquina.",
@@ -140,6 +150,7 @@ export const mediumArticles: MediumArticle[] = [
       "Cypress"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/playwright-vs-cypress-uma-an%C3%A1lise-detalhada-e7ae66198c95",
     "summaries": {
       "pt": "Uma comparação prática da execução de testes nas duas ferramentas, incluindo o efeito do paralelismo.",
@@ -155,6 +166,7 @@ export const mediumArticles: MediumArticle[] = [
       "Page Object"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/automatizando-testes-com-playwright-e-pageobject-uma-abordagem-pr%C3%A1tica-e0f7aa39e36f",
     "summaries": {
       "pt": "Uma introdução a Page Object com Playwright para concentrar seletores e interações em componentes reutilizáveis do teste.",
@@ -170,6 +182,7 @@ export const mediumArticles: MediumArticle[] = [
       "Testes Web"
     ],
     "language": "pt",
+    "source": "medium",
     "url": "https://medium.com/@rodrigo.oliveiracabral/playwright-b%C3%A1sico-introdu%C3%A7%C3%A3o-%C3%A0-automa%C3%A7%C3%A3o-de-testes-web-e90428b176d2",
     "summaries": {
       "pt": "Do primeiro projeto à execução de um teste que navega na página e valida elementos da interface.",
@@ -182,10 +195,37 @@ export const mediumArticles: MediumArticle[] = [
     date: "2023-11-24",
     tags: ["Playwright", "Testes Web"],
     language: "en",
+    source: "medium",
     url: "https://medium.com/@rodrigo.oliveiracabral/translated-version-basic-playwright-introduction-to-web-testing-automation-3fcf6497740c",
     summaries: {
       pt: "A edição em inglês do guia de introdução ao Playwright, da instalação ao primeiro teste web.",
       en: "An introduction to Playwright that covers installation, browser navigation, and a first web test.",
+    },
+  },
+  {
+    slug: "playwright-typescript-framework",
+    title: "Playwright with TypeScript: Building an Automation Framework (Part 1)",
+    date: "2025-11-05",
+    tags: ["Playwright", "TypeScript"],
+    language: "en",
+    source: "devto",
+    url: "https://dev.to/rodrigoobc/playwright-com-typescript-construindo-um-framework-de-automacao-parte-1-3k3h",
+    summaries: {
+      pt: "A edição em inglês da primeira parte do guia sobre estrutura de projetos de automação com Playwright.",
+      en: "How to structure a test automation project with TypeScript and the Component Page Object Model.",
+    },
+  },
+  {
+    slug: "playwright-cli-ia",
+    title: "Playwright with TypeScript: Is AI really here to help? Playwright-cli?",
+    date: "2026-02-25",
+    tags: ["Playwright", "TypeScript", "IA"],
+    language: "en",
+    source: "devto",
+    url: "https://dev.to/rodrigoobc/playwright-with-typescript-is-ai-really-here-to-help-playwright-cli-51g3",
+    summaries: {
+      pt: "A edição em inglês do experimento com IA e Playwright CLI na automação do OrangeHRM.",
+      en: "An experiment using AI and Playwright CLI to automate OrangeHRM workflows and assess the generated tests.",
     },
   },
 ];

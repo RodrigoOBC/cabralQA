@@ -1,5 +1,5 @@
 import { blogArticles, experiences, projects, profile, type Article, type BlogArticle, type Project } from "../lib/content";
-import { mediumArticles, type MediumArticle } from "./medium-articles";
+import { publishedArticles, type PublishedArticle } from "./published-articles";
 import type { Locale } from "../lib/i18n";
 import { getContent } from "../lib/localized-content";
 
@@ -104,8 +104,8 @@ const englishArticles: BlogArticle[] = blogArticles.map((article, index) => ({
 }));
 
 function getPublishedArticles(locale: Locale): Article[] {
-  const preferred = new Map<string, MediumArticle>();
-  for (const article of mediumArticles) {
+  const preferred = new Map<string, PublishedArticle>();
+  for (const article of publishedArticles) {
     if (!preferred.has(article.slug) || article.language === locale) {
       preferred.set(article.slug, article);
     }
@@ -114,8 +114,10 @@ function getPublishedArticles(locale: Locale): Article[] {
     .sort((a, b) => b.date.localeCompare(a.date))
     .map(({ summaries, ...article }) => ({
       ...article,
-      source: "medium",
       summary: summaries[locale],
+      alternates: publishedArticles
+        .filter((edition) => edition.slug === article.slug && edition.url !== article.url)
+        .map(({ title, language, url, source }) => ({ title, language, url, source })),
     }));
 }
 
