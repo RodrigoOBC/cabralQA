@@ -9,8 +9,40 @@ export function Tags({ values, locale = "pt" }: Readonly<{ values: string[]; loc
   return <ul className="tag-links" aria-label={getContent(locale).blog.topics}>{values.map((tag) => <li key={tag}><Link href={`/blog/tags/${tagSlug(tag)}`}>#{localizedTag(tag, locale)}</Link></li>)}</ul>;
 }
 
-export function PostCard({ article, locale = "pt" }: Readonly<{ article: Article; locale?: Locale }>) {
-  return <article className="post-card"><Icon name="bookmark" size={30} /><h2><Link className="stretched-link" href={`/blog/${article.slug}`}>{article.title}</Link></h2><p>{article.summary}</p><div className="post-card-footer"><time dateTime={article.date}>{formatLocalizedDate(article.date, locale)}</time><Tags values={article.tags} locale={locale} /></div></article>;
+const sources = { blog: "Blog", medium: "Medium", devto: "DEV.to" };
+
+export function PostCard({ article, locale = "pt" }: { article: Article; locale?: Locale }) {
+  const source = sources[article.source];
+  const { blog } = getContent(locale);
+  return <article className="post-card">
+    <span className="post-source">
+      <Icon name={article.source === "blog" ? "bookmark" : article.source} size={30} />
+      {source} · {article.source === "blog" ? blog.demo : blog.articleLanguages[article.language]}
+    </span>
+    <h2>{article.source === "blog"
+      ? <Link className="stretched-link" href={`/blog/${article.slug}`}>{article.title}</Link>
+      : <a className="stretched-link" href={article.url} hrefLang={article.language === "pt" ? "pt-BR" : "en"} target="_blank" rel="noopener noreferrer">
+          <span lang={article.language === "pt" ? "pt-BR" : "en"}>{article.title}</span><span className="sr-only"> — {source} {blog.newTab}</span>
+        </a>}
+    </h2>
+    <p>{article.summary}</p>
+    {article.source !== "blog" && article.alternates.length > 0 && (
+      <ul className="tag-links article-editions" aria-label={blog.otherEditions}>
+        {article.alternates.map((edition) => (
+          <li key={edition.url}><a
+            href={edition.url}
+            hrefLang={edition.language === "pt" ? "pt-BR" : "en"}
+            target="_blank"
+            rel="noopener noreferrer"
+          >{blog.articleLanguages[edition.language]} · {sources[edition.source]}<span className="sr-only">: <span lang={edition.language === "pt" ? "pt-BR" : "en"}>{edition.title}</span> {blog.newTab}</span></a></li>
+        ))}
+      </ul>
+    )}
+    <div className="post-card-footer">
+      <time dateTime={article.date}>{formatLocalizedDate(article.date, locale)}</time>
+      <Tags values={article.tags} locale={locale} />
+    </div>
+  </article>;
 }
 
 export function BlogPreview({ articles, locale }: Readonly<{ articles: Article[]; locale: Locale }>) {

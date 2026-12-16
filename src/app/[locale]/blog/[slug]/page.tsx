@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/localized-link";
 import { notFound } from "next/navigation";
-import { articles } from "@/lib/content";
+import { blogArticles } from "@/lib/content";
 import { getPortfolioContent } from "@/content/portfolio";
 import { getContent } from "@/lib/localized-content";
 import { formatLocalizedDate, isLocale } from "@/lib/i18n";
@@ -9,19 +9,19 @@ import { Tags } from "@/components/blog";
 import { CodePanel } from "@/components/code-panel";
 import { Icon } from "@/components/icon";
 
-export function generateStaticParams() { return articles.map((article) => ({ slug: article.slug })); }
+export function generateStaticParams() { return blogArticles.map((article) => ({ slug: article.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
-  const article = getPortfolioContent(locale).articles.find((item) => item.slug === slug);
-  return { title: article?.title ?? "Nota não encontrada", description: article?.summary };
+  const article = getPortfolioContent(locale).articles.find((item) => item.source === "blog" && item.slug === slug);
+  return { title: article?.title ?? getContent(locale).errors.notFound, description: article?.summary };
 }
 
 export default async function ArticlePage({ params }: Readonly<{ params: Promise<{ locale: string; slug: string }> }>) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
-  const { articles } = getPortfolioContent(locale);
+  const articles = getPortfolioContent(locale).articles.filter((item) => item.source === "blog");
   const { blog } = getContent(locale);
   const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
