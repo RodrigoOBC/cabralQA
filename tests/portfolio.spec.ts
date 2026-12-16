@@ -9,6 +9,7 @@ import { getFeaturedRepositories } from "../src/content/featured-repositories";
 import { getOtherRepositories } from "../src/content/other-repositories";
 import { blogEnabled } from "../src/lib/feature-flags";
 import { EducationContent } from "../src/components/education-section";
+import { ProjectArt } from "../src/components/project-art";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -81,6 +82,20 @@ test("education renders grouped entries and optional certificates", () => {
   expect(html).toContain("View certificate");
   expect(html).toContain("https://example.com/certificate");
   expect(html).toContain("Studies");
+});
+
+test("project previews use the correct title and language for each variant", () => {
+  for (const [variant, ptTitle, enTitle] of [
+    ["analytics", "orbita.app / overview", "orbit"],
+    ["music", "frequencia / descobrir", "frequency"],
+    ["editorial", "entrelinhas / edição 01", "between the lines"],
+  ] as const) {
+    const pt = renderToStaticMarkup(createElement(ProjectArt, { variant }));
+    const en = renderToStaticMarkup(createElement(ProjectArt, { variant, locale: "en" }));
+    expect(pt).toContain(ptTitle);
+    expect(en).toContain(`<span>${enTitle}</span>`);
+    expect(en).not.toContain("Visão geral");
+  }
 });
 
 test("education section is localized and preserves its anchor", async ({ page }) => {
@@ -361,6 +376,8 @@ test("mobile menu traps focus, closes with Escape, restores focus and follows an
   await dialog.getByRole("link", { name: "English" }).focus();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Fechar menu" })).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(dialog.getByRole("link", { name: "English" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
   await expect(opener).toBeFocused();
@@ -431,12 +448,31 @@ test("clipboard actions copy original code and the demo address", async ({ page,
     await page.goto(`/blog/${articles[0].slug}`);
     await page.getByRole("button", { name: "Copiar exemplo de CSS" }).click();
     await expect(page.getByRole("button", { name: "Copiar exemplo de CSS" })).toHaveText("Copiado");
+    await expect(page.locator(".code-panel").getByRole("status")).toHaveText(getContent("pt").code.success);
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(":focus-visible");
   }
   await page.goto("/");
   await page.getByRole("button", { name: "Copiar e-mail" }).click();
   await expect(page.getByRole("button", { name: "E-mail copiado" })).toBeVisible();
+  await expect(page.locator(".copy-email").getByRole("status")).toHaveText("Endereço copiado.");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(getContent("pt").site.email);
+});
+
+test("clipboard failures announce how to copy the content manually", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+  });
+  const labels = getContent("en");
+  await page.goto("/en");
+  await page.getByRole("button", { name: labels.homeSections.copyEmail }).click();
+  await expect(page.locator(".copy-email").getByRole("status")).toHaveText(`${labels.homeSections.copyFailure} ${labels.site.email}`);
+  if (blogEnabled) {
+    await page.goto(`/en/blog/${articles[0].slug}`);
+    const panel = page.locator(".code-panel").first();
+    await panel.getByRole("button").click();
+    await expect(panel.getByRole("status")).toHaveText(labels.code.failure);
+    await expect(panel.locator("code")).toBeVisible();
+  }
 });
 
 test("all content routes, redirects and missing paths return appropriate responses", async ({ request }) => {
