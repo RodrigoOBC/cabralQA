@@ -3,7 +3,8 @@ export const locales = ["pt", "en"] as const;
 export type Locale = (typeof locales)[number];
 
 export function isLocale(value: string): value is Locale {
-  return locales.some((locale) => locale === value);
+  const supported: readonly string[] = locales;
+  return supported.includes(value);
 }
 
 export function htmlLang(locale: Locale): string {

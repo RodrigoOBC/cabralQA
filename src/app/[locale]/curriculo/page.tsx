@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return isLocale(locale) ? { title: getContent(locale).resume.title } : {};
 }
 
-export default async function Resume({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Resume({ params }: Readonly<{ params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const labels = getContent(locale).resume;

@@ -23,7 +23,8 @@ function LanguageSwitcher() {
       aria-current={target === locale ? "true" : undefined}
       onClick={(event) => {
         event.preventDefault();
-        window.location.assign(switchLocale(`${window.location.pathname}${window.location.search}${window.location.hash}`, target));
+        const { pathname, search, hash } = globalThis.location;
+        globalThis.location.assign(switchLocale(`${pathname}${search}${hash}`, target));
       }}>{target.toUpperCase()}</a>)}
   </nav>;
 }
@@ -39,6 +40,20 @@ function SocialLinks() {
     <a href="https://www.linkedin.com/in/rodrigo-cabral-0280b3121/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><Icon name="linkedin" /></a>
     {blogEnabled && <Link href="/blog" aria-label={labels.readBlog}><Icon name="code" /></Link>}
   </>;
+}
+
+function cycleMenuFocus(event: KeyboardEvent) {
+  if (event.key !== "Tab" || !(event.currentTarget instanceof HTMLDialogElement)) return;
+  const controls = [...event.currentTarget.querySelectorAll<HTMLButtonElement | HTMLAnchorElement>("button, a[href]")];
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first?.focus();
+  }
 }
 
 export function SiteHeader() {
@@ -59,32 +74,44 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   useEffect(() => {
-    let previous = window.scrollY;
+    let previous = globalThis.scrollY;
     const onScroll = () => {
-      const current = window.scrollY;
+      const current = globalThis.scrollY;
       setScrolled(current > 30);
       if (Math.abs(current - previous) > 5) {
         setHidden(current > previous && current > 120);
         previous = current;
       }
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    globalThis.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => globalThis.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (open && dialog && !dialog.open) dialog.showModal();
-    if (!open && dialog?.open) dialog.close();
-    if (!open) return;
+    if (!dialog) return;
+    if (!open) {
+      dialog.close();
+      return;
+    }
+    const dismissOnBackdrop = (event: MouseEvent) => {
+      if (event.target === dialog) dialog.close();
+    };
+    dialog.showModal();
+    dialog.addEventListener("click", dismissOnBackdrop);
+    dialog.addEventListener("keydown", cycleMenuFocus);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = previous; };
+    return () => {
+      dialog.removeEventListener("click", dismissOnBackdrop);
+      dialog.removeEventListener("keydown", cycleMenuFocus);
+      document.body.style.overflow = previous;
+    };
   }, [open]);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 769px)");
+    const media = globalThis.matchMedia("(min-width: 769px)");
     const closeOnDesktop = () => { if (media.matches) setOpen(false); };
     media.addEventListener("change", closeOnDesktop);
     return () => media.removeEventListener("change", closeOnDesktop);
@@ -103,19 +130,7 @@ export function SiteHeader() {
       </nav>
       <button className="menu-toggle" onClick={() => setOpen(true)} aria-label={labels.openMenu} aria-expanded={open} aria-controls="mobile-menu"><span /><span /><span /></button>
     </header>
-    <dialog ref={dialogRef} id="mobile-menu" className="mobile-menu" aria-labelledby="menu-title" onClose={closeMenu} onKeyDown={(event) => {
-      if (event.key !== "Tab") return;
-      const controls = [...event.currentTarget.querySelectorAll<HTMLButtonElement | HTMLAnchorElement>("button, a[href]")];
-      const first = controls[0];
-      const last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    }} onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>
+    <dialog ref={dialogRef} id="mobile-menu" className="mobile-menu" aria-labelledby="menu-title" onClose={closeMenu}>
       <div className="menu-panel">
         <div className="menu-top"><span id="menu-title">{shell.navigation}</span><button className="close-menu" aria-label={labels.closeMenu} onClick={closeMenu}>×</button></div>
         <nav aria-label={shell.mobileNavigation}>

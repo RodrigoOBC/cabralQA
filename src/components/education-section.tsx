@@ -2,7 +2,7 @@ import type { EducationEntry } from "@/content/education";
 import { getContent } from "@/lib/localized-content";
 import type { Locale } from "@/lib/i18n";
 
-export function EducationContent({ items, locale }: { items: EducationEntry[]; locale: Locale }) {
+export function EducationContent({ items, locale }: Readonly<{ items: EducationEntry[]; locale: Locale }>) {
   const labels = getContent(locale).education;
   if (!items.length) return <p className="education-empty">{labels.empty}</p>;
 

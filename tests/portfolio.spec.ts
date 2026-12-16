@@ -9,6 +9,7 @@ import { getFeaturedRepositories } from "../src/content/featured-repositories";
 import { getOtherRepositories } from "../src/content/other-repositories";
 import { blogEnabled } from "../src/lib/feature-flags";
 import { EducationContent } from "../src/components/education-section";
+import { ProjectArt } from "../src/components/project-art";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -47,7 +48,9 @@ test("English homepage presents translated biography, experience and education",
 test("generic content is loaded from matching locale files", () => {
   expect(getContent("pt").site.name).toBeTruthy();
   expect(getContent("en").site.name).toBe("Rodrigo Cabral");
-  expect(Object.keys(getContent("pt").navigation).sort()).toEqual(Object.keys(getContent("en").navigation).sort());
+  const ptKeys = new Set(Object.keys(getContent("pt").navigation));
+  const enKeys = new Set(Object.keys(getContent("en").navigation));
+  expect(ptKeys).toEqual(enKeys);
 });
 
 test("blog feature flag controls navigation, preview and direct routes", async ({ page, request }) => {
@@ -120,6 +123,20 @@ test("education renders grouped entries and optional certificates", () => {
   expect(html).toContain("View certificate");
   expect(html).toContain("https://example.com/certificate");
   expect(html).toContain("Studies");
+});
+
+test("project previews use the correct title and language for each variant", () => {
+  for (const [variant, ptTitle, enTitle] of [
+    ["analytics", "orbita.app / overview", "orbit"],
+    ["music", "frequencia / descobrir", "frequency"],
+    ["editorial", "entrelinhas / edição 01", "between the lines"],
+  ] as const) {
+    const pt = renderToStaticMarkup(createElement(ProjectArt, { variant }));
+    const en = renderToStaticMarkup(createElement(ProjectArt, { variant, locale: "en" }));
+    expect(pt).toContain(ptTitle);
+    expect(en).toContain(`<span>${enTitle}</span>`);
+    expect(en).not.toContain("Visão geral");
+  }
 });
 
 test("education section is localized and preserves its anchor", async ({ page }) => {
@@ -281,7 +298,7 @@ test("locale helpers preserve paths, queries and anchors", () => {
   expect(switchLocale("/blog", "pt")).toBe("/pt/blog");
   expect(switchLocale("/", "en")).toBe("/en");
   expect(() => switchLocale("//example.com", "en")).toThrow();
-  expect(() => switchLocale("/\\example.com/path", "en")).toThrow();
+  expect(() => switchLocale(String.raw`/\example.com/path`, "en")).toThrow();
   expect(formatLocalizedDate("2026-05-18", "pt")).toBe("18 de maio de 2026");
   expect(formatLocalizedDate("2026-05-18", "en")).toBe("May 18, 2026");
 });
@@ -401,6 +418,8 @@ test("mobile menu traps focus, closes with Escape, restores focus and follows an
   await dialog.getByRole("link", { name: "English" }).focus();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Fechar menu" })).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(dialog.getByRole("link", { name: "English" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
   await expect(opener).toBeFocused();
@@ -436,11 +455,13 @@ test("drawer dismisses outside its panel and on a desktop resize", async ({ page
 });
 
 test("representative pages hydrate without browser errors or third-party requests", async ({ page, baseURL }) => {
+  if (!baseURL) throw new Error("Playwright baseURL is required");
+  const origin = new URL(baseURL).origin;
   const errors: string[] = [];
   const external: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("request", (request) => {
-    if (new URL(request.url()).origin !== new URL(baseURL!).origin && !request.url().startsWith("data:")) external.push(request.url());
+    if (new URL(request.url()).origin !== origin && !request.url().startsWith("data:")) external.push(request.url());
   });
   for (const route of ["/", "/blog", `/blog/${articles[0].slug}`, "/arquivo", "/projetos/orbita", "/curriculo"]) {
     await page.goto(route);
@@ -468,12 +489,31 @@ test("clipboard actions copy original code and the demo address", async ({ page,
     await page.goto(`/blog/${articles[0].slug}`);
     await page.getByRole("button", { name: "Copiar exemplo de CSS" }).click();
     await expect(page.getByRole("button", { name: "Copiar exemplo de CSS" })).toHaveText("Copiado");
+    await expect(page.locator(".code-panel").getByRole("status")).toHaveText(getContent("pt").code.success);
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(":focus-visible");
   }
   await page.goto("/");
   await page.getByRole("button", { name: "Copiar e-mail" }).click();
   await expect(page.getByRole("button", { name: "E-mail copiado" })).toBeVisible();
+  await expect(page.locator(".copy-email").getByRole("status")).toHaveText("Endereço copiado.");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(getContent("pt").site.email);
+});
+
+test("clipboard failures announce how to copy the content manually", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+  });
+  const labels = getContent("en");
+  await page.goto("/en");
+  await page.getByRole("button", { name: labels.homeSections.copyEmail }).click();
+  await expect(page.locator(".copy-email").getByRole("status")).toHaveText(`${labels.homeSections.copyFailure} ${labels.site.email}`);
+  if (blogEnabled) {
+    await page.goto(`/en/blog/${articles[0].slug}`);
+    const panel = page.locator(".code-panel").first();
+    await panel.getByRole("button").click();
+    await expect(panel.getByRole("status")).toHaveText(labels.code.failure);
+    await expect(panel.locator("code")).toBeVisible();
+  }
 });
 
 test("all content routes, redirects and missing paths return appropriate responses", async ({ request }) => {

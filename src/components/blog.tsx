@@ -5,7 +5,7 @@ import { formatLocalizedDate, type Locale } from "@/lib/i18n";
 import { getContent } from "@/lib/localized-content";
 import { localizedTag } from "@/lib/localized-tags";
 
-export function Tags({ values, locale = "pt" }: { values: string[]; locale?: Locale }) {
+export function Tags({ values, locale = "pt" }: Readonly<{ values: string[]; locale?: Locale }>) {
   return <ul className="tag-links" aria-label={getContent(locale).blog.topics}>{values.map((tag) => <li key={tag}><Link href={`/blog/tags/${tagSlug(tag)}`}>#{localizedTag(tag, locale)}</Link></li>)}</ul>;
 }
 
@@ -45,7 +45,7 @@ export function PostCard({ article, locale = "pt" }: { article: Article; locale?
   </article>;
 }
 
-export function BlogPreview({ articles, locale }: { articles: Article[]; locale: Locale }) {
+export function BlogPreview({ articles, locale }: Readonly<{ articles: Article[]; locale: Locale }>) {
   const { homeSections, blog } = getContent(locale);
   return <section className="blog-preview section" aria-labelledby="blog-heading"><div className="section-topline"><div><p className="eyebrow">{homeSections.blogEyebrow}</p><h2 id="blog-heading">{homeSections.blogHeading}</h2></div><Link className="text-link" href="/blog">{blog.allNotes} <Icon name="arrow" size={18} /></Link></div><div className="blog-preview-grid">{articles.slice(0, 2).map((article) => <PostCard key={article.slug} article={article} locale={locale} />)}</div></section>;
 }

@@ -15,11 +15,11 @@ import { blogEnabled } from "@/lib/feature-flags";
 import { notFound } from "next/navigation";
 
 
-function SectionHeading({ number, children, id }: { number: string; children: React.ReactNode; id: string }) {
+function SectionHeading({ number, children, id }: Readonly<{ number: string; children: React.ReactNode; id: string }>) {
   return <h2 className="numbered-heading" id={id}><span aria-hidden="true">{number}.</span>{children}<i aria-hidden="true" /></h2>;
 }
 
-export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Home({ params }: Readonly<{ params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { home, homeSections: labels } = getContent(locale);
@@ -44,12 +44,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         Atualmente, atuo como QA Tech Lead na{" "}
         <a href="https://www.radixeng.com/" target="_blank" rel="noopener noreferrer">
           Radix Engenharia e Software
-        </a>
-        , com foco em{" "}
+        </a>, com foco em{" "}
         <span className="accent">
           automação de testes, engenharia de qualidade e inteligência artificial
-        </span>
-        , liderando iniciativas que buscam tornar o desenvolvimento
+        </span>, liderando iniciativas que buscam tornar o desenvolvimento
         de software mais eficiente, confiável e escalável.
       </p>
 
