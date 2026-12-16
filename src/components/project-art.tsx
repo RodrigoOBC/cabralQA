@@ -2,12 +2,18 @@ import type { Project } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import Image from "next/image";
 
-export function ProjectArt({ variant, compact = false, locale = "pt" }: { variant: Project["variant"]; compact?: boolean; locale?: Locale }) {
-  const en = locale === "en";
+const artLabels = {
+  analytics: { pt: "orbita.app / overview", en: "orbita.app / overview", masthead: "orbit" },
+  music: { pt: "frequencia / descobrir", en: "frequency / discover", masthead: "frequency" },
+  editorial: { pt: "entrelinhas / edição 01", en: "between the lines / issue 01", masthead: "between the lines" },
+};
+
+export function ProjectArt({ variant, compact = false, locale = "pt" }: Readonly<{ variant: Project["variant"]; compact?: boolean; locale?: Locale }>) {
+  const labels = artLabels[variant];
   return <div className={`project-art art-${variant} ${compact ? "art-compact" : ""}`} aria-hidden="true">
     <div className="art-window">
-      <div className="art-toolbar"><i /><i /><i /><span>{variant === "analytics" ? "orbita.app / overview" : variant === "music" ? (en ? "frequency / discover" : "frequencia / descobrir") : (en ? "between the lines / issue 01" : "entrelinhas / edição 01")}</span><b>↗</b></div>
-      {en ? <div className="editorial-main"><div className="editorial-masthead"><span>{variant === "analytics" ? "orbit" : variant === "music" ? "frequency" : "between the lines"}</span><small>A concept study.</small></div><div className="editorial-nav"><span>Explore</span><span>Ideas</span><span>Discover</span><span>About</span></div><div className="editorial-story"><div><small>A closer look</small><h4>Ideas<br />in <em>motion.</em></h4><p>An original illustration for a sample project.</p><span>Explore ↗</span></div><div className="editorial-picture"><i /><b /><span>a new<br />perspective</span></div></div></div> : <>
+      <div className="art-toolbar"><i /><i /><i /><span>{labels[locale]}</span><b>↗</b></div>
+      {locale === "en" ? <div className="editorial-main"><div className="editorial-masthead"><span>{labels.masthead}</span><small>A concept study.</small></div><div className="editorial-nav"><span>Explore</span><span>Ideas</span><span>Discover</span><span>About</span></div><div className="editorial-story"><div><small>A closer look</small><h4>Ideas<br />in <em>motion.</em></h4><p>An original illustration for a sample project.</p><span>Explore ↗</span></div><div className="editorial-picture"><i /><b /><span>a new<br />perspective</span></div></div></div> : <>
       {variant === "analytics" && <div className="analytics-layout">
         <div className="art-sidebar"><span className="art-brand">ó<span>rbita</span></span><span className="sidebar-active">Visão geral</span><span>Relatórios</span><span>Audiência</span><span>Configurações</span><div className="sidebar-bottom"><i />Seu espaço</div></div>
         <div className="analytics-main"><div className="art-page-title"><div><small>Seu negócio, em perspectiva.</small><h4>Visão geral</h4></div><span>Este mês⌄</span></div>
@@ -27,7 +33,7 @@ export function ProjectArt({ variant, compact = false, locale = "pt" }: { varian
   </div>;
 }
 
-export function AboutArt({ locale }: { locale: Locale }) {
+export function AboutArt({ locale }: Readonly<{ locale: Locale }>) {
   return <div className="about-art">
     <div className="about-photo">
       <div className="about-art-frame" aria-hidden="true" />

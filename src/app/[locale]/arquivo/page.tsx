@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: archive.title, description: archive.description };
 }
 
-export default async function Archive({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Archive({ params }: Readonly<{ params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { archive, project: labels } = getContent(locale);

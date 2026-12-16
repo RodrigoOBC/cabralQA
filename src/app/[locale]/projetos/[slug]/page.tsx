@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: project?.title ?? getContent(locale).project.notFound, description: project?.description };
 }
 
-export default async function ProjectPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+export default async function ProjectPage({ params }: Readonly<{ params: Promise<{ locale: string; slug: string }> }>) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const { projects } = getPortfolioContent(locale);

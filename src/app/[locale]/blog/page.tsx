@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: blog.metadataTitle, description: blog.metadataDescription };
 }
 
-export default async function Blog({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Blog({ params }: Readonly<{ params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { blog } = getContent(locale);

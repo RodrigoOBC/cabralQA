@@ -46,7 +46,9 @@ test("English homepage presents translated biography, experience and education",
 test("generic content is loaded from matching locale files", () => {
   expect(getContent("pt").site.name).toBeTruthy();
   expect(getContent("en").site.name).toBe("Rodrigo Cabral");
-  expect(Object.keys(getContent("pt").navigation).sort()).toEqual(Object.keys(getContent("en").navigation).sort());
+  const ptKeys = new Set(Object.keys(getContent("pt").navigation));
+  const enKeys = new Set(Object.keys(getContent("en").navigation));
+  expect(ptKeys).toEqual(enKeys);
 });
 
 test("blog feature flag controls navigation, preview and direct routes", async ({ page, request }) => {
@@ -239,7 +241,7 @@ test("locale helpers preserve paths, queries and anchors", () => {
   expect(switchLocale("/blog", "pt")).toBe("/pt/blog");
   expect(switchLocale("/", "en")).toBe("/en");
   expect(() => switchLocale("//example.com", "en")).toThrow();
-  expect(() => switchLocale("/\\example.com/path", "en")).toThrow();
+  expect(() => switchLocale(String.raw`/\example.com/path`, "en")).toThrow();
   expect(formatLocalizedDate("2026-05-18", "pt")).toBe("18 de maio de 2026");
   expect(formatLocalizedDate("2026-05-18", "en")).toBe("May 18, 2026");
 });
@@ -394,11 +396,13 @@ test("drawer dismisses outside its panel and on a desktop resize", async ({ page
 });
 
 test("representative pages hydrate without browser errors or third-party requests", async ({ page, baseURL }) => {
+  if (!baseURL) throw new Error("Playwright baseURL is required");
+  const origin = new URL(baseURL).origin;
   const errors: string[] = [];
   const external: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("request", (request) => {
-    if (new URL(request.url()).origin !== new URL(baseURL!).origin && !request.url().startsWith("data:")) external.push(request.url());
+    if (new URL(request.url()).origin !== origin && !request.url().startsWith("data:")) external.push(request.url());
   });
   for (const route of ["/", "/blog", `/blog/${articles[0].slug}`, "/arquivo", "/projetos/orbita", "/curriculo"]) {
     await page.goto(route);

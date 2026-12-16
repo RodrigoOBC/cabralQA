@@ -136,6 +136,6 @@ export const articles: Article[] = [
   },
 ];
 
-export const tagSlug = (tag: string) => tag.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "-");
+export const tagSlug = (tag: string) => tag.normalize("NFD").replaceAll(/[\u0300-\u036f]/g, "").toLowerCase().replaceAll(/\s+/g, "-");
 export const tags = [...new Set(articles.flatMap((article) => article.tags))].sort((a, b) => a.localeCompare(b, "pt-BR"));
 export const dateLabel = (date: string) => new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));

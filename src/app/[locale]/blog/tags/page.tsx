@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return isLocale(locale) ? { title: getContent(locale).topics.title } : {};
 }
 
-export default async function TagIndex({ params }: { params: Promise<{ locale: string }> }) {
+export default async function TagIndex({ params }: Readonly<{ params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { topics, blog } = getContent(locale);

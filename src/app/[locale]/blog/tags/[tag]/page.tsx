@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: tag ? localizedTag(tag, locale) : getContent(locale).topics.notFound };
 }
 
-export default async function TagPage({ params }: { params: Promise<{ locale: string; tag: string }> }) {
+export default async function TagPage({ params }: Readonly<{ params: Promise<{ locale: string; tag: string }> }>) {
   const { locale, tag: slug } = await params;
   if (!isLocale(locale)) notFound();
   const tag = tags.find((item) => tagSlug(item) === slug);

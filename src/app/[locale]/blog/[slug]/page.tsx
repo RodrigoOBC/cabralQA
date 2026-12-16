@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: article?.title ?? "Nota não encontrada", description: article?.summary };
 }
 
-export default async function ArticlePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+export default async function ArticlePage({ params }: Readonly<{ params: Promise<{ locale: string; slug: string }> }>) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const { articles } = getPortfolioContent(locale);
