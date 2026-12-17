@@ -38,29 +38,29 @@ export const experiences = [
   {
     company: "Radix",
     role: "Líder Técnico em Qualidade de Software",
-    period: "2024 — presente",
+    period: "mai. 2023 — presente",
     description: "Arquitetura de qualidade, confiabilidade em escala e alinhamento estratégico entre engenharia e negócio.",
     bullets: [
-      "Consolidei minha visão de arquitetura projetando e evoluindo frameworks escaláveis com Playwright, Cypress e K6 para E2E, API e performance.",
-      "Assumi a frente estratégica de confiabilidade, liderando iniciativas que eliminaram gargalos de regressão e testes instáveis (flaky tests) para acelerar releases.",
-      "Conectei a engenharia de qualidade aos objetivos de negócio, atuando lado a lado com lideranças técnicas, produto e stakeholders."
+      "Acelerei as entregas ao liderar a correção de testes instáveis e a eliminação de gargalos nos testes de regressão.",
+      "Projetei e evoluí frameworks de automação com Playwright, Cypress e k6 para testes de ponta a ponta, de APIs e de desempenho.",
+      "Defini prioridades de qualidade com lideranças técnicas e equipes de produto com base nos objetivos do negócio."
     ]
   },
   {
     company: "Radix",
     role: "Engenheiro de Qualidade de Software SR",
-    period: "2023 — 2024",
+    period: "nov. 2022 — abr. 2023",
     description: "Especialização técnica em performance, testes de contrato e disseminação de cultura ágil de qualidade.",
     bullets: [
-      "Elevei a maturidade técnica dos times ao implementar testes automatizados de performance com K6 diretamente nas pipelines de CI/CD.",
-      "Introduzi práticas modernas de arquitetura de testes, liderando a adoção de Playwright e testes de contrato com Pact.",
-      "Estruturei cenários em BDD que aproximaram QA, produto e engenharia, transformando requisitos em validações claras e colaborativas."
+      "Integrei testes de desempenho com k6 aos pipelines de CI/CD para automatizar a verificação de desempenho a cada execução.",
+      "Liderei a adoção do Playwright para automação web e do Pact para testes de contrato.",
+      "Transformei requisitos em cenários de teste em BDD com as equipes de QA, produto e engenharia."
     ]
   },
   {
     company: "Radix",
     role: "Engenheiro de Qualidade de Software PL",
-    period: "2022 — 2023",
+    period: "fev. 2022 — nov. 2022",
     description: "Expansão do domínio técnico em automação web/API, estruturação de frameworks e integração contínua.",
     bullets: [
       "Expandi meu domínio técnico automatizando fluxos complexos de web e API com Playwright, Selenium e Cypress.",
@@ -71,7 +71,7 @@ export const experiences = [
   {
     company: "Radix",
     role: "Engenheiro de Qualidade de Software JR",
-    period: "2020 — 2022",
+    period: "jan. 2020 — fev. 2022",
     description: "Transição da validação manual para a autonomia em automação E2E e planejamento de entregas.",
     bullets: [
       "Evoluí da validação manual para a automação, criando e executando cenários E2E que reduziram o esforço repetitivo do time.",
@@ -82,7 +82,7 @@ export const experiences = [
   {
     company: "Radix",
     role: "Estagiário de Qualidade de Software",
-    period: "2019 — 2020",
+    period: "fev. 2019 — jan. 2020",
     description: "Construção da base em engenharia de testes e primeiros passos com automação de API e BDD.",
     bullets: [
       "Construí minha base sólida em engenharia de qualidade elaborando planos de teste abrangentes para validações funcionais, de integração e sistema.",

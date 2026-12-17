@@ -32,12 +32,10 @@ export default async function Home({ params }: Readonly<{ params: Promise<{ loca
 
     <section id="sobre" className="section about-section" aria-labelledby="about-heading"><SectionHeading number="01" id="about-heading">{labels.about}</SectionHeading><div className="about-grid"><div className="about-copy">
     {locale === "pt" ? <>
-    <p>
-       Olá! Meu nome é Rodrigo Cabral, sou formado em Ciência da
-  Computação, com MBA em Gestão de Projetos de TI, e apaixonado
-  por tecnologia e qualidade de software. Minha jornada na área
-  de QA começou em 2019, quando descobri como a automação de
-  testes poderia transformar a maneira de desenvolver software.
+      <p>
+        Olá! Meu nome é Rodrigo Cabral e trabalho com qualidade de software desde 2019.
+        Minha formação inclui o bacharelado em Ciências da Computação, a pós-graduação
+        em Ciência de Dados e Big Data e o MBA em Gestão Estratégica de TI.
       </p>
 
       <p>
@@ -66,7 +64,7 @@ export default async function Home({ params }: Readonly<{ params: Promise<{ loca
         de software.
       </p>
     </> : <>
-      <p>Hi! My name is Rodrigo Cabral. I have a degree in Computer Science and an MBA in IT Project Management, and I&apos;m passionate about technology and software quality. My QA journey began in 2019, when I discovered how test automation could transform the way software is developed.</p>
+      <p>Hi! My name is Rodrigo Cabral. I’ve worked in software quality since 2019. My academic background includes a bachelor’s degree in Computer Science, postgraduate studies in Data Science and Big Data, and an MBA in Strategic IT Management.</p>
       <p>I currently work as a QA Tech Lead at{" "}<a href="https://www.radixeng.com/" target="_blank" rel="noopener noreferrer">Radix Engenharia e Software</a>, focusing on{" "}<span className="accent">test automation, quality engineering and artificial intelligence</span>, leading initiatives to make software development more efficient, reliable and scalable.</p>
       <p>I also enjoy sharing knowledge with the community by developing test automation standards and frameworks that I share on{" "}<a href="https://github.com/RodrigoOBC" target="_blank" rel="noopener noreferrer">GitHub</a>{" "}and publishing technical articles on{" "}<a href="https://medium.com/@rodrigo.oliveiracabral" target="_blank" rel="noopener noreferrer">Medium</a>{" "}about automation, tools and software quality best practices.</p>
     </>}

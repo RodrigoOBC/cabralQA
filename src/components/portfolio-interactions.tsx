@@ -88,7 +88,3 @@ export function CopyEmail({ email, locale }: Readonly<{ email: string; locale: L
     <output className="sr-only">{messages[state]}</output>
   </div>;
 }
-
-export function PrintButton({ label = "Imprimir / salvar PDF" }: Readonly<{ label?: string }>) {
-  return <button className="button" onClick={() => globalThis.print()}><Icon name="download" size={17} />{label}</button>;
-}

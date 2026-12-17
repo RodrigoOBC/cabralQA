@@ -21,7 +21,7 @@ test("localized portfolio content preserves stable identifiers", () => {
   expect(en.experiences).toHaveLength(pt.experiences.length);
   expect(en.experiences.map((experience) => experience.company)).toEqual(pt.experiences.map((experience) => experience.company));
   expect(en.experiences[0].role).toBe("Software Quality Technical Lead");
-  expect(en.experiences[0].period).toBe("2024 — present");
+  expect(en.experiences[0].period).toBe("May 2023 — present");
   expect(en.projects[0].description).not.toBe(pt.projects[0].description);
   const englishPost = en.articles.find((article) => article.source === "blog")!;
   expect(englishPost.sections[0].paragraphs[0]).not.toBe(articles[0].sections[0].paragraphs[0]);
@@ -37,7 +37,7 @@ test("education translations preserve identifiers, institutions and periods", ()
 test("English homepage presents translated biography, experience and education", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("#sobre")).toContainText("QA Tech Lead");
-  await expect(page.locator("#sobre")).toContainText("IT Project Management");
+  await expect(page.locator("#sobre")).toContainText("MBA in Strategic IT Management");
   await expect(page.locator("#experiencia")).toContainText("Software Quality Technical Lead");
   await expect(page.locator("#formacao")).toContainText("MBA in Strategic IT Management");
   await expect(page.locator("#formacao")).toContainText("Playwright eXpress");
@@ -250,6 +250,36 @@ test("English home, archive and resume use localized interface and portfolio dat
   await expect(page).toHaveTitle(/Resume/i);
   await expect(page.getByRole("heading", { name: english.experiences[0].role }).first()).toBeVisible();
 });
+
+for (const locale of ["pt", "en"] as const) {
+  test(`resume shows the two latest roles and academic education (${locale})`, async ({ page }) => {
+    const labels = getContent(locale);
+    const roles = getPortfolioContent(locale).experiences.slice(0, 2);
+    const degrees = education[locale].filter((item) => item.type === "education");
+    await page.goto(`/${locale}/curriculo`);
+    const pendingDownload = page.waitForEvent("download");
+    await page.getByRole("link", { name: labels.resume.download }).click();
+    const download = await pendingDownload;
+    expect(download.suggestedFilename()).toBe(`rodrigo-cabral-${locale}.pdf`);
+    expect(await download.failure()).toBeNull();
+    const recent = page.getByRole("region", { name: labels.resume.experience });
+    await expect(recent.locator("h3")).toHaveText(roles.map((role) => role.role));
+    await expect(page.locator("main header")).toContainText(`QA Tech Lead · ${labels.resume.country}`);
+    await expect(page.locator("main a[href^='mailto:']")).toHaveCount(1);
+    const academic = page.getByRole("region", { name: labels.resume.education });
+    await expect(academic.locator("h3")).toHaveText(degrees.map((degree) => degree.title));
+    await expect(academic).toContainText(labels.resume.completed);
+    const courses = page.getByRole("region", { name: labels.resume.courses });
+    await expect(courses.locator("h3")).toHaveText(education[locale].filter((item) => item.type === "course").map((item) => item.title));
+    await expect(page.locator("main dd")).toHaveText([...labels.resume.categories, ...labels.resume.proficiency].map(([, value]) => value));
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator(".resume-example")).toBeHidden();
+    await page.emulateMedia({ media: "screen" });
+    await expect(page.locator("main")).not.toContainText(/demonstrativo|sample|template|frontend/i);
+    await recent.getByRole("link", { name: labels.resume.fullHistory }).click();
+    await expect(page.locator("#experiencia")).toBeInViewport();
+  });
+}
 
 test("English homepage localizes sections and repository content", async ({ page }) => {
   const english = getPortfolioContent("en");
