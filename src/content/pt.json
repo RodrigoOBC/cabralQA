@@ -25,7 +25,7 @@
   "resume": {
     "title": "Currículo",
     "back": "Voltar ao início",
-    "print": "Imprimir / salvar PDF",
+    "download": "Baixar currículo completo (PDF)",
     "country": "Brasil",
     "about": "Resumo profissional",
     "summary": "Atuo em qualidade de software desde 2019. Como QA Tech Lead na Radix, lidero a estratégia de automação de testes web, de APIs e de desempenho. Trabalho com engenharia e produto para priorizar riscos, reduzir falhas nos testes e acelerar entregas.",

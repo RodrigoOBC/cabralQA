@@ -21,7 +21,7 @@ test("localized portfolio content preserves stable identifiers", () => {
   expect(en.experiences).toHaveLength(pt.experiences.length);
   expect(en.experiences.map((experience) => experience.company)).toEqual(pt.experiences.map((experience) => experience.company));
   expect(en.experiences[0].role).toBe("Software Quality Technical Lead");
-  expect(en.experiences[0].period).toBe("2024 — present");
+  expect(en.experiences[0].period).toBe("May 2023 — present");
   expect(en.projects[0].description).not.toBe(pt.projects[0].description);
   const englishPost = en.articles.find((article) => article.source === "blog")!;
   expect(englishPost.sections[0].paragraphs[0]).not.toBe(articles[0].sections[0].paragraphs[0]);
@@ -257,6 +257,11 @@ for (const locale of ["pt", "en"] as const) {
     const roles = getPortfolioContent(locale).experiences.slice(0, 2);
     const degrees = education[locale].filter((item) => item.type === "education");
     await page.goto(`/${locale}/curriculo`);
+    const pendingDownload = page.waitForEvent("download");
+    await page.getByRole("link", { name: labels.resume.download }).click();
+    const download = await pendingDownload;
+    expect(download.suggestedFilename()).toBe(`rodrigo-cabral-${locale}.pdf`);
+    expect(await download.failure()).toBeNull();
     const recent = page.getByRole("region", { name: labels.resume.experience });
     await expect(recent.locator("h3")).toHaveText(roles.map((role) => role.role));
     await expect(page.locator("main header")).toContainText(`QA Tech Lead · ${labels.resume.country}`);

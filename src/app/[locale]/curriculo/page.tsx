@@ -5,7 +5,6 @@ import { certifications, education, type EducationEntry } from "@/content/educat
 import { getContent } from "@/lib/localized-content";
 import { isLocale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
-import { PrintButton } from "@/components/portfolio-interactions";
 import { Icon } from "@/components/icon";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -46,7 +45,9 @@ export default async function Resume({ params }: Readonly<{ params: Promise<{ lo
     <main id="conteudo" className="inner-main resume-main">
       <div className="resume-toolbar">
         <Link className="back-link" href="/"><Icon name="back" size={17} />{labels.back}</Link>
-        <PrintButton label={labels.print} />
+        <a className="button" href={`/rodrigo-cabral-${locale}.pdf`} download>
+          <Icon name="download" size={17} />{labels.download}
+        </a>
       </div>
       <header className="page-heading">
         <p className="eyebrow">{labels.title}</p>

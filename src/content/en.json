@@ -25,7 +25,7 @@
   "resume": {
     "title": "Resume",
     "back": "Back to home",
-    "print": "Print / save PDF",
+    "download": "Download full resume (PDF)",
     "country": "Brazil",
     "about": "Professional summary",
     "summary": "I’ve worked in software quality since 2019. As QA Tech Lead at Radix, I lead the automation strategy for web, API and performance testing. I work with engineering and product teams to prioritize risks, improve test reliability and speed up releases.",

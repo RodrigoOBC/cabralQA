@@ -1,0 +1,41 @@
+% Adapted from MTecknology's Resume by Michael Lustfield (CC BY 4.0).
+% https://creativecommons.org/licenses/by/4.0/
+% Changes: layout, bilingual content, typography, contact links and footer.
+\documentclass[letterpaper,10pt]{article}
+\usepackage[margin=0.68in,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage{xcolor,titlesec,enumitem,fontawesome5}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\definecolor{accentText}{HTML}{0E6E55}
+\definecolor{accentLine}{HTML}{A16F0B}
+\hypersetup{pdfauthor={Rodrigo Cabral},pdftitle={Rodrigo Cabral | QA Tech Lead},
+  pdfsubject={Adapted from MTecknology's Resume by Michael Lustfield, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/}}
+\urlstyle{same}
+\raggedright
+\raggedbottom
+\linespread{1.09}
+\setlist[itemize]{label=--,leftmargin=20pt,itemsep=2pt,parsep=0pt,topsep=4pt}
+\titleformat{\section}{\color{accentText}\large\bfseries}{}{0pt}{}[\color{accentLine}\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\newcommand{\heading}[2]{\par\smallskip\textbf{#1}\hfill\textit{#2}\par}
+\newcommand{\skill}[2]{\par\textbf{#1:} #2\par}
+% Exclude decorative glyphs from copied text and text extraction.
+\newcommand{\contactIcon}[1]{\pdfliteral direct{/Span << /ActualText () >> BDC}#1\pdfliteral direct{EMC}}
+\newcommand{\documentTitle}[2]{
+  \begin{center}
+    {\Huge\color{accentText}Rodrigo Cabral\par}
+    \vspace{8pt}{\color{accentLine}\hrule}\vspace{4pt}
+    QA Tech Lead \textbar{} Quality Engineering \textbar{} Playwright Specialist
+    \textbar{} Test Automation Architect \textbar{} #1\par
+    \vspace{4pt}\small
+    \href{mailto:rodrigo.cabral.qa@gmail.com}{\contactIcon{\faEnvelope} rodrigo.cabral.qa@gmail.com}
+    \quad\href{https://linkedin.com/in/rodrigo-cabral-0280b3121/}{\contactIcon{\faLinkedin} LinkedIn}
+    \quad\href{https://github.com/RodrigoOBC}{\contactIcon{\faGithub} github.com/RodrigoOBC}
+    \quad\href{https://cabralqa.vercel.app/#2}{\contactIcon{\faGlobe} cabralqa.vercel.app}
+    \par\vspace{4pt}{\color{accentLine}\hrule}
+  \end{center}
+}
+\newcommand{\tinysection}[1]{{\large\bfseries\color{accentText}#1} {\color{accentLine}\textbar{}} }

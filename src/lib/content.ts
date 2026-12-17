@@ -38,7 +38,7 @@ export const experiences = [
   {
     company: "Radix",
     role: "Líder Técnico em Qualidade de Software",
-    period: "2024 — presente",
+    period: "mai. 2023 — presente",
     description: "Arquitetura de qualidade, confiabilidade em escala e alinhamento estratégico entre engenharia e negócio.",
     bullets: [
       "Acelerei as entregas ao liderar a correção de testes instáveis e a eliminação de gargalos nos testes de regressão.",
@@ -49,7 +49,7 @@ export const experiences = [
   {
     company: "Radix",
     role: "Engenheiro de Qualidade de Software SR",
-    period: "2023 — 2024",
+    period: "nov. 2022 — abr. 2023",
     description: "Especialização técnica em performance, testes de contrato e disseminação de cultura ágil de qualidade.",
     bullets: [
       "Integrei testes de desempenho com k6 aos pipelines de CI/CD para automatizar a verificação de desempenho a cada execução.",
@@ -60,7 +60,7 @@ export const experiences = [
   {
     company: "Radix",
     role: "Engenheiro de Qualidade de Software PL",
-    period: "2022 — 2023",
+    period: "fev. 2022 — nov. 2022",
     description: "Expansão do domínio técnico em automação web/API, estruturação de frameworks e integração contínua.",
     bullets: [
       "Expandi meu domínio técnico automatizando fluxos complexos de web e API com Playwright, Selenium e Cypress.",
@@ -71,7 +71,7 @@ export const experiences = [
   {
     company: "Radix",
     role: "Engenheiro de Qualidade de Software JR",
-    period: "2020 — 2022",
+    period: "jan. 2020 — fev. 2022",
     description: "Transição da validação manual para a autonomia em automação E2E e planejamento de entregas.",
     bullets: [
       "Evoluí da validação manual para a automação, criando e executando cenários E2E que reduziram o esforço repetitivo do time.",
@@ -82,7 +82,7 @@ export const experiences = [
   {
     company: "Radix",
     role: "Estagiário de Qualidade de Software",
-    period: "2019 — 2020",
+    period: "fev. 2019 — jan. 2020",
     description: "Construção da base em engenharia de testes e primeiros passos com automação de API e BDD.",
     bullets: [
       "Construí minha base sólida em engenharia de qualidade elaborando planos de teste abrangentes para validações funcionais, de integração e sistema.",
