@@ -23,7 +23,29 @@
     "title": "Arquivo de projetos", "description": "Uma coleção de estudos e projetos demonstrativos de interfaces para a web.", "back": "Voltar aos projetos", "heading": "Arquivo.", "intro": "Experimentos, ideias e pequenos passos.", "descriptionLong": "Uma coleção de estudos conceituais. Cada projeto é um ponto de partida para explorar uma forma diferente de construir para a web.", "caption": "Projetos demonstrativos, do mais recente ao mais antigo", "year": "Ano", "project": "Projeto", "details": "Detalhes", "open": "Abrir estudo", "note": "Todos os projetos são fictícios e não representam clientes reais."
   },
   "resume": {
-    "title": "Currículo demonstrativo", "back": "Voltar ao início", "print": "Imprimir / salvar PDF", "eyebrow": "Modelo para personalizar", "subtitle": "Desenvolvimento frontend & design de interfaces", "notice": "Este currículo é inteiramente demonstrativo. Substitua as experiências, habilidades e o contato pelos seus dados antes de compartilhar.", "about": "Sobre", "aboutExtra": "Interesse em produtos que unem clareza, cuidado visual e boas experiências para pessoas diferentes.", "experience": "Experiências ilustrativas", "skills": "Habilidades", "skillsText": "HTML semântico, CSS, JavaScript, TypeScript, React, Next.js, acessibilidade, testes de interfaces e sistemas de design.", "contact": "Contato de exemplo"
+    "title": "Currículo",
+    "back": "Voltar ao início",
+    "print": "Imprimir / salvar PDF",
+    "country": "Brasil",
+    "about": "Resumo profissional",
+    "summary": "Atuo em qualidade de software desde 2019. Como QA Tech Lead na Radix, lidero a estratégia de automação de testes web, de APIs e de desempenho. Trabalho com engenharia e produto para priorizar riscos, reduzir falhas nos testes e acelerar entregas.",
+    "experience": "2 experiências mais recentes",
+    "fullHistory": "Ver histórico profissional completo",
+    "skills": "Competências técnicas",
+    "categories": [
+      ["Linguagens", "JavaScript, TypeScript"],
+      ["Automação de testes", "Playwright, Cypress, Selenium"],
+      ["Desempenho e contratos", "k6, Pact"],
+      ["Práticas", "BDD, CI/CD"]
+    ],
+    "education": "Formação acadêmica",
+    "completed": "Concluído",
+    "certifications": "Certificações",
+    "example": "Exemplo",
+    "validate": "Validar credencial",
+    "courses": "Cursos complementares",
+    "languages": "Idiomas",
+    "proficiency": [["Português", "Nativo"], ["Inglês", "Intermediário"]]
   },
   "homeSections": {
     "status": "Design com intenção. Código com cuidado.", "scroll": "Continue explorando", "scrollLabel": "Ir para a seção sobre", "about": "Um pouco sobre mim", "aboutPlaceholder": "Uma apresentação provisória, pronta para receber sua história.", "skills": "Algumas ferramentas que fazem parte do meu dia a dia:", "aboutNote": "Uma apresentação provisória. A próxima história aqui pode ser a sua.", "experience": "Por onde passei", "experienceNote": "Trajetória ilustrativa para demonstrar o layout.", "experienceLabel": "Experiências demonstrativas", "projects": "Ideias que viraram projetos", "projectsNote": "Estudos conceituais com ilustrações originais.", "viewProject": "Conhecer o projeto", "featured": "Projeto em destaque", "exploreProject": "Explorar projeto", "other": "Outras coisas que construí", "archive": "ver todos os projetos no arquivo", "viewStudy": "Ver estudo de", "showMore": "Mostrar mais", "showLess": "Mostrar menos", "visibleProjects": "projetos visíveis", "blogEyebrow": "Aprender, construir, compartilhar", "blogHeading": "Artigos", "contactEyebrow": "E a próxima ideia?", "contactHeading": "Vamos conversar.", "contactText": "Um projeto em mente, uma pergunta ou só uma boa conversa sobre a web? Toda conexão começa com um olá.", "sayHello": "Diga olá", "sampleAddress": "Endereço demonstrativo:", "copyEmail": "Copiar e-mail", "emailCopied": "E-mail copiado", "copySuccess": "Endereço de exemplo copiado.", "copyFailure": "Não foi possível copiar. Endereço:", "artLabel": "Ilustração original de uma janela de código"

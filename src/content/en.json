@@ -23,7 +23,29 @@
     "title": "Project archive", "description": "A collection of sample web interface studies and projects.", "back": "Back to projects", "heading": "Archive.", "intro": "Experiments, ideas and small steps.", "descriptionLong": "A collection of conceptual studies. Each project is a starting point for exploring a different way to build for the web.", "caption": "Sample projects, newest first", "year": "Year", "project": "Project", "details": "Details", "open": "Open study", "note": "All projects are fictional and do not represent real clients."
   },
   "resume": {
-    "title": "Sample resume", "back": "Back to home", "print": "Print / save PDF", "eyebrow": "Template to personalize", "subtitle": "Frontend development & interface design", "notice": "This resume is a demonstration. Replace the experience, skills and contact details with your own before sharing.", "about": "About", "aboutExtra": "Interested in products that combine clarity, visual care and good experiences for different people.", "experience": "Sample experience", "skills": "Skills", "skillsText": "Semantic HTML, CSS, JavaScript, TypeScript, React, Next.js, accessibility, interface testing and design systems.", "contact": "Sample contact"
+    "title": "Resume",
+    "back": "Back to home",
+    "print": "Print / save PDF",
+    "country": "Brazil",
+    "about": "Professional summary",
+    "summary": "I’ve worked in software quality since 2019. As QA Tech Lead at Radix, I lead the automation strategy for web, API and performance testing. I work with engineering and product teams to prioritize risks, improve test reliability and speed up releases.",
+    "experience": "2 most recent roles",
+    "fullHistory": "View full work history",
+    "skills": "Technical skills",
+    "categories": [
+      ["Programming languages", "JavaScript, TypeScript"],
+      ["Test automation", "Playwright, Cypress, Selenium"],
+      ["Performance and contracts", "k6, Pact"],
+      ["Practices", "BDD, CI/CD"]
+    ],
+    "education": "Education",
+    "completed": "Completed",
+    "certifications": "Certifications",
+    "example": "Example",
+    "validate": "Verify credential",
+    "courses": "Additional courses",
+    "languages": "Languages",
+    "proficiency": [["Portuguese", "Native"], ["English", "Intermediate"]]
   },
   "homeSections": {
     "status": "Design with intention. Code with care.", "scroll": "Keep exploring", "scrollLabel": "Go to the about section", "about": "A little about me", "aboutPlaceholder": "A placeholder introduction, ready for your story.", "skills": "Some tools I use:", "aboutNote": "A placeholder introduction, ready to be personalized.", "experience": "Where I've worked", "experienceNote": "Sample experience to demonstrate the layout.", "experienceLabel": "Sample experience", "projects": "Ideas brought to life", "projectsNote": "Concept studies with original illustrations.", "viewProject": "View project", "featured": "Featured project", "exploreProject": "Explore project", "other": "Other things I've built", "archive": "view all projects in the archive", "viewStudy": "View study of", "showMore": "Show more", "showLess": "Show less", "visibleProjects": "projects visible", "blogEyebrow": "Learn, build, share", "blogHeading": "Articles", "contactEyebrow": "What's the next idea?", "contactHeading": "Let's talk.", "contactText": "A project in mind, a question or just a good conversation about the web? Every connection starts with hello.", "sayHello": "Say hello", "sampleAddress": "Sample address:", "copyEmail": "Copy email", "emailCopied": "Email copied", "copySuccess": "Sample address copied.", "copyFailure": "Could not copy. Address:", "artLabel": "Original illustration of a code window"

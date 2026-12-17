@@ -401,6 +401,12 @@ svg { flex: none; vertical-align: middle; }
 .resume-toolbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
 .resume-toolbar .button { font-size: 10px; min-height: 44px; padding: 12px 15px; }
 .resume-section { margin-top: 50px; }
+.resume-history { display: inline-block; margin-top: 20px; }
+.resume-list { margin: 0; font-size: 14px; }
+.resume-list > div { display: grid; grid-template-columns: minmax(210px, 35%) 1fr; gap: 12px; padding-block: 8px; }
+.resume-list dt { color: var(--heading); font-weight: 600; }
+.resume-list dd { margin: 0; }
+.resume-example { color: var(--muted); }
 .resume-section h2 { font-size: 26px; margin-bottom: 25px; }
 .resume-section article + article { margin-top: 35px; }
 .resume-role { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; }
@@ -510,6 +516,7 @@ svg { flex: none; vertical-align: middle; }
   .resume-toolbar { flex-direction: column; margin-bottom: 35px; }
   .resume-toolbar .back-link { margin-bottom: 0; }
   .resume-role { display: block; }
+  .resume-list > div { grid-template-columns: 1fr; gap: 2px; }
   .resume-role span { display: block; margin-top: 7px; }
 }
 @media (max-width: 480px) {
@@ -632,5 +639,6 @@ svg { flex: none; vertical-align: middle; }
   .page-heading h1 { font-size: 32px; }
   .resume-section { margin-top: 25px; }
   .resume-section article { break-inside: avoid; }
-  .resume-section h2 { font-size: 20px; }
+  .resume-history, .resume-example, .resume-certifications:not(:has(article)) { display: none; }
+  .resume-section h2 { font-size: 20px; break-after: avoid; }
 }

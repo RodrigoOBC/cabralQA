@@ -6,9 +6,27 @@ export type EducationEntry = {
   title: string;
   institution: string;
   period: string;
+  completed?: boolean;
   description?: string;
   certificateUrl?: string;
 };
+
+// Substitua o exemplo por credenciais com a URL pública de validação.
+type Certification = {
+  name: Record<Locale, string>;
+  issuer: string;
+  year: string;
+  url: string;
+};
+
+export const certifications: Certification[] = [
+  {
+    name: { pt: "Certificação em Testes de Software", en: "Software Testing Certification" },
+    issuer: "",
+    year: "",
+    url: "",
+  },
+];
 
 // Mantenha o mesmo id para cada entrada nos dois idiomas.
 export const education: Record<Locale, EducationEntry[]> = {
@@ -17,6 +35,7 @@ export const education: Record<Locale, EducationEntry[]> = {
       id: "MBA-Gestao-de-Projetos",
       type: "education",
       title: "MBA em Gestão Estratégica de TI",
+      completed: true,
       institution: "PUC Minas",
       period: "2025 - 2026",
       description: "Curso de pós-graduação em Gestão Estratégica de Tecnologia da Informação, abordando tópicos avançados em planejamento, implementação e gerenciamento de projetos de TI.",
@@ -40,7 +59,7 @@ export const education: Record<Locale, EducationEntry[]> = {
     {
       id: "AI-Academy",
       type: "course",
-      title: "AI Academy | IA Aplicada à Qualidade de Software	",
+      title: "AI Academy | IA Aplicada à Qualidade de Software",
       institution: "Radix",
       period: "2025",
       description: "Curso de especialização em Inteligência Artificial aplicada à Qualidade de Software, abordando técnicas de aprendizado de máquina, análise de dados e automação de testes para melhorar a eficiência e a precisão dos processos de desenvolvimento de software.",
@@ -59,6 +78,7 @@ export const education: Record<Locale, EducationEntry[]> = {
       id: "MBA-Gestao-de-Projetos",
       type: "education",
       title: "MBA in Strategic IT Management",
+      completed: true,
       institution: "PUC Minas",
       period: "2025 - 2026",
       description: "Postgraduate program in Strategic Information Technology Management, covering advanced topics in planning, implementation and management of IT projects.",

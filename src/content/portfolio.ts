@@ -29,9 +29,9 @@ const englishExperiences: Experience[] = [
     period: "2024 — present",
     description: "Quality architecture, reliability at scale and strategic alignment between engineering and business.",
     bullets: [
-      "Strengthened my architectural perspective by designing and evolving scalable frameworks with Playwright, Cypress and K6 for end-to-end, API and performance testing.",
-      "Led strategic reliability initiatives to eliminate regression bottlenecks and flaky tests, accelerating releases.",
-      "Connected quality engineering to business objectives, working alongside technical leaders, product teams and stakeholders.",
+      "Accelerated releases by leading efforts to fix flaky tests and eliminate regression testing bottlenecks.",
+      "Designed and maintained automation frameworks with Playwright, Cypress and k6 for end-to-end, API and performance tests.",
+      "Set quality priorities with engineering leads and product teams based on business goals.",
     ],
   },
   {
@@ -40,9 +40,9 @@ const englishExperiences: Experience[] = [
     period: "2023 — 2024",
     description: "Technical specialization in performance, contract testing and fostering an agile quality culture.",
     bullets: [
-      "Raised teams' technical maturity by implementing automated performance tests with K6 directly in CI/CD pipelines.",
-      "Introduced modern test architecture practices, leading the adoption of Playwright and contract testing with Pact.",
-      "Structured BDD scenarios that brought QA, product and engineering closer together, turning requirements into clear, collaborative validations.",
+      "Integrated k6 performance tests into CI/CD pipelines to automate performance checks on each run.",
+      "Led the adoption of Playwright for web automation and Pact for contract testing.",
+      "Worked with QA, product and engineering teams to turn requirements into BDD test scenarios.",
     ],
   },
   {

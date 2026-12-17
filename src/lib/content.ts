@@ -41,9 +41,9 @@ export const experiences = [
     period: "2024 — presente",
     description: "Arquitetura de qualidade, confiabilidade em escala e alinhamento estratégico entre engenharia e negócio.",
     bullets: [
-      "Consolidei minha visão de arquitetura projetando e evoluindo frameworks escaláveis com Playwright, Cypress e K6 para E2E, API e performance.",
-      "Assumi a frente estratégica de confiabilidade, liderando iniciativas que eliminaram gargalos de regressão e testes instáveis (flaky tests) para acelerar releases.",
-      "Conectei a engenharia de qualidade aos objetivos de negócio, atuando lado a lado com lideranças técnicas, produto e stakeholders."
+      "Acelerei as entregas ao liderar a correção de testes instáveis e a eliminação de gargalos nos testes de regressão.",
+      "Projetei e evoluí frameworks de automação com Playwright, Cypress e k6 para testes de ponta a ponta, de APIs e de desempenho.",
+      "Defini prioridades de qualidade com lideranças técnicas e equipes de produto com base nos objetivos do negócio."
     ]
   },
   {
@@ -52,9 +52,9 @@ export const experiences = [
     period: "2023 — 2024",
     description: "Especialização técnica em performance, testes de contrato e disseminação de cultura ágil de qualidade.",
     bullets: [
-      "Elevei a maturidade técnica dos times ao implementar testes automatizados de performance com K6 diretamente nas pipelines de CI/CD.",
-      "Introduzi práticas modernas de arquitetura de testes, liderando a adoção de Playwright e testes de contrato com Pact.",
-      "Estruturei cenários em BDD que aproximaram QA, produto e engenharia, transformando requisitos em validações claras e colaborativas."
+      "Integrei testes de desempenho com k6 aos pipelines de CI/CD para automatizar a verificação de desempenho a cada execução.",
+      "Liderei a adoção do Playwright para automação web e do Pact para testes de contrato.",
+      "Transformei requisitos em cenários de teste em BDD com as equipes de QA, produto e engenharia."
     ]
   },
   {
