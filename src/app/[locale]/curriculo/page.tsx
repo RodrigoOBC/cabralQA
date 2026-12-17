@@ -40,6 +40,11 @@ export default async function Resume({ params }: Readonly<{ params: Promise<{ lo
   const { experiences, profile } = getPortfolioContent(locale);
   const degrees = education[locale].filter((item) => item.type === "education");
   const courses = education[locale].filter((item) => item.type === "course");
+  const visibleCertifications = certifications
+    .map(({ name, issuer, year, url }) => ({
+      name: name[locale].trim(), issuer: issuer.trim(), year: year.trim(), url: url.trim(),
+    }))
+    .filter(({ name }) => name !== "");
 
   return (
     <main id="conteudo" className="inner-main resume-main">
@@ -78,17 +83,15 @@ export default async function Resume({ params }: Readonly<{ params: Promise<{ lo
         <h2 id="resume-education">{labels.education}</h2>
         <Studies entries={degrees} completedLabel={labels.completed} />
       </section>
-      {certifications.length > 0 && (
-        <section className="resume-section resume-certifications">
-          <h2>{labels.certifications}</h2>
-          {certifications.map(({ name, issuer, year, url }) => url ? (
-            <article key={url}>
-              <div className="resume-role"><h3>{name[locale]}</h3><span>{year}</span></div>
-              <p className="accent">{issuer}</p>
-              <a className="inline-link" href={url}>{labels.validate}<span className="sr-only">: {name[locale]}</span></a>
+      {visibleCertifications.length > 0 && (
+        <section className="resume-section" aria-labelledby="resume-certifications">
+          <h2 id="resume-certifications">{labels.certifications}</h2>
+          {visibleCertifications.map(({ name, issuer, year, url }) => (
+            <article key={`${name}-${issuer}-${year}`}>
+              <div className="resume-role"><h3>{name}</h3>{year && <span>{year}</span>}</div>
+              {issuer && <p className="accent">{issuer}</p>}
+              {url && <a className="inline-link" href={url}>{labels.validate}<span className="sr-only">: {name}</span></a>}
             </article>
-          ) : (
-            <p key={name[locale]} className="resume-example">{labels.example}: {name[locale]}</p>
           ))}
         </section>
       )}

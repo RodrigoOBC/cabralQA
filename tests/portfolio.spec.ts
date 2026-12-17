@@ -4,7 +4,7 @@ import { blogArticles as articles, experiences, projects, tags, tagSlug } from "
 import { formatLocalizedDate, htmlLang, isLocale, switchLocale } from "../src/lib/i18n";
 import { getContent } from "../src/lib/localized-content";
 import { getPortfolioContent } from "../src/content/portfolio";
-import { education } from "../src/content/education";
+import { certifications, education } from "../src/content/education";
 import { getFeaturedRepositories } from "../src/content/featured-repositories";
 import { getOtherRepositories } from "../src/content/other-repositories";
 import { blogEnabled } from "../src/lib/feature-flags";
@@ -272,9 +272,13 @@ for (const locale of ["pt", "en"] as const) {
     const courses = page.getByRole("region", { name: labels.resume.courses });
     await expect(courses.locator("h3")).toHaveText(education[locale].filter((item) => item.type === "course").map((item) => item.title));
     await expect(page.locator("main dd")).toHaveText([...labels.resume.categories, ...labels.resume.proficiency].map(([, value]) => value));
-    await page.emulateMedia({ media: "print" });
-    await expect(page.locator(".resume-example")).toBeHidden();
-    await page.emulateMedia({ media: "screen" });
+    const certificationNames = certifications.map(({ name }) => name[locale].trim()).filter(Boolean);
+    const certificationSection = page.getByRole("region", { name: labels.resume.certifications, exact: true });
+    if (certificationNames.length > 0) {
+      await expect(certificationSection.getByRole("heading", { level: 3 })).toHaveText(certificationNames);
+    } else {
+      await expect(page.getByRole("heading", { name: labels.resume.certifications, exact: true })).toHaveCount(0);
+    }
     await expect(page.locator("main")).not.toContainText(/demonstrativo|sample|template|frontend/i);
     await recent.getByRole("link", { name: labels.resume.fullHistory }).click();
     await expect(page.locator("#experiencia")).toBeInViewport();
