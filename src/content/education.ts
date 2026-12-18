@@ -11,7 +11,7 @@ export type EducationEntry = {
   certificateUrl?: string;
 };
 
-// Substitua o exemplo por credenciais com a URL pública de validação.
+// Preencha o nome no idioma em que a certificação deve aparecer. Emissor, ano e URL são opcionais.
 type Certification = {
   name: Record<Locale, string>;
   issuer: string;
@@ -21,7 +21,7 @@ type Certification = {
 
 export const certifications: Certification[] = [
   {
-    name: { pt: "Certificação em Testes de Software", en: "Software Testing Certification" },
+    name: { pt: "", en: "" },
     issuer: "",
     year: "",
     url: "",
