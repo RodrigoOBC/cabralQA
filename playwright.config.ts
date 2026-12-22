@@ -1,6 +1,5 @@
 import { defineConfig } from "@playwright/test";
-
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000";
+import { settings } from "./config/settings";
 
 export default defineConfig({
   testDir: "./tests",
@@ -10,17 +9,17 @@ export default defineConfig({
   timeout: 40_000,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL,
+    baseURL: settings.baseURL,
     viewport: { width: 1440, height: 900 },
     trace: "retain-on-failure",
-    launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
-      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
+    launchOptions: settings.chromiumExecutablePath
+      ? { executablePath: settings.chromiumExecutablePath }
       : {},
   },
   webServer: {
     command: "npm run start",
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    url: settings.baseURL,
+    reuseExistingServer: settings.reuseExistingServer,
     timeout: 60_000,
   },
 });
