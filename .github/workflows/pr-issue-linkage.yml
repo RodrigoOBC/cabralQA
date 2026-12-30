@@ -1,0 +1,128 @@
+name: PR Issue Linkage
+
+# Use the trusted base workflow; never check out or execute PR code.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  issues: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: issue-linkage-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate issue reference
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify real repository issue and publish status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+          
+          CONTEXT = "Issue linked"
+          API = os.environ["GITHUB_API_URL"]
+          REPO = os.environ["GITHUB_REPOSITORY"]
+          REPO_API = f"{API}/repos/{REPO}"
+          
+          def request(path, payload=None):
+              data = json.dumps(payload).encode() if payload is not None else None
+              req = Request(REPO_API + path, data=data, headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+              })
+              with urlopen(req, timeout=20) as response:
+                  return json.load(response)
+          
+          def issue_numbers(body):
+              # Ignore HTML comments and fenced code examples.
+              body = re.sub(r"<!--.*?(?:-->|\Z)", "", body or "", flags=re.S)
+              numbers = []
+              fence = None
+              for line in body.splitlines():
+                  marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+                  if marker:
+                      run, tail = marker.groups()
+                      if fence is None:
+                          fence = run
+                      elif run[0] == fence[0] and len(run) >= len(fence) and not tail.strip():
+                          fence = None
+                      continue
+                  if fence is not None:
+                      continue
+                  ref = re.fullmatch(r" {0,3}(?:Refs|Closes|Fixes|Resolves)[ \t]+#([1-9][0-9]{0,9})[ \t]*", line, flags=re.I)
+                  if ref:
+                      numbers.append(ref.group(1))
+              return list(dict.fromkeys(numbers))
+          
+          def validate(body):
+              numbers = issue_numbers(body)
+              if not numbers:
+                  return False, "Add Refs #123 or Closes #123 to the PR description."
+              if len(numbers) > 20:
+                  return False, "Reference no more than 20 issues."
+              for number in numbers:
+                  try:
+                      issue = request(f"/issues/{number}")
+                  except HTTPError as error:
+                      if error.code == 404:
+                          continue
+                      raise
+                  if (
+                      "pull_request" not in issue
+                      and issue.get("repository_url", "").lower() == REPO_API.lower()
+                      and str(issue.get("number")) == number
+                  ):
+                      return True, f"Valid repository issue #{number}."
+              return False, "No referenced number is a real issue in this repository."
+          
+          def status(sha, state, description):
+              request(f"/statuses/{sha}", {
+                  "state": state,
+                  "context": CONTEXT,
+                  "description": description,
+                  "target_url": f"{os.environ['GITHUB_SERVER_URL']}/{REPO}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              })
+          
+          def main():
+              with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+                  event = json.load(event_file)
+              number = int(event["pull_request"]["number"])
+              pr = request(f"/pulls/{number}")
+              sha = pr["head"]["sha"]
+              if pr["state"] != "open" or pr["base"]["ref"] != "main" or sha != event["pull_request"]["head"]["sha"]:
+                  print("Obsolete event or PR no longer targets main.")
+                  return
+              status(sha, "pending", "Checking linked GitHub issue.")
+              body = pr.get("body")
+              try:
+                  valid, message = validate(body)
+                  fresh = request(f"/pulls/{number}")
+                  if fresh["head"]["sha"] != sha or fresh.get("body") != body or fresh["state"] != "open" or fresh["base"]["ref"] != "main":
+                      print("PR changed; a new event must validate the latest revision.")
+                      return
+                  status(sha, "success" if valid else "failure", message)
+                  print(message)
+                  if not valid:
+                      raise SystemExit(1)
+              except Exception:
+                  status(sha, "error", "Issue validation could not complete; rerun the workflow.")
+                  raise
+          
+          if __name__ == "__main__":
+              main()
+          PY
